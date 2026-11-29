@@ -1,0 +1,12 @@
+{
+  "name": "@shelter/engine",
+  "version": "0.2.0-demo.1",
+  "private": true,
+  "type": "module",
+  "exports": "./src/index.ts",
+  "scripts": {
+    "test": "vitest run",
+    "sim": "tsx cli.ts sim",
+    "stress": "tsx cli.ts stress"
+  }
+}

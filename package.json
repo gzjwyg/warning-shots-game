@@ -7,11 +7,27 @@
   "scripts": {
     "validate": "node tools/validate-research.mjs",
     "validate:strict": "node tools/validate-research.mjs --strict",
-    "check:contract": "tsc --noEmit --strict --target es2022 --module es2022 schema/game-contract.ts"
+    "check:contract": "tsc --noEmit --strict --target es2022 --module es2022 --moduleResolution bundler schema/game-contract.ts",
+    "dev": "vite frontend",
+    "check:demo": "tsc -p tsconfig.demo.json",
+    "build": "npm run check:demo && node tools/build-demo.mjs",
+    "test": "npm run test -w engine"
   },
   "devDependencies": {
     "ajv": "^8.17.1",
     "ajv-formats": "^3.0.1",
-    "typescript": "^5.6.3"
+    "typescript": "^5.6.3",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "vite": "^6.4.1",
+    "vitest": "^3.2.4",
+    "tsx": "^4.20.0"
+  },
+  "workspaces": [
+    "engine"
+  ],
+  "dependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
   }
 }

@@ -11,7 +11,20 @@ Short notes about AI and rational thinking appear along the way, and you leave w
 
 *Personal Customized Realistic Shelter* is a working title.
 
-**Status:** M0, the framework (v0.2), is in review. No engine or frontend code yet.
+**Status:** The M0 framework (v0.2) is in review. This branch adds a playable Chinese household-planning slice against the existing contract.
+
+## 灯灭之后 · 中文试玩
+
+从标题页选择「开始规划」，设置家庭、预算和柜子容量，然后选购物资。选择「街区停电」可以逐日查看高层水压、食物、电量和通信的变化，也可选择「街角只收现款」。复盘后调整物资，用同一种子重跑并比较结果。页首和页尾均有「书架」和「参考资料」入口。
+
+```sh
+npm ci
+npm run dev
+```
+
+运行 `npm run build` 会生成单文件 `dist/index.html`。可用支持脚本的现代浏览器打开，也可在项目根目录运行 `python3 -m http.server 4174 --directory dist` 后访问 `http://localhost:4174`。游戏正文、图形和两本样书均已打包，外部资料链接需要联网。
+
+试玩数据、来源署名与双语目录见[内容目录](content/demo/README.md)。数值为情景假设。模拟规则、命令行示例和验证方法见[引擎说明](engine/README.md)。
 
 ## Start here
 
@@ -45,9 +58,9 @@ schema/      research.schema.json (research and game data), game-contract.ts (co
 research/    warning-shot research (scenarios/, incidents/, preparations/, sources/) and game data
              (items/, standards/, scenario-specs/, tidbits/); seed data and format examples for now
 tools/       validate-research.mjs, import-files.mjs
-content/     game content packs built from research (later, Claude)
-engine/      @shelter/engine, pure TypeScript (later, GPT)
-frontend/    the web app (later, Claude)
+content/     playable demo pack, reading catalog and reference ledger
+engine/      @shelter/engine, pure TypeScript with Vitest tests
+frontend/    React + Vite demo, Chinese locale and on-device session
 ```
 
 ## Commands
