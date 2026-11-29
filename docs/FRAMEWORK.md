@@ -1,19 +1,19 @@
 # Personal Customized Realistic Shelter: project framework
 
-**Version 0.1 (draft for the project owner's review), 29 Nov 2026.** "Personal Customized Realistic Shelter" is a working title.
+**Version 0.2 (draft for the project owner's review), 29 Nov 2026.** Version 0.2 reshapes the game into a supply planner and disaster simulator, following the owner's direction. The research framework is unchanged. "Personal Customized Realistic Shelter" is a working title.
 
-Maintainer: Claude (framework, contracts, content packs, frontend). Research: Gemini. Engine: GPT. Decisions: the project owner.
+Maintainer: Claude (framework, contracts, content packs, frontend). Research and all specific data: Gemini. Simulation engine: GPT. Decisions: the project owner.
 
 ---
 
 ## 0. The idea on one page
 
-- **Research.** Build a living, sourced catalog of AI **warning shots**: serious but recoverable AI incidents that could happen before any existential-scale catastrophe. For each one, record how it works, what has already happened, rough likelihoods and what individuals can do.
-- **Game.** Turn the best-suited parts into a 30-minute browser game. You live through 2027–2036 as yourself. Your **shelter** isn't a bunker. It's eight layers of real-world resilience, and at the end you get a **personal plan** you can use.
-- **One model links research and game:** *many causes → ten personal impact channels → eight shelter layers.* The working hypothesis (§3.5) is that most warning shots reach ordinary people through **services, money, information and wellbeing**. Health and physical safety come up less often, but in the most severe cases.
-- **Honest uncertainty.** Likelihoods are ranges, tied to which of three "worlds" we turn out to be in. The game's dice are tuned for learning and are never presented as forecasts. The real estimates appear in the in-game codex, with sources.
-- **The limit of shelters.** Individual preparation reduces consequences; only collective action reduces causes. The eighth layer, **Antenna** (civic voice), is the only one that acts on the world rather than on you.
-- **Pipeline.** Gemini researches and writes JSON validated against `schema/research.schema.json`. Claude turns that into content packs. GPT's engine runs them against `schema/game-contract.ts`. Claude's frontend renders the game.
+- **The game.** Players enter their budget, home, storage space and household. Within those limits they plan purchases of emergency supplies: food, water, water purifiers, solar panels, protective masks and more. Then they choose a disaster scenario or roll a random one, and a day-by-day simulation shows whether their supplies and strategies would really get them through. Short pieces of popular science about AI and rational thinking appear along the way.
+- **The research behind it.** A living, sourced catalog of AI **warning shots**: serious but recoverable AI incidents that could happen before any existential-scale catastrophe. For each one: how it works, what has already happened, rough likelihoods and what individuals can do. The catalog decides which scenarios exist, what the in-game codex says, and how likely each scenario is in the real world.
+- **"Realistic" means sourced.** Prices, storage volumes, consumption standards (litres of water and calories per person per day, watt-hours per device) and system-failure timelines come from research with sources. None of them are guesses in code.
+- **Honest uncertainty.** Real-world likelihoods are ranges tied to three "worlds" and shown as data. Random rolls use separate game weights for variety, and those are never presented as forecasts.
+- **Division of labour.** Gemini collects and organises all specific information. GPT writes the simulation engine. Claude maintains this framework and the contracts, assembles content packs and builds the frontend.
+- **Pipeline.** `research/*.json` (validated by `schema/research.schema.json`) → content pack → engine (`schema/game-contract.ts`) → frontend.
 
 ---
 
@@ -85,7 +85,7 @@ Likelihoods depend heavily on how fast AI progresses, and nobody knows that. So 
 | **Steady climb** | Transformative AI in the 2030s; agents everywhere by about 2028 | Serious incidents across every family |
 | **Fast takeoff** | AI substantially automates AI research before 2030 | Loss-of-control incidents escalate quickly; short response windows |
 
-Indicators that tell the worlds apart, such as task-length trends from METR, the share of AI research that is automated, compute investment and incident frequency, are themselves part of the research. **In the game, the world is a hidden variable the player infers from the news.**
+Indicators that tell the worlds apart, such as task-length trends from METR, the share of AI research that is automated, compute investment and incident frequency, are themselves part of the research. **In the game, the world only sets the weights for random scenario rolls; the stress test can be run per world.**
 
 ### 2.5 Caveats to keep in view
 
@@ -152,16 +152,32 @@ The families blend Google DeepMind's 2025 split (misuse, misalignment, mistakes,
 
 ### 3.3 Units of research (the data contract)
 
-Everything Gemini produces is JSON validated by `npm run validate` against `schema/research.schema.json`.
+Everything Gemini produces is JSON validated by `npm run validate` against `schema/research.schema.json`. There are two groups.
+
+**Warning-shot research**
 
 | Record | File(s) | What it holds |
 |---|---|---|
-| **Scenario card** | `research/scenarios/WS-<id>-<slug>.json`, one per archetype | Mechanism, precursors, indicators, escalation ladder, world-conditional likelihoods, impact channels, exposure by profile, responses, preparations, myths, game suitability and story seeds |
-| **Incident log** | `research/incidents/*.json` | Real precursor events with severity, AI role, harm, response, response quality, attribution and verification status |
-| **Preparation library** | `research/preparations/*.json` | Actions with layer, channels protected, cost tier, setup time, shelf life, no-regret score, profile fit, pitfalls and evidence grade |
-| **Source ledger** | `research/sources/*.json` | Every citation with publisher, date, URL, type, reliability grade A–D and link status |
+| **Scenario card** | `research/scenarios/WS-<id>-<slug>.json`, one per archetype | Mechanism, precursors, indicators, escalation ladder, world-conditional likelihoods, impact channels, exposure by profile, responses, preparations, myths, game suitability |
+| **Incident log** | `research/incidents/*.json` | Real precursor events with severity, AI role, harm, response, attribution and verification status |
+| **Preparation library** | `research/preparations/*.json` | Actions with layer, channels protected, cost tier, no-regret score, profile fit, pitfalls, evidence grade |
+| **Source ledger** | `research/sources/*.json` | Every citation with reliability grade A–D and link status |
 
-A full worked example is `research/scenarios/WS-A1-synthetic-fraud-wave.json`. Its likelihood number is a marked placeholder.
+**Game data**
+
+| Record | File(s) | What it holds |
+|---|---|---|
+| **Item catalog** | `research/items/<region>-*.json` | Generic supply items: dated price range, storage volume, weight, shelf life, what each unit provides (litres, kcal, Wh, filter capability, mask protection and so on), requirements, safety notes |
+| **Standards** | `research/standards/*.json` | The numbers the simulation runs on: water and calories per person per day by age, device power use, safe hours for fridge and freezer food, solar yield, days to critical |
+| **Scenario specs** | `research/scenario-specs/SCN-<slug>.json` | A game scenario as a timeline of public-system states, with duration range, weather variants, scripted and random events, historical analogs and a cause explainer |
+| **Tidbits** | `research/tidbits/*.json` | Short, sourced popular-science notes about AI, rational thinking and preparedness, each with triggers |
+
+**Format examples:**
+
+- Warning-shot research: `research/scenarios/WS-A1-synthetic-fraud-wave.json`.
+- Game data: `research/items/example-items.json`, `research/standards/example-standards.json`, `research/scenario-specs/SCN-grid-down.json` and `research/tidbits/example-tidbits.json`.
+
+The game-data examples are marked `"placeholder": true`. Their numbers are illustrative, not research.
 
 ### 3.4 Likelihood method
 
@@ -252,6 +268,12 @@ Every preparation is tagged with:
 
 The personal plan is ordered by tiers: *this week, free* → *this month, under $50* → *this season* → *this year*.
 
+**In the game:**
+
+- **Physical items** from the foundation, pantry and windows layers are bought in the planner.
+- **Habits and relationships** from the porch and hearth layers appear as strategies.
+- **Civic actions** from the antenna layer appear in tidbits and in the real-world plan.
+
 ### 3.7 Evidence standards
 
 - **Source grades.** A: peer-reviewed work, official statistics, or primary documents from the organisation involved. B: reputable journalism with named sourcing, lab technical reports, established think tanks. C: vendor reports, surveys with unclear methods, advocacy summaries. D: social media, anonymous claims, machine-generated summaries. D-grade sources must be corroborated before use. (The OECD incident monitor's summaries are machine-generated, so treat them as discovery tools.)
@@ -273,14 +295,17 @@ The personal plan is ordered by tiers: *this week, free* → *this month, under 
 
 | Phase | Output | Done when |
 |---|---|---|
-| **R1 Evidence sweep** | `research/incidents/`, `research/sources/`, `research/memos/R1-landscape.md` | Seed sources checked; at least 60 incidents, 2016 to present, with priority on 2023–26; every incident has an A/B source or is marked unverified; validator passes |
-| **R2 Taxonomy review** | `research/memos/R2-taxonomy-review.md` | Each archetype kept, merged, split or added, with reasons; mapped to the MIT AI Risk Repository, the International AI Safety Report and the EU GPAI Code risk categories; ladder anchors refined |
-| **R3 Scenario cards** | `research/scenarios/WS-*.json` | Every archetype at `draft`; the top 12 game candidates at `reviewed` |
-| **R4 Likelihoods** | Card updates plus `research/memos/R4-likelihood-matrix.md` | No placeholders left; every estimate has a world, range, resolution criteria and method; external forecasts logged; red-team round done |
-| **R5 Preparation library** | `research/preparations/*.json` | At least 60 preparations across all eight layers, with costs for the US, the EU and one Asian reference region |
-| **R6 Game handoff** | `research/memos/R6-game-shortlist.md` | Suitability scores for every card; 10–12 shortlisted with hooks and choice seeds |
+| **R1 Evidence sweep** | `research/incidents/`, `research/sources/`, `research/memos/R1-landscape.md` | Seed sources checked; at least 60 incidents from 2016 to now; validator passes |
+| **R2 Taxonomy review** | `research/memos/R2-taxonomy-review.md` | Each archetype kept, merged, split or added, with reasons; ladder anchors refined |
+| **R3 Scenario cards** | `research/scenarios/WS-*.json` | Every archetype at `draft`; those behind game scenarios at `reviewed` |
+| **R4 Likelihoods** | Card updates plus `research/memos/R4-likelihood-matrix.md` | No placeholders; every estimate has a world, range, resolution criteria and method |
+| **R5 Preparation library** | `research/preparations/*.json` | At least 60 actions across all eight layers |
+| **G1 Item catalog** | `research/items/us-*.json`, then other regions | At least 80 generic items across all 14 categories, with dated price ranges, volumes, capacities and sources |
+| **G2 Standards** | `research/standards/*.json` | Every quantity in `StandardQuantity`, with ranges and official or scientific sources |
+| **G3 Scenario specs** | `research/scenario-specs/*.json` | The eight scenarios in §5.6, with timelines grounded in historical analogs |
+| **G4 Tidbits** | `research/tidbits/*.json` | At least 60 tidbits (about 20 AI, 25 rationality, 15 preparedness), sourced, each with triggers |
 
-R5 can run in parallel with R3–R4. The full brief is `briefs/gemini-research-brief.md`.
+**Order.** The vertical slice (§8) needs G2, part of G1 and the Grid Down spec first, so run R1 → G2 → G1 → G3 (Grid Down first) → G4, with R2–R5 alongside. The full brief is `briefs/gemini-research-brief.md`.
 
 ---
 
@@ -307,135 +332,280 @@ Applying the definitions to a real event tests whether they work. Sources: Scien
 
 1. **Record actions, not motive words.** Experts argued over "rogue" versus "cheating". Both describe the same boundary violation. The schema records `ai_role: agent_autonomous` and the harm.
 2. **Track who detected it.** A victim detecting the problem before the developer is an indicator of how much oversight capacity there is.
-3. **The response is part of the event.** The weeks after a warning shot decide whether it is used or wasted. The game's society meter models exactly this window.
+3. **The response is part of the event.** The weeks after a warning shot decide whether it is used or wasted. The codex entry for each scenario says what a good response looks like.
 
 ---
 
-## 5. Game framework
+## 5. The game: plan, simulate, learn
 
 ### 5.1 Pitch
 
-> *Live through 2027–2036 as yourself. AI warning shots arrive; some you saw coming. Build a shelter in eight real-world layers, help steer a little, and leave with a plan you can actually use.*
+> *Tell the game your budget, your home and how much you can store. Shop for real emergency supplies. Then throw a disaster at your plan and watch, day by day, whether your household would really get through.*
 
-- **Audience:** curious adults and teenagers 16+. A gentle mode suits classrooms. People anxious about AI should come away calmer and more capable.
-- **Session:** 25–40 minutes for a campaign; 5–10 minutes for a drill.
-- **Player fantasy:** *the calm, competent neighbour who was ready and helped others get ready.*
-- **Genre:** narrative, card-driven decisions with light resource management.
+- **Audience:** curious adults and teenagers 16+, with a gentle mode for classrooms.
+- **Session:** about 5 minutes for a quick plan and one scenario; 20–40 minutes to refine a plan and stress-test it.
+- **Genre:** a planning puzzle with a simulation payoff, closer to a budgeting game than an action game.
+- **Personal, customized, realistic:**
+  - every number depends on the player's own situation;
+  - every number traces back to a source;
+  - the result is a shopping list that works outside the game.
 
-### 5.2 Learning objectives and the mechanics that teach them
+### 5.2 Core loop
 
-| By the end, a player can... | Taught by |
-|---|---|
-| Name the main types of warning shot and how they unfold | Events follow the research ladders; a codex entry after each |
-| Tell signal from noise and hype | The news feed mixes indicators, noise, hype and disinformation; verifying costs time |
-| Reason under uncertainty without false precision | A hidden world; the player states a forecast; calibration feedback at the end |
-| Pick no-regret, all-hazards preparations | Cheap, broad preparations pay off across many events; the shadow run shows the difference |
-| Prepare in proportion | Over-preparing costs wellbeing and connection; balanced strategies do best |
-| See what individual preparation can't do | Antenna changes the world; the epilogue depends on society, not on your pantry |
-| Leave with a usable plan | A personal plan generated from the profile and from play |
+1. **Describe** your situation (profile).
+2. **Plan** purchases within your budget and storage space, and set household strategies.
+3. **Choose** a scenario, or roll a random one with a shareable seed.
+4. **Simulate.** The days play back: systems fail, events happen, tidbits appear.
+5. **Debrief.** See the verdict, the first failure, what helped and what to buy next.
+6. **Iterate.** Adjust the plan, re-run the same seed, or stress-test against many scenarios.
 
-### 5.3 Core loop: one turn = six months
+### 5.3 Player inputs
 
-1. **Read.** Three to five news items arrive. Verify some (costs time).
-2. **Prepare.** Spend money and time on shelter layers; pay upkeep on what you have.
-3. **Live.** Time passes; threat tracks may climb; events fire.
-4. **Respond.** Make one choice per event. Preparations unlock better options.
-5. **Reflect.** A one-line lesson and a codex link; optionally update your forecast of the world.
-
-### 5.4 Systems
-
-| System | How it works | Comes from |
+| Input | Options | Why it matters in the simulation |
 |---|---|---|
-| **Profile** | About ten questions (setting, housing, household, health, work, finances, digital reliance, climate, transport, region) set exposure multipliers per channel, starting money and income, and regional costs. Answers stay on the device | Card `exposure_modifiers`; prep `profile_fit` |
-| **Meters** | Health, wellbeing, connection, clarity, livelihood (0–100) | Channel to meter mapping in tuning |
-| **Resources** | Money carries over; time refills every turn | Profile |
-| **Shelter** | Eight layers. Each preparation has a cost, upkeep, shelf life and protection per channel. Protection stacks with diminishing returns and is capped below 100% | Preparation library |
-| **Worlds and tracks** | A hidden world is drawn from priors. Each archetype is a track that climbs its ladder with per-turn probabilities that depend on the world; the society meter damps escalation | Card ladders and likelihoods, compressed |
-| **Signals** | Indicators correlate with the hidden world and tracks; noise, hype and disinformation don't. Verifying reveals which is which | Indicators, misconceptions, incident log |
-| **Events and choices** | Damage = intensity × exposure × (1 − protection). Choices mitigate damage; some need preparations | Impacts, during/after actions, choice seeds |
-| **Society meter** | Rises with legible events and civic preparations, fades as attention moves on. Thresholds trigger policy events, good ones and overreach (F2) | Card `response` |
-| **The Assistant** | A scripted in-game AI helper, not a live model. It is usually right, but in some events it flatters you or has been compromised. Teaches calibrated trust | B3, A1 |
-| **Endings** | Personal outcome × society outcome selects an epilogue, followed by the debrief and the plan | §5.8 |
+| Budget | Amount in local currency | Hard limit on purchases |
+| Region | Country or "generic" | Prices, currency, which scenarios apply |
+| Household | Each member's age group (infant, child, teen, adult, older adult); pets | Water, food and power needs; vulnerability to heat and cold |
+| Special needs | Daily or refrigerated medication, powered medical device, limited mobility, pregnancy, special diet | Medication buffers, cold storage, power priority, how hard it is to leave |
+| Home type and floor | High-rise or low-rise apartment, house, rural house, shared room | Upper floors lose tap water and lifts when the power is out |
+| Tenure | Rent or own | Whether fixed installations are allowed |
+| Outdoor space | Balcony, yard, roof, or none | Solar panels, outdoor cooking, generators |
+| Heating | Electric, gas, district, wood, none | Whether heating survives a blackout |
+| Storage space | Presets (shelf, closet, spare room, garage) or litres; cool and dark or not | Hard limit on volume; shelf life |
+| Climate and setting | Hot, temperate or cold; urban, suburban or rural | Water needs, heat and cold risk, access to shops |
+| Existing assets | Car, camping gear, full freezer, gas stove, fireplace, well or spring, garden, first-aid training, neighbour network | Capabilities the plan gets for free |
 
-### 5.5 Modes
+Answers stay on the device.
 
-- **Campaign:** 20 turns, 2027–2036.
-- **Drills:** one scenario lived closely, hour by hour or day by day. First candidates:
-  - *The Voice on the Phone* (A1)
-  - *Seventy-Two Hours Dark* (A2/E2, a regional blackout and payment outage)
-  - *The Feed Lies* (A4/D2, a deepfake crisis in election week)
-  - *Pink Slip Season* (D1)
-  - *Shutdown Order* (F1, the services you rely on are switched off)
-- **Signal or Noise:** a quick mini-game sorting headlines.
-- **Shelter Planner:** skip the game; answer the profile questions and get the plan.
+### 5.4 The planner
 
-### 5.6 From research to game
+**The catalog.** Items are grouped by category:
 
-| Research field | Becomes in the game |
+- water storage and water treatment;
+- food, and cooking and fuel;
+- power (power banks, power stations, solar panels, generators), light, and heating and cooling;
+- air (masks, respirators, purifiers), medical, and sanitation;
+- communications, cash and documents, tools and safety, comfort.
+
+Every item has a price range, storage volume, weight, shelf life, what it provides, its requirements and safety notes.
+
+**Two hard limits** are always on screen: **budget** and **storage volume**. Weight matters only for evacuation strategies.
+
+**The coverage dashboard.** For each need (water, food, power, air, medical, thermal, sanitation, information, cash) it shows:
+
+- how many days the plan covers *this household*, at minimum standards, with every public system down;
+- the gap against two targets, 3 days and 2 weeks, taken from official guidance;
+- the **limiting need**, highlighted.
+
+**Live warnings:**
+
+- a requirement isn't met (a solar panel with no outdoor space; a stove or generator with no safe place to run it);
+- an item expires within the plan horizon;
+- a need isn't covered at all (for example, refrigerated medicine with no way to keep it cold);
+- a trap (a filter, but no stored water if the contamination turns out to be chemical).
+
+### 5.5 Strategies
+
+Decisions made before the crisis, which the simulation applies automatically:
+
+| Group | Options (examples) |
 |---|---|
-| Scenario card | A track plus its events plus a codex entry |
-| `escalation_ladder` | Track levels and the event for each level |
-| `likelihood` (per world) | Track escalation probabilities, compressed for play |
-| `leading_indicators` | True signals in the feed |
-| `misconceptions` | Hype and noise signals, plus myth-busting lessons |
-| `impacts.channels` | Event damage per channel |
-| `exposure_modifiers` | Profile multipliers |
-| Preparation library | Shop items: cost, upkeep, protection, shelf life |
-| `during` / `after` / `choice_seeds` | Event choices |
-| `avoid` | Tempting wrong choices with lessons |
-| `response` | Society-meter effects and policy events |
-| Sources | Codex citations |
+| Water | Normal use; ration to the minimum from day 1, or once tap water fails |
+| Food | Eat fridge and freezer food first; ration or not |
+| Power | Priority order: medical devices, phones, light, fridge, fans or heaters, air purifier |
+| Stay or go | Shelter in place; evacuate on official order; evacuate when a need turns critical |
+| Neighbours | Keep to yourselves; check in; pool resources |
+| Information | Act on official sources only, or on whatever is circulating |
+| Safety | Where a generator runs; how cooking is done |
 
-**Game Suitability Index (GSI).** If `info_hazard_risk` is 4 or more, the scenario is codex-only. Otherwise:
+Strategies are where rationality tidbits land best. Deciding in advance is itself the lesson.
 
-GSI = 0.25·relevance + 0.25·actionability + 0.20·evidence + 0.15·narrative + 0.15·distinctiveness − 0.2·max(0, distress − 3).
+### 5.6 Scenarios
 
-Shortlist the top 10–12 with at least one per family and a mix of onset speeds.
+**What a scenario is.** A **timeline of public-system states**, covering power, water supply, water safety, stores, card payments, telecoms, healthcare, fuel, air quality, information quality and public order. Each scenario also has:
 
-**Likely v1 shortlist (hypothesis):** A1, A2, A3 (consequences only), A4, B2, B3, B4, C1, D1, D2, E2, F1. B1, B5 and B6 mainly appear as news signals: they matter enormously for the hidden world but barely touch a household directly.
+- a sampled duration;
+- a weather variant;
+- scripted events and a pool of random events.
 
-### 5.7 Tone and content rules
+**Where scenarios come from.** Each is built from one or more archetypes in the research catalog. The cause is explained at newspaper depth, and the real-world likelihood from the scenario card is shown in the codex as data.
 
-- Second person, present tense, plain language (aim for a reading age of about 13–14).
-- No gore, no graphic deaths, no ruins-and-gas-mask imagery. Severity is conveyed through consequences and choices.
-- **Fictional organisations and people in events** (for example, "a major AI lab", "Helix Labs"). Real events appear only in the codex and in "history" signals, with sources.
-- Content warnings and an intensity setting (gentle or standard).
-- Lessons are short, specific and actionable.
-- After heavy moments, offer a "this is a lot" panel with support resources and an off-ramp.
-- End with agency, never with despair.
+**Choosing or rolling.** Players can **choose** a scenario or **roll** one. Rolls use game weights per world and are fully reproducible from a seed, so friends can try the same disaster.
 
-### 5.8 Endings and debrief
+**Hypothesised first scenario set.** Gemini's phase G3 replaces these timelines with researched ones. Scale: 0 = normal, 1 = degraded, 2 = down or unsafe.
 
-- **Epilogue matrix:** personal outcome (thriving, holding, strained, overwhelmed) × society outcome (course-corrected, muddling, drifting, cliff).
-- **The cliff:** if a track reaches L7 and the cliff setting is on, the run ends with a calm, non-graphic epilogue about trajectory. The point is made by what was missing: *no pantry would have helped; only the responses after earlier warning shots could have.* The default is "epilogue"; gentle mode turns it off.
-- **Debrief:**
-  - Timeline of what happened, with real-world parallels.
-  - The hidden world revealed, plus your forecast calibration (Brier score).
-  - **The shadow run:** the same events applied to an unprepared you.
-  - The preparations that mattered most, and whether you over-prepared.
-- **Personal plan:** a checklist ordered by layer and cost tier, adapted to the profile, with real cost ranges and official sources. In the shipped app it can be copied, printed and downloaded.
+| Scenario | From archetype | Power | Tap water | Water safety | Stores | Card payments | Phone/internet | Healthcare | Fuel | Air | Information |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Grid Down | A2, E2 | 2 | 1 | 1 | 2 | 2 | 1 | 1 | 1 | 0 | 1 |
+| Poisoned Tap | A2 | 0 | 0 | 2 | 1 | 0 | 0 | 1 | 0 | 0 | 1 |
+| Frozen Payments | C1, C2 | 0 | 0 | 0 | 1 | 2 | 1 | 0 | 1 | 0 | 1 |
+| Silent Spread | A3 (consequences only) | 0 | 0 | 0 | 1 | 0 | 0 | 2 | 0 | 2 | 1 |
+| Empty Shelves | C3, E1 | 0 | 0 | 0 | 2 | 0 | 0 | 1 | 1 | 0 | 1 |
+| The Feed Lies | A4, D2 | 0 | 0 | 0 | 1 | 1 | 0 | 0 | 0 | 0 | 2 |
+| Shutdown Order | F1 | 0 | 0 | 0 | 1 | 1 | 2 | 0 | 0 | 0 | 2 |
+| Agent Cascade | B4, B5 | 1 | 0 | 0 | 1 | 1 | 1 | 1 | 1 | 0 | 1 |
 
-### 5.9 Frontend direction (Claude)
+Two or three classic disasters (a heatwave blackout, a winter storm, an earthquake) can sit alongside these for comparison. The same supplies apply, and that is itself a lesson: all-hazards preparation covers AI scenarios too.
+
+**What answers which failure:**
+
+| Failure | What helps |
+|---|---|
+| Power down | Stored power and solar, light, cooking fuel, warmth or cooling, eating fridge food first |
+| Tap water down | Stored water, sanitation supplies |
+| Water unsafe from germs | Filters, boiling (needs fuel), purification tablets |
+| Water unsafe from chemicals | Stored water only; most filters do not help |
+| Stores closed or empty | Food and everything else already stocked |
+| Card payments down | Cash |
+| Phone and internet down | Broadcast radio, printed contacts and maps, two-way radios |
+| Healthcare overloaded | First aid, a medication buffer arranged with a prescriber |
+| Air hazard | Respirators that fit, a sealed room, a purifier with power |
+| Information chaos | A verification strategy, a radio, trusted sources |
+
+### 5.7 The simulation model
+
+The simulation runs one step per day. The GPT brief has the exact rules.
+
+1. **Today's needs.** The household and the standards set them:
+   - water for drinking, cooking and hygiene (more in heat);
+   - calories;
+   - essential power for phones, light, medical devices, and the fridge if medicine needs it;
+   - medication;
+   - air protection when the air is hazardous;
+   - sanitation when toilets don't work;
+   - warmth or cooling when bad weather and an outage combine.
+2. **Today's supply:**
+   - tap water, if it is available and safe (upper floors lose it in a blackout);
+   - treated water, within what the treatment can handle and how much it can process;
+   - stored stock;
+   - solar power (panel watts × the day's sun);
+   - shops, only if they are open, have stock, and you can pay.
+3. **Allocation** follows the household's strategies.
+4. **Status:**
+   - each need's met share is recorded;
+   - severe shortfalls count toward the "days to critical" standards;
+   - health and morale move;
+   - events fire, and preparations or strategies can soften them.
+5. **Verdict:**
+   - **comfortable**: needs met throughout;
+   - **got through**: some shortfalls, nothing critical;
+   - **hardship**: serious shortfalls, nothing critical;
+   - **needed help from day N**: a need turned critical, so in reality the household would depend on outside help or evacuation from that day;
+   - **evacuated**: the household's strategy triggered leaving.
+
+"Survive" is expressed this way, calmly and realistically. There are never graphic outcomes.
+
+### 5.8 Debrief
+
+- **Verdict and self-sufficient days.** The **first failure** is stated in one sentence, for example: *"Day 4: drinking water ran out. Your filter can't remove the chemical contamination in this scenario."*
+- **What helped most.** Each item category is removed in turn and the scenario re-run.
+- **What to buy next.** The best improvement for the next 25, 50 or 100 of budget, found by re-running with each candidate added: *"Your next $50 is best spent on…"*
+- **Stress test.** The plan is run against hundreds of random scenarios. The report shows the share of each verdict, the weakest scenarios, and which need fails first most often, so players learn to think in distributions.
+- **Shopping list.** Quantities, prices and the total, plus a rotation calendar for items that expire, for use in real life.
+
+### 5.9 Tidbits: AI and rationality along the way
+
+Tidbits are short (about 70 words at most), accurate and sourced. There are three kinds:
+
+- **AI:**
+  - what warning shots are;
+  - how agents go wrong (reward hacking, the 2026 sandbox escape);
+  - why AI makes scams cheaper;
+  - what labs test for.
+- **Rationality:**
+  - base rates, expected value and calibration;
+  - the planning fallacy, normalcy bias and availability bias;
+  - the value of information and pre-commitment;
+  - survivorship bias (*"one good run isn't proof; try the stress test"*).
+- **Preparedness science:**
+  - why about 4 L per person per day;
+  - what filters remove and what they miss;
+  - carbon monoxide;
+  - the arithmetic of solar power.
+
+**Triggers:**
+
+- the start of a scenario;
+- a specific event;
+- a need running short;
+- the verdict;
+- purchase patterns (half the budget on one category, no water at all, storage full);
+- quiet moments.
+
+**Display:**
+
+- At most one tidbit every few simulated days.
+- Tidbits never block play.
+- A library collects every tidbit the player has seen.
+
+### 5.10 Modes
+
+- **Free plan:** profile, plan, one chosen scenario.
+- **Random roll:** a seeded random scenario, shareable with friends.
+- **Stress test:** one plan against many scenarios.
+- **Challenges:** preset profiles and budgets, such as *"$150, studio on the 14th floor, summer blackout"* or *"family of four, insulin in the fridge, winter."*
+- **Planner only:** no simulation; just the coverage dashboard and the shopping list.
+- **Later (v2):** decision moments during the simulation, such as whether to share water with a neighbour or whether to act on a rumour.
+
+### 5.11 Realism and safety rules
+
+1. **The model's assumptions are visible.** A "How this simulation works" panel lists every standard it uses, with sources.
+2. **No magic numbers.** Engine code contains none; numbers live in content packs built from `research/`, and design constants live in `tuning`.
+3. **No panic buying.** Buying during a crisis is limited and expensive in the model (shortages, cash-only shops), and a tidbit explains why to stock up in calm times.
+4. **No dangerous advice:**
+   - running a generator or stove indoors triggers carbon-monoxide events;
+   - medication buffers are always framed as arranged with a prescriber;
+   - there is no dosing guidance.
+5. **No brands or affiliate links.** Items are generic types with typical prices.
+6. **Scenario causes stay at newspaper depth.** The bio scenario appears only through its consequences.
+7. **Every result carries a disclaimer:** this is an educational simulation, not a guarantee or professional advice.
+
+### 5.12 Learning objectives
+
+By the end, a player can:
+
+1. Estimate realistic quantities: litres, calories and watt-hours per person per day.
+2. Match failures to the supplies that answer them, and know the traps: filters and chemicals, or solar with no sun or nowhere to put the panel.
+3. Make trade-offs under budget, space and shelf life, using marginal value.
+4. Think in distributions instead of single stories: base rates, stress tests, calibration.
+5. Recognise the biases that hurt in a crisis: normalcy bias, the planning fallacy, availability bias.
+6. Explain the AI warning shots behind the scenarios.
+7. Leave with a real shopping list and rotation plan.
+
+### 5.13 Frontend (Claude)
 
 **Screens:**
 
-1. Title
-2. Content note
-3. Profile (about ten questions)
-4. **Shelter hub:** cutaway illustration, meters, news feed, shop
-5. Event card
-6. Resolution and lesson
-7. Codex
-8. Debrief: timeline, shadow run, calibration
-9. Plan
+1. Start.
+2. Profile wizard, in five short steps.
+3. **Planner:**
+   - a catalog with category tabs and search;
+   - a storage view where items fill your closet, room or garage in proportion to their volume;
+   - budget and storage meters;
+   - the coverage dashboard;
+   - strategies.
+4. Scenario gallery, with Roll random and Stress test.
+5. **Simulation playback:**
+   - a day strip and system status icons;
+   - stock gauges draining;
+   - event and tidbit cards;
+   - play, pause and skip controls.
+6. **Debrief:**
+   - the verdict;
+   - a chart of stocks over time;
+   - the first failure;
+   - what helped and what to buy next.
+7. Stress-test report.
+8. Shopping list.
+9. Codex and tidbit library.
 
 **Design:**
 
-- **Visual language:** a public-safety field guide. High-legibility type and a signage-style display face. The shelter is drawn as a cutaway blueprint whose eight parts fill in as you prepare. Severity colours (pale yellow to deep crimson) are used only for events; calm neutrals everywhere else.
-- **Accessibility:** WCAG 2.2 AA. Colour is never the only cue. Fully keyboard-playable, events narrated for screen readers, reduced-motion support, adjustable text size, content intensity setting.
-- **Privacy:** no accounts and no tracking by default. The profile lives in local storage, with one-click export and delete.
-- **Offline:** an installable PWA that works with no network, with a printable plan. That suits a game about outages.
-- **Internationalisation:** all strings live in content packs; locale-aware dates and currency; regional versions of preparations.
+- **Visual language:** the public-safety field-guide identity of the blueprint page. The storage view is drawn as a blueprint cutaway, and severity colours are reserved for scenarios.
+- **Accessibility:** WCAG 2.2 AA, fully keyboard-playable, reduced-motion support, colour never the only cue.
+- **Privacy:** everything stays on the device, with no accounts and no tracking.
+- **Offline:** an installable PWA with a printable shopping list.
+- **Translation:** all text and prices live in content packs, with a currency per region.
 
 ---
 
@@ -444,11 +614,12 @@ Shortlist the top 10–12 with at least one per family and a mix of onset speeds
 ```
 warning-shots-game/
 ├── docs/FRAMEWORK.md              this document
-├── briefs/                        self-contained briefs for each model
+├── briefs/                        self-contained briefs for Gemini and GPT
 ├── schema/
-│   ├── research.schema.json       research data contract (Gemini → content)
-│   └── game-contract.ts           engine ↔ frontend ↔ content contract
-├── research/                      Gemini: scenarios/, incidents/, preparations/, sources/, memos/
+│   ├── research.schema.json       research and game-data contract (Gemini → content)
+│   └── game-contract.ts           content ↔ engine ↔ frontend contract
+├── research/                      Gemini: scenarios/, incidents/, preparations/, sources/,
+│                                  items/, standards/, scenario-specs/, tidbits/, memos/
 ├── tools/                         validation and import scripts
 ├── content/                       Claude: built content packs (later)
 ├── engine/                        GPT: @shelter/engine, pure TypeScript (later)
@@ -457,27 +628,35 @@ warning-shots-game/
 
 **Data flow:**
 
-1. `research/*.json` (validated)
-2. → content build (Claude)
-3. → `content/core-en.json`
-4. → engine (GPT; pure, deterministic `step(state, action)`)
-5. → frontend (Claude; renders `PlayerView`, dispatches `Action`)
+1. `research/*.json`, validated.
+2. The content build (Claude) selects the items, standards, scenarios and tidbits, converts units, and applies regional prices and strategies.
+3. It writes `content/core-<locale>.json`.
+4. The engine (GPT) runs on that pack.
+5. The frontend (Claude) displays the results.
+
+**Engine API** (`schema/game-contract.ts`). Every function is pure and deterministic.
+
+| Function | Used for |
+|---|---|
+| `checkPlan(profile, loadout, strategy)` | Cost, volume, weight and warnings, live in the planner |
+| `coverage(profile, loadout, strategy)` | The coverage dashboard, live |
+| `rollScenario(request)` | A fully resolved scenario instance from a seed |
+| `simulate(request)` | Day logs, verdict, first failure, what helped, tidbits |
+| `suggest(request, extraBudget)` | "What to buy next" |
+| `stressTest(profile, loadout, strategy, options)` | The distribution report |
+| `shoppingList(profile, loadout, today)` | The real-world list and rotation calendar |
+
+- **Codes, not text.** The engine returns codes and numbers; the frontend turns them into text, so the game can be translated.
+- **Playback.** The frontend calls `simulate` once and animates the day logs.
+- **Decision moments (v2)** would add a step-by-step variant.
 
 **Stack:**
 
 - TypeScript throughout.
-- The engine has zero runtime dependencies and uses Vitest.
-- The frontend is React with Vite (a recommendation).
-- JSON Schema validated with Ajv for research data.
-- npm workspaces once the engine and frontend exist.
-- Any static host, such as GitHub Pages.
-
-**Testability:**
-
-- Seeded random streams (world, feed, choices), so player choices never change which world events occur.
-- A pure step function.
-- The shadow run is a replay.
-- `view()` never leaks hidden state.
+- The engine has no runtime dependencies; tests use Vitest.
+- The frontend uses React and Vite.
+- Research data is validated with JSON Schema (Ajv).
+- npm workspaces; any static host.
 
 ---
 
@@ -485,43 +664,46 @@ warning-shots-game/
 
 | Work | Gemini | GPT | Claude | Owner |
 |---|---|---|---|---|
-| Incident sweep, scenario cards, sources | **Does it** | | Reviews schema fit and hazards | Approves |
-| Likelihood estimates | **Does it** | Red-teams | Red-teams | Approves |
-| Preparation library | **Does it** | | Reviews | Approves |
-| Game content packs | Provides hooks and choice seeds | Reports balance | **Does it** | Approves tone |
-| Engine | | **Does it** | Owns the contract | Approves |
+| Warning-shot catalog, incidents, likelihoods | **Does it** | Red-teams likelihoods | Reviews schema fit and hazards; red-teams | Approves |
+| Item catalog and prices, per region | **Does it** | | Reviews format | Approves |
+| Consumption and physics standards | **Does it** | Flags missing or implausible values | Reviews | Approves |
+| Scenario specs (system timelines) | **Does it** | | Converts to content; reviews hazards | Approves |
+| Tidbits | **Writes and sources them** | | Edits tone and length | Approves |
+| Strategies, verdict thresholds, game weights | Supplies evidence | Tunes in the engine | **Designs** | Approves |
+| Content packs | | | **Does it** | Approves |
+| Simulation engine | | **Does it** | Owns the contract | Approves |
 | Frontend | | Consulted | **Does it** | Approves |
-| Contract changes | Proposes | Proposes | **Maintains** | Approves |
 
 **Rules:**
 
-1. **The repository is the single source of truth.** Every handoff is a file in the repo, not a chat transcript.
-2. **Each model gets its brief plus the contract it codes against.** Gemini: `briefs/gemini-research-brief.md`, `schema/research.schema.json` and the WS-A1 example. GPT: `briefs/gpt-engine-brief.md` and `schema/game-contract.ts`.
-3. **Pasting from Gemini:** ask Gemini to output each file as a `File: research/...` line followed by a fenced JSON block. Save the reply as a `.md` file and run `node tools/import-files.mjs reply.md`. It writes the files (only under `research/`) and runs the validator.
+1. **The repository is the single source of truth.** Every handoff is a file in the repo.
+2. **Each model gets its brief plus the contract it codes against:**
+   - Gemini: `briefs/gemini-research-brief.md`, `schema/research.schema.json` and the format examples.
+   - GPT: `briefs/gpt-engine-brief.md` and `schema/game-contract.ts`.
+3. **Pasting from Gemini.** Ask Gemini to output each file as a `File: research/...` line followed by a fenced JSON block. Save the reply as a `.md` file and run `node tools/import-files.mjs reply.md`. It writes files only under `research/`, then runs the validator.
 4. **Cross-checks:**
-   - **Citation audit:** Claude spot-checks 20% of new citations in each batch; above a 5% error rate, the batch goes back.
-   - **Hazard review:** Claude reviews A2, A3 and A5 cards before game use.
-   - **Likelihood red team:** GPT and Claude argue the opposite case on each estimate.
-5. **Branches:** `research/<phase>`, `engine/<topic>`, `frontend/<topic>`, merged by the owner through small PRs.
+   - Claude spot-checks 20% of new citations in each batch; above a 5% error rate, the batch goes back.
+   - Claude reviews scenario causes for hazards.
+   - GPT's engine flags standards that look implausible.
+   - GPT and Claude red-team the likelihood estimates.
+5. **Branches:** `research/<phase>`, `engine/<topic>` and `frontend/<topic>`, merged by the owner through small PRs.
 
 ---
 
 ## 8. Roadmap
 
-Ordered by dependency rather than by date.
+Ordered by dependency, not dates.
 
 | Milestone | Contents | Depends on | Done when |
 |---|---|---|---|
-| **M0 Framework** | This document, schemas, seed data, briefs | none | The owner approves the taxonomy, contracts and roles |
-| **M1 Evidence base** | R1–R2 | M0 | Validator passes; landscape and taxonomy memos reviewed |
-| **M2 Cards and likelihoods** | R3–R4 | M1 | Shortlisted cards `reviewed`, no placeholders |
-| **M3 Preparation library** | R5 | M0 (parallel with M2) | At least 60 preparations across eight layers |
-| **M4 Vertical slice** | Drill *The Voice on the Phone*, end to end: content (Claude), engine (GPT), frontend (Claude) | M0 and the WS-A1 card | A stranger can play it in 10 minutes and gets a plan |
-| **M5 Campaign alpha** | 10–12 tracks, 20 turns, debrief, plan, balance report | M2, M3, M4 | Balance targets met (engine brief) |
-| **M6 Beta** | Playtests with 5–10 people (not only technical ones), expert review (AI safety and emergency management), accessibility audit, gentle mode, one translation | M5 | Issues triaged and fixed |
-| **M7 Launch and living updates** | Static site or PWA; quarterly research refresh; content versions tied to research snapshots | M6 | Public URL |
-
-**Why a vertical slice first:** it tests the whole pipeline (card → content → engine → UI → plan) cheaply before 26 cards and a full campaign depend on it.
+| **M0 Framework v0.2** | This document, contracts, format examples, briefs | none | The owner approves the game design, contracts and roles |
+| **M1 Evidence base** | R1, then R2 | M0 | Validator passes; landscape memo reviewed |
+| **M2 Core game data** | G2 standards; G1 items for one region (about 40 core items first); G3 Grid Down spec; G4 first 20 tidbits | M0 | No placeholders left in these files |
+| **M3 Engine core** | GPT E1–E3: `checkPlan`, `coverage`, `rollScenario`, `simulate` | M0 (fixtures), then M2 | Engine tests and sanity checks pass |
+| **M4 Vertical slice** | Profile → planner → Grid Down → playback → debrief, with content and frontend (Claude) and engine (GPT) | M2, M3 | A first-time player finishes a plan and a run in 10 minutes |
+| **M5 Alpha** | All eight scenarios, seeded random rolls, stress test, "what to buy next", challenges, shopping list | M4; G3–G4 complete; R3–R4 for the codex | Sanity targets met; balance report |
+| **M6 Beta** | Playtests with 5–10 people (not only technical ones), expert review (emergency management and AI safety), accessibility audit, a second region | M5 | Issues triaged and fixed |
+| **M7 Launch and living updates** | Installable web app; quarterly refresh of prices and research | M6 | Public URL |
 
 ---
 
@@ -529,49 +711,55 @@ Ordered by dependency rather than by date.
 
 | Risk | Mitigation |
 |---|---|
-| Invented or stale sources from model research | Link status, the validator, citation audits, `research_cutoff`, quarterly refresh |
-| False precision | Ranges, worlds, resolution criteria; dice kept separate from data |
-| Doom or distress | Calm tone, agency, gentle mode, support resources, non-graphic epilogue |
-| Information hazards | Guardrails in §3.8, hazard review, A3 shown through consequences only |
-| Prepping fantasy, hoarding | Over-preparation penalties, community layer, explicit "don't hoard" lessons |
-| Political sensitivity | Fictional organisations in events; real events only in the codex with sources; non-partisan framing |
-| Three models drifting apart | One contract file, versioning, `validateContent`, small PRs, vertical slice first |
-| Reality moving faster than the catalog | Living catalog, quarterly refresh, versioned content |
-| Defamation; medical or financial advice | Fictional names; general education with official links; disclaimers |
-| Privacy | Profile stays on device; no tracking by default |
+| False sense of security ("the game says I'd survive") | Verdicts say "in this model"; the stress test shows where plans fail; a disclaimer on every result |
+| Invented or stale data | Sources and placeholder flags enforced by the validator; dated prices; quarterly refresh |
+| False precision | Ranges in the research; the model's assumptions visible in the game |
+| Encouraging hoarding or panic buying | Crisis buying is limited in the model; tidbits explain stocking up in calm times; rotation guidance |
+| Dangerous advice | No dosing; medicine framed as arranged with a prescriber; carbon-monoxide events for unsafe generator or stove use |
+| Distress | Calm wording; "needed outside help" instead of death; gentle mode |
+| Information hazards | Scenario causes at newspaper depth; the bio scenario shown through its consequences only |
+| Commercial bias | Generic items only; no brands or affiliate links |
+| Three models drifting apart | One contract, versioning, the validator and `validateContent`; vertical slice first |
+| Privacy | The profile stays on the device |
 
 ---
 
 ## 10. Decisions for the owner (Claude's defaults in brackets)
 
 1. **Audience** [general public 16+, with a gentle classroom mode]
-2. **Launch regions and languages** [English; global framing with US and EU cost references; which region next?]
-3. **Platform** [web, installable as a PWA; native mobile later if wanted]
-4. **The cliff** [non-graphic "epilogue" by default; off in gentle mode]
-5. **Player-facing title** [keep "Personal Customized Realistic Shelter" as the project name; consider a shorter title for players, such as *Shelter: Warning Shots*, *Ready Before* or *Signal & Shelter*]
-6. **Who writes game content packs** [Claude, from Gemini's hooks and GPT's balance reports]
-7. **Stack** [TypeScript; React with Vite]
-8. **Real names in events** [fictional in events, real in the codex]
+2. **Launch region and currency** [US prices first, because guidance and price data are easiest to find; which region next?]
+3. **Classic disasters alongside the AI scenarios** [yes, two or three, for comparison]
+4. **Verdict wording** ["got through" or "would need outside help from day N"; no death outcomes]
+5. **Decisions during the simulation** [v1: automatic playback with strategies set in advance; v2: decision moments]
+6. **Budget model** [a one-off budget at the start in v1; "build it up over months" later]
+7. **Player-facing title** [keep the project name; consider a shorter one such as *Shelter: Warning Shots*, *Ready Before* or *Signal & Shelter*]
+8. **Stack** [TypeScript; React and Vite]
+9. **Items** [generic types with typical prices; no brands or affiliate links]
 
 ---
 
 ## 11. Contract changelog
 
 - **0.1.0 (2026-11-29):** initial `research.schema.json` and `game-contract.ts`.
+- **0.2.0 (2026-11-29):** the game is redesigned as a supply planner and disaster simulator. `research.schema.json` adds `item_catalog`, `standards`, `scenario_spec` and `tidbit_set`. `game-contract.ts` is rewritten around `checkPlan`, `coverage`, `rollScenario`, `simulate`, `suggest`, `stressTest` and `shoppingList`.
 
 ---
 
 ## Appendix A: glossary
 
-- **Archetype:** a type of warning shot (WS-A1 to WS-F2).
-- **Track:** an archetype's escalation ladder in the game.
-- **Channel:** one of the ten ways harm reaches a person.
-- **Layer:** one of the eight parts of the shelter.
-- **World:** plateau, steady or fast; hidden during the game.
-- **Society meter:** hidden collective response; damps escalation.
-- **Shadow run:** the same events applied to an unprepared player.
+- **Archetype:** a type of AI warning shot in the research catalog (WS-A1 to WS-F2).
+- **Scenario:** a playable disaster built from one or more archetypes (SCN-…).
+- **System:** a public service a scenario disrupts (power, water supply, stores…).
+- **Need:** what a household consumes each day (water, food, power…).
+- **Coverage:** how many days a plan covers each need with every system down.
+- **Loadout:** the player's purchases.
+- **Strategy:** a decision made in advance and applied during the simulation.
+- **Verdict:** comfortable, got through, hardship, needed help, or evacuated.
+- **Self-sufficient days:** days before any need turned critical.
+- **Stress test:** one plan run against many random scenarios.
+- **Standard:** a sourced number the simulation runs on.
+- **Tidbit:** a short popular-science note about AI, rational thinking or preparedness.
 - **No-regret:** worth doing even if nothing bad happens.
-- **GSI:** Game Suitability Index.
 
 ## Appendix B: seed reading list (Gemini verifies and extends)
 

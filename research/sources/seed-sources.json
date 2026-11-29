@@ -1,6 +1,6 @@
 {
   "record_type": "source_ledger",
-  "schema_version": "0.1",
+  "schema_version": "0.2",
   "notes": "Seed ledger written with the framework on 2026-11-29. Most entries were recalled or seen in search results and have NOT been opened and checked: see link_status. Phase R1 task 1 is to verify every entry that is not 'verified', fill missing URLs, and correct titles and dates.",
   "sources": [
     {

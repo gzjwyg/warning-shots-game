@@ -1,6 +1,6 @@
 {
   "record_type": "scenario_card",
-  "schema_version": "0.1",
+  "schema_version": "0.2",
   "id": "WS-A1",
   "title": "Synthetic Fraud Wave",
   "family": "A",

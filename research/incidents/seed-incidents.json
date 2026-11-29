@@ -1,6 +1,6 @@
 {
   "record_type": "incident_log",
-  "schema_version": "0.1",
+  "schema_version": "0.2",
   "research_cutoff": "2026-11-29",
   "notes": "Seed precursor log written with the framework. Entries from before mid-2026 were written from memory; 2026 entries come from news search results and two articles read on 2026-11-29. Nothing here is verified against primary sources unless 'verification' says so. Phase R1 verifies, corrects and extends this log to at least 60 entries.",
   "incidents": [

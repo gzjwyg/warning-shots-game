@@ -1,37 +1,49 @@
 # Warning Shots → Personal Customized Realistic Shelter
 
-A research catalog of AI **warning shots** (serious but recoverable AI incidents that could happen before any existential-scale catastrophe) and an educational browser game built on it. In the game you live through 2027–2036 as yourself, build a "shelter" of eight real-world resilience layers, and leave with a personal preparedness plan you can actually use.
+An educational browser game, built on a research catalog of AI **warning shots** (serious but recoverable AI incidents that could happen before any existential-scale catastrophe):
+
+1. Enter your budget, home, storage space and household.
+2. Plan purchases of emergency supplies: water, food, water purifiers, solar panels, masks and more.
+3. Choose a disaster scenario or roll a random one.
+4. Watch, day by day, whether your plan would really get you through.
+
+Short notes about AI and rational thinking appear along the way, and you leave with a real shopping list.
 
 *Personal Customized Realistic Shelter* is a working title.
 
-**Status:** M0, the framework, is in review. No game code yet.
+**Status:** M0, the framework (v0.2), is in review. No engine or frontend code yet.
 
 ## Start here
 
 | If you are... | Read |
 |---|---|
-| The project owner | [`docs/FRAMEWORK.md`](docs/FRAMEWORK.md), especially §0 and §10 (decisions) |
-| Gemini (research) | [`briefs/gemini-research-brief.md`](briefs/gemini-research-brief.md) + [`schema/research.schema.json`](schema/research.schema.json) + the [WS-A1 example card](research/scenarios/WS-A1-synthetic-fraud-wave.json) |
-| GPT (engine) | [`briefs/gpt-engine-brief.md`](briefs/gpt-engine-brief.md) + [`schema/game-contract.ts`](schema/game-contract.ts) |
-| Claude (contracts, content, frontend) | `docs/FRAMEWORK.md` §5.9 and §6 |
+| The project owner | [`docs/FRAMEWORK.md`](docs/FRAMEWORK.md), especially §0, §5 (the game) and §10 (decisions) |
+| Gemini (research and all data) | [`briefs/gemini-research-brief.md`](briefs/gemini-research-brief.md) + [`schema/research.schema.json`](schema/research.schema.json) + the format examples in `research/` |
+| GPT (simulation engine) | [`briefs/gpt-engine-brief.md`](briefs/gpt-engine-brief.md) + [`schema/game-contract.ts`](schema/game-contract.ts) |
+| Claude (contracts, content, frontend) | `docs/FRAMEWORK.md` §5.13 and §6 |
 
-## The core model
+## The core loop
 
-**Many causes → ten personal impact channels → eight shelter layers.**
+**Describe → Plan → Choose a scenario → Simulate → Debrief → Iterate.**
 
-- **26 archetypes** in 6 families: A misuse, B misalignment and loss of control, C accidents, D structural shifts, E geopolitics, F response shocks.
-- **10 channels**, the ways harm reaches a person: utilities, money, income, information, health, safety, supplies, wellbeing, rights, services.
-- **8 layers** of the shelter: foundation, pantry, locks, windows, workshop, porch, hearth, and antenna. Antenna is civic voice, the only layer that acts on causes.
-- **Severity ladder L0–L7.** Warning shots are L0–L6; L7 is the cliff.
-- **Likelihoods** are ranges, conditioned on three worlds: plateau, steady climb or fast takeoff.
+- **Profile:** budget, region, household members and their needs, home type and floor, outdoor space, storage space, climate, existing assets.
+- **Planner:** generic supply items with price, volume, shelf life and capacity. Budget and storage are hard limits. A coverage dashboard shows how many days each need is covered.
+- **Scenarios:** timelines of public-system failures (power, tap water, water safety, stores, card payments, telecoms, healthcare, air…). They are built from the warning-shot catalog, and can be chosen or rolled from a shareable seed.
+- **Debrief:**
+  - a verdict: comfortable, got through, hardship, needed outside help from day N, or evacuated;
+  - the first failure;
+  - what helped most and what to buy next;
+  - a stress test across many scenarios;
+  - a shopping list.
 
 ## Repository map
 
 ```
 docs/        FRAMEWORK.md: the plan everyone works from
 briefs/      self-contained briefs for Gemini and GPT
-schema/      the contracts: research.schema.json (research data), game-contract.ts (engine ↔ frontend)
-research/    scenarios/, incidents/, preparations/, sources/, memos/ (seed data now; Gemini extends it)
+schema/      research.schema.json (research and game data), game-contract.ts (content ↔ engine ↔ frontend)
+research/    warning-shot research (scenarios/, incidents/, preparations/, sources/) and game data
+             (items/, standards/, scenario-specs/, tidbits/); seed data and format examples for now
 tools/       validate-research.mjs, import-files.mjs
 content/     game content packs built from research (later, Claude)
 engine/      @shelter/engine, pure TypeScript (later, GPT)
@@ -46,25 +58,25 @@ Install the dev dependencies once (Node 18+):
 npm install
 ```
 
-Validate everything under `research/` against the schema and check cross-references:
+Validate everything under `research/` against the schema and check cross-references, timelines and placeholders:
 
 ```bash
 npm run validate
 ```
 
-Treat warnings as errors, which is required before a card is marked `verified`:
+Treat warnings as errors, which is required before data is marked `verified`:
 
 ```bash
 npm run validate:strict
 ```
 
-Type-check the engine/frontend contract:
+Type-check the content/engine/frontend contract:
 
 ```bash
 npm run check:contract
 ```
 
-Import files from a pasted Gemini reply (`File: research/...` + a fenced block per file), then validate:
+Import files from a pasted Gemini reply (`File: research/...` plus a fenced block per file), then validate:
 
 ```bash
 node tools/import-files.mjs reply.md
@@ -73,7 +85,8 @@ node tools/import-files.mjs reply.md
 ## Ground rules
 
 - The repository is the single source of truth. Every handoff between models is a file here.
-- Never invent sources. Every source carries a reliability grade and a link status.
-- No information hazards: mechanisms are described at newspaper-explainer depth only.
-- Game dice are not data. In-game probabilities are tuned for learning; real-world estimates are shown in the codex with sources.
-- Calm, proportionate, community-minded preparation. No bunker fantasies.
+- Every number in the game comes from sourced research or from documented design constants. There are no magic numbers in code.
+- Never invent sources or prices. Unsourced values stay marked as placeholders.
+- Game dice are not data. Random rolls use game weights; real-world likelihoods are shown in the codex as sourced ranges.
+- Calm, realistic verdicts ("would need outside help from day 4"), with no graphic outcomes.
+- No brands or affiliate links, no medication dosing, and no information hazards.

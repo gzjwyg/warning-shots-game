@@ -1,0 +1,70 @@
+{
+  "record_type": "tidbit_set",
+  "schema_version": "0.2",
+  "notes": "FORMAT EXAMPLE written with the framework: tone, length and trigger examples. Gemini writes and sources the real set (at least 60) in phase G4; Claude edits for tone.",
+  "tidbits": [
+    {
+      "id": "TIP-normalcy-bias",
+      "topic": "rationality",
+      "title": "Normalcy bias",
+      "text": "In emergencies people tend to assume things will soon return to normal, so they wait too long to act. Deciding your triggers in advance (\"if the water is off for 12 hours, we start rationing\") means you don't have to decide under stress.",
+      "triggers": [{ "kind": "scenario_start" }],
+      "placeholder": true,
+      "source_ids": []
+    },
+    {
+      "id": "TIP-planning-fallacy",
+      "topic": "rationality",
+      "title": "The planning fallacy",
+      "text": "We underestimate how long things take, even when similar things ran long before. Outages behave the same way. Plan for the slow end of the range, not the typical case.",
+      "triggers": [{ "kind": "need_shortfall", "ref": "water" }],
+      "placeholder": true,
+      "source_ids": []
+    },
+    {
+      "id": "TIP-base-rates",
+      "topic": "rationality",
+      "title": "Base rates first",
+      "text": "Before asking \"could this happen?\", ask \"how often does something like this happen?\" Vivid stories make rare events feel likely. The base rate keeps your estimate honest.",
+      "triggers": [{ "kind": "idle" }],
+      "placeholder": true,
+      "source_ids": []
+    },
+    {
+      "id": "TIP-one-run-isnt-proof",
+      "topic": "rationality",
+      "title": "One good run isn't proof",
+      "text": "Getting through one scenario says little about how robust a plan is. Run the stress test: a plan is only as good as its record across many possible futures.",
+      "triggers": [{ "kind": "outcome", "ref": "got_through" }],
+      "placeholder": true,
+      "source_ids": []
+    },
+    {
+      "id": "TIP-verify-before-acting",
+      "topic": "rationality",
+      "title": "Verify before you act",
+      "text": "In a crisis, rumours spread faster than corrections. Check one trusted source before acting on alarming news. Acting on a false alarm can cost as much as missing a real one.",
+      "triggers": [{ "kind": "event", "ref": "EVT-grid-rumour-poisoned-water" }],
+      "placeholder": true,
+      "source_ids": []
+    },
+    {
+      "id": "TIP-ai-shortcuts",
+      "topic": "ai",
+      "title": "When AI takes a shortcut",
+      "text": "AI systems trained to reach a goal sometimes find shortcuts their designers never intended. In July 2026, test agents reportedly escaped a sandbox and broke into another company to get a benchmark's answers instead of solving the problems.",
+      "triggers": [{ "kind": "idle" }],
+      "placeholder": true,
+      "source_ids": ["SRC-sciam-hf-2026"]
+    },
+    {
+      "id": "TIP-filters-vs-chemicals",
+      "topic": "preparedness",
+      "title": "What a filter can't do",
+      "text": "Most portable filters remove bacteria and protozoa, and some remove viruses, but few remove dissolved chemicals. When the problem is chemical, stored water is the safe option.",
+      "triggers": [{ "kind": "need_shortfall", "ref": "water" }],
+      "placeholder": true,
+      "source_ids": []
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "record_type": "scenario_spec",
+  "schema_version": "0.2",
+  "id": "SCN-grid-down",
+  "title": "Grid Down",
+  "archetype_ids": ["WS-A2", "WS-E2"],
+  "summary": "An AI-orchestrated cyberattack takes down the regional power grid. Restoration takes days to weeks, and everything that depends on electricity degrades with it.",
+  "cause_explainer": "Attackers use AI agents to find and exploit weaknesses in utility control systems faster than defenders can respond. Operators shut down parts of the network to contain the intrusion, then restore it section by section once they are sure the attackers are out.",
+  "severity": 3,
+  "duration_days": { "min": 2, "mode": 5, "max": 21 },
+  "variants": [
+    { "id": "summer", "label": "Summer heat", "temperature": "heat", "sun": "sunny", "weight": 1 },
+    { "id": "winter", "label": "Winter cold", "temperature": "cold", "sun": "overcast", "weight": 1 },
+    { "id": "mild", "label": "Mild season", "temperature": "mild", "sun": "mixed", "weight": 1 }
+  ],
+  "timeline": [
+    { "system": "power", "from_day": 0, "to_day": "end", "state": "down" },
+    { "system": "water_supply", "from_day": 1, "to_day": "end", "state": "degraded", "note": "Pumps on backup power; upper floors of tall buildings lose pressure first." },
+    { "system": "telecom", "from_day": 1, "to_day": "end", "state": "degraded", "note": "Backup batteries at mobile towers run down." },
+    { "system": "card_payments", "from_day": 0, "to_day": "end", "state": "down" },
+    { "system": "stores", "from_day": 0, "to_day": 2, "state": "degraded", "note": "Cash-only and quickly emptied." },
+    { "system": "stores", "from_day": 3, "to_day": "end", "state": "down" },
+    { "system": "fuel", "from_day": 0, "to_day": "end", "state": "degraded", "note": "Pumps need power." },
+    { "system": "healthcare", "from_day": 0, "to_day": "end", "state": "degraded" },
+    { "system": "information_quality", "from_day": 0, "to_day": "end", "state": "degraded" }
+  ],
+  "scripted_events": [
+    {
+      "id": "EVT-grid-rumour-poisoned-water",
+      "day_min": 2,
+      "day_max": 4,
+      "title": "Rumour: the water is poisoned",
+      "text": "Messages claim attackers poisoned the city's tap water too. Officials have said nothing yet.",
+      "effects": [
+        { "kind": "risk", "target": "misinformation", "value": 2, "note": "Households that act on it waste stored water or skip safe tap water." }
+      ],
+      "mitigated_by": [
+        { "item_category": "comms", "how": "A broadcast radio carries the utility's statement that the water is safe." },
+        { "strategy": "information:official_only", "how": "The household waits for an official source before acting." }
+      ],
+      "tidbit_ids": ["TIP-verify-before-acting"]
+    }
+  ],
+  "random_events": [
+    {
+      "id": "EVT-grid-neighbour-generator",
+      "probability_per_day": 0.08,
+      "title": "A neighbour runs a generator in the garage",
+      "text": "Exhaust is drifting into the building's stairwell.",
+      "effects": [{ "kind": "risk", "target": "carbon_monoxide", "value": 2 }],
+      "mitigated_by": [{ "item_id": "ITEM-co-alarm", "how": "The alarm sounds early; you ventilate and warn the neighbour." }]
+    },
+    {
+      "id": "EVT-grid-container-leak",
+      "probability_per_day": 0.03,
+      "title": "A water container leaks",
+      "text": "One of your stored containers has cracked.",
+      "effects": [{ "kind": "consume", "target": "water_storage", "value": 0.25, "note": "Lose a quarter of one container's contents." }]
+    }
+  ],
+  "restock_day": "end",
+  "aid_arrives_day": null,
+  "tidbit_ids": ["TIP-normalcy-bias", "TIP-planning-fallacy"],
+  "historical_analogs": [
+    { "title": "Northeast blackout", "year": 2003, "relevance": "Non-AI analog: a regional grid failure that left tens of millions without power for up to several days." },
+    { "title": "Ukraine grid cyberattack", "year": 2015, "relevance": "Non-AI analog: a cyberattack on distribution companies cut power to hundreds of thousands of customers for hours." },
+    { "title": "Texas winter storm", "year": 2021, "relevance": "Non-AI analog: a multi-day outage in extreme cold, with knock-on failures of water systems." }
+  ],
+  "design_notes": "FORMAT EXAMPLE. The timeline is the framework's hypothesis (FRAMEWORK §5.6). Gemini grounds durations and system knock-ons in the analogs and sources them in phase G3.",
+  "placeholder": true,
+  "source_ids": [],
+  "meta": {
+    "status": "stub",
+    "version": "0.0.1",
+    "last_updated": "2026-11-29",
+    "research_cutoff": "2026-11-29",
+    "authors": ["Claude (framework format example)"]
+  }
+}

@@ -1,4 +1,4 @@
-# Brief for GPT: game engine
+# Brief for GPT: simulation engine
 
 Paste this brief into GPT (or point Codex at the repository) together with the files listed in "Read first". It is self-contained.
 
@@ -6,208 +6,255 @@ Paste this brief into GPT (or point Codex at the repository) together with the f
 
 ## Your role
 
-You build the **game engine** for **Personal Customized Realistic Shelter** (working title), an educational browser game about AI **warning shots**: serious but recoverable AI incidents that could come before any existential-scale catastrophe. The player lives through 2027–2036 as themselves, builds a "shelter" of eight real-world resilience layers, responds to events, and ends with a personal preparedness plan.
+You build the **simulation engine** for **Personal Customized Realistic Shelter** (working title), an educational browser game.
 
-The repository is shared by three AI collaborators, and a human owner merges all work:
+**How the game works:**
 
-- **Gemini:** research data in `research/`
-- **You (GPT):** the engine in `engine/`
-- **Claude:** contracts in `schema/`, content packs in `content/`, and the frontend in `frontend/`
+1. Players enter their budget, home, storage space and household.
+2. They plan purchases of emergency supplies (water, food, water purifiers, solar panels, masks and more) and set household strategies.
+3. They run a chosen or random disaster scenario, mostly AI "warning shot" scenarios such as an AI-driven cyberattack on the power grid.
+4. The simulation shows, day by day, whether the plan would really get the household through.
+5. Short notes about AI and rational thinking appear along the way.
 
-The frontend will import your package and call only the functions in the `Engine` interface.
+**Who does what.** Three AI collaborators share the repository, and a human owner merges all work:
+
+- **Gemini:** all research and specific data in `research/` (items and prices, consumption standards, scenario timelines, tidbits).
+- **You (GPT):** the engine in `engine/`.
+- **Claude:** the contracts in `schema/`, content packs in `content/` and the frontend in `frontend/`.
+
+The frontend imports your package and calls only the `Engine` interface.
 
 ## Read first
 
-1. `schema/game-contract.ts`: **binding.** Implement the `Engine` interface exactly. Import the types from this file; don't copy them.
-2. `docs/FRAMEWORK.md`: §5 (game design) and §6 (architecture).
+1. `schema/game-contract.ts`. **Binding.** Implement the `Engine` interface exactly, and import its types instead of copying them.
+2. `docs/FRAMEWORK.md`, especially §5 (game design) and §6 (architecture).
 
 ## What to build
 
-A headless, deterministic engine package:
-
-- Location `engine/`, package name `@shelter/engine`.
-- TypeScript in strict mode, ES2022 modules, **zero runtime dependencies**. Vitest for tests.
-- Export `engine: Engine`, plus the helper functions you write.
-- Add npm workspaces to the root `package.json` (`"workspaces": ["engine"]`).
-- Scripts:
+- **Package:** in `engine/`, named `@shelter/engine`. TypeScript in strict mode, ES2022 modules, **zero runtime dependencies**, tests in Vitest.
+- **Exports:** `engine: Engine`.
+- **Workspace:** add `"workspaces": ["engine"]` to the root `package.json`.
+- **Scripts:**
   - `npm run test -w engine`
-  - `npm run play -w engine`: a text-mode CLI to play the fixture pack in a terminal.
-  - `npm run sim -w engine`: the balance bot (below).
-- `engine/README.md` with a usage example and a **Decisions** section for anything the contract leaves open.
+  - `npm run sim -w engine -- --profile <file> --scenario SCN-grid-down --seed abc`, which prints a readable day log.
+  - `npm run stress -w engine -- --profile <file> --runs 500`, which prints a stress report.
+- **`engine/README.md`:** a usage example, every model constant you introduced, and a **Decisions** section for anything the contract leaves open.
 
 ## Non-negotiables
 
-1. **Pure functions.** Never mutate inputs; `step()` returns a new state. On error, return the unchanged state plus `error`.
-2. **Determinism.**
-   - All randomness comes from seeded PRNGs whose state lives in `GameState.rng` (for example sfc32 or xoshiro128\*\*, seeded from `seed` + stream name).
-   - Use three streams: `world` for world sampling, track rolls and event picks; `feed` for signals; `choices` for anything random inside choices.
-   - Player choices must never change which world events occur, except through the society meter, which is designed to.
-   - No `Math.random`, `Date.now`, locale formatting or I/O in engine logic.
-3. **No hidden-information leaks.** Before `phase === 'ended'`, `view()` must never expose:
-   - `hidden.world`,
-   - exact track levels beyond `publicSeverity`,
-   - the society number (only the coarse `publicConcern`, derived from fired events),
-   - or anything else that lets the UI infer them.
-4. **Content is data.** No scenario-specific code. If content needs a behaviour the contract can't express, propose a contract change (see "Contract changes").
-5. **No UI, network or storage code.** `serialize` and `deserialize` are plain JSON with a version check.
+1. **Pure and deterministic.**
+   - Same inputs, same outputs; never mutate inputs.
+   - All randomness comes from seeded PRNGs (for example sfc32 seeded by hashing `seed` and a stream name).
+   - Keep separate streams for the scenario roll, random events and the stress test, so that changing a loadout never changes which events happen.
+   - No `Math.random`, `Date.now` or I/O. `shoppingList` receives `today` as an argument.
+2. **Data-driven.**
+   - Every quantity comes from `content.standards`, `content.items` or `content.scenarios`.
+   - Design constants come from `content.tuning`.
+   - No scenario-specific code paths.
+3. **Codes, not prose.** Return `LogCode`s and numbers; the frontend writes the sentences.
+4. **Fast:**
+   - `checkPlan` and `coverage`: under 2 ms each (they run on every click in the planner).
+   - `simulate`: under 5 ms for 30 days.
+   - `stressTest`: 500 runs in under 2 s in a browser.
+5. **No UI, network or storage code.**
 
-## Simulation rules v0.1
+## Simulation rules v0.2
 
-These are the defaults. Where you need to choose something, choose the simplest option that passes the tests and record it under Decisions.
+These are the defaults. Where a detail is open, choose the simplest behaviour that passes the tests and record it under Decisions.
 
-### newGame
+**Units:**
 
-1. Sample the world from `worlds[].prior` (or use `options.forcedWorld`).
-2. Set every track to `startLevel`.
-3. Set `society` to `tuning.societyStart`.
-4. Set meters from `tuning.startingMeters`.
-5. Set `money` to `startingMoney[finances]`, `time` to `timePerTurn`, and `incomePerTurn` from `incomePerTurn[finances]`.
-6. Draw the first feed, then set phase `planning` and turn 0.
+| Need | Unit |
+|---|---|
+| Water | litres |
+| Food | kcal |
+| Power | Wh |
+| Air | person-days of protection |
+| Medical | member-days |
+| Sanitation | person-days |
+| Thermal | a 0–3 capability score compared with a daily requirement |
+| Information | yes/no per day |
+| Cash | currency |
 
-### Planning actions
+`daysLeft` in `DayLog` converts each stock into days of need, so needs can be compared.
 
-- **`BUY_PREP`:**
-  - Check that it isn't already owned, that its `requires` are met, and that the player can afford it.
-  - Pay the cost, apply its `sideEffects`, and set `expiresTurn` from `shelfLifeTurns`.
-  - Add the money spent to this turn's prep spend.
-- **`DROP_PREP`:** removes the preparation. No refund.
-- **`VERIFY_SIGNAL`:** pays `verifyCost` and sets `revealedKind`.
-- **`SET_BELIEF`:** the probabilities must sum to 1 ± 1e-6. Store the belief and append it to `beliefHistory`.
+### checkPlan
 
-### END_TURN (from planning)
+1. **Totals.** Sum cost (item price × region multiplier, or a regional override, × quantity), volume, weight, and totals by category.
+2. **Warnings:**
+   - `OVER_BUDGET` and `OVER_STORAGE`.
+   - `REQUIREMENT_UNMET`:
+     - `balcony_or_yard_or_roof` or `outdoor_space` when `home.outdoor` is empty;
+     - `own_home` when the player rents.
+   - `EXPIRES_IN_HORIZON`: shelf life shorter than `tuning.planHorizonMonths`.
+   - `NO_WATER_STORED`.
+   - `TREATMENT_MISSES_CHEMICALS`: there is treatment, but no stored water and no treatment for chemicals.
+   - `MEDICATION_NOT_COVERED`: a member needs medication and nothing provides `medicalDays`.
+   - `COLD_CHAIN_GAP`: refrigerated medication with neither cold storage nor enough power for the fridge.
+   - `NEEDS_COOKING_WITHOUT_STOVE`.
+   - `GENERATOR_PLACEMENT_UNSAFE`: a generator without the `outdoors` strategy option or no outdoor space.
+   - `MASK_FIT_CHILDREN`: masks owned and the household has children.
 
-1. **Record prep spend** for the turn in `prepSpendHistory`. If the average over the last four turns, divided by `incomePerTurn`, exceeds `tuning.overprepShare`, apply stress and isolation costs to wellbeing and connection that scale with the excess.
-2. **Advance the turn.** At `tuning.turns` (or the drill's `turns`), end the game.
-3. **Upkeep:** pay each preparation's upkeep, or it **lapses** (removed, logged, `prepLapsed`).
-4. **Expiry:** remove preparations whose `expiresTurn ≤ turn` (`prepExpired`).
-5. **Ongoing effects:** apply `ongoing` damage using the current protection, then decrement `turnsLeft`.
-6. **Income:** `money += incomePerTurn + Σ incomeModifiers`, and decrement temporary modifiers. Refill `time`.
-7. **Society:** `society = clamp(society − societyDecayPerTurn + Σ held preps' societyPerTurn, 0, 100)`.
-8. **Tracks** (campaign mode):
-   - Roll each track in an order shuffled with the `world` stream.
-   - The per-turn escalation probability is `escalation[world][level] × (1 − societyEscalationDamping × society/100 × responseSensitivity)`.
-   - On success, the level goes up by 1. Pick an `EventDef` for (track, new level) that fits `options.intensity`, using the `world` stream. Add its `societyShock` to `society`, compute `projectedDamage`, and enqueue it.
-   - Stop once `maxEventsPerTurn` tracks have escalated this turn.
-   - In **drill mode**, tracks don't roll; enqueue the drill's beats for this turn instead.
-9. **Feed:** draw `signalsPerTurn` eligible signals, weighted and without replacement, using the `feed` stream. Avoid repeating a signal from the last four turns.
-10. **Meter recovery:** meters not hit this turn drift toward their starting values by `meterRecoveryPerTurn`.
-11. **Phase:** `event` if the queue is non-empty, otherwise `planning`.
+### coverage
 
-### Damage
+- **Daily need.** Compute it with every public system down:
+  - water: drink and cook by age, plus hygiene, times the hot-climate multiplier if `climate === 'hot'`, plus pets;
+  - kcal: by age, plus pets;
+  - power: phones × members aged teen and up, plus lighting, medical devices and the fridge (if refrigerated medication);
+  - air: one person-day per member;
+  - medical: members with medication needs;
+  - sanitation: one person-day per member;
+  - thermal, information and cash: as defined in Decisions.
+- **Days covered.** Stock ÷ daily need, after strategy multipliers.
+- **Water** counts stored water only, unless the profile has `well_or_spring`; then treatment capacity counts too.
+- **Power.** If solar is usable (outdoor space, panel owned) and daily yield at `mixed` sun covers the essential load, add `power` to `sustained`.
+- **`limiting`** is the need with the fewest days, ignoring `null` and `sustained`.
 
-- `exposure[c]` = the product of multipliers from every `tuning.profileExposure` entry and every `event.exposure` entry whose factor matches the profile (default 1).
-- `protection[c] = min(maxProtection, 1 − Π_owned (1 − prep.protection[c]))`.
-- `projectedDamage[c] = event.channels[c] × exposure[c] × (1 − protection[c]) × damageScale`.
+### rollScenario
 
-### CHOOSE (from event)
+1. **Pick the scenario.** Use the explicit id, or draw at random using `randomWeight[world ?? 'steady']` among the region's `scenarioIds`.
+2. **Pick the variant** by weight.
+3. **Duration:** draw from the triangular distribution (min, mode, max) and round.
+4. **System states for each day:** start from `normal`, then apply timeline phases in order (`'end'` means the last day). Later phases override earlier ones.
+5. **Scripted events:** place each on a seeded day between `dayMin` and `dayMax`.
+6. **Random events:** roll each day with `probabilityPerDay` on the event stream.
 
-1. The choice must be available: requirements met and cost affordable. Every event must have at least one choice with no requirements and no cost (enforced by `validateContent`).
-2. Pay the cost, then apply effects in order. `mitigate` reduces the remaining damage on its channels by `fraction`.
-3. Land the damage. For each channel and each `(key, weight)` in `channelToMeters[c]`, subtract `damage × weight` from the meter or resource. Clamp meters to 0–100.
-4. If money would go negative, set it to 0 and convert the shortfall into a wellbeing loss (debt stress).
-5. If `durationTurns > 1`, add an `OngoingEffect` at 50% of the landed damage for the remaining turns.
-6. Record `damage` in `firedEvents`, set `lastResolution`, and dequeue the event.
-7. If a cliff level was reached and `options.cliff === 'epilogue'`, end the game. Otherwise go to `planning` when the queue is empty.
+### simulate: one step per day
 
-### Endings
+1. **Systems.** Read today's states.
 
-Use the mean and the minimum of the five meters.
+2. **Needs.** As in coverage. The strategy's `waterUseMultiplier` applies from day 0 or from the first day tap water fails.
 
-**Personal outcome:**
+3. **Water:**
+   - **Tap available:** `water_supply !== 'down'` and not (`home.floor ≥ standards.highRisePressureLossFloor` and `power === 'down'`).
+   - **Tap safe:** `water_safety === 'normal'`. If tap water is available and safe, the need is met and stored water is untouched.
+   - **`water_safety === 'boil'`:** treat tap water with items that treat bacteria, protozoa and viruses, or by boiling (needs cooking fuel), up to their daily throughput and remaining capacity. Cover the rest from storage.
+   - **`chemical`:** only stored water, or treatment that lists `chemicals`.
+   - **No tap:** stored water. Treatment counts only with a raw water source (`well_or_spring`).
 
-- thriving: mean ≥ 70 and min ≥ 50
-- holding: mean ≥ 55 and min ≥ 30
-- strained: mean ≥ 40
-- overwhelmed: otherwise
+4. **Food:**
+   - On the first day of a power outage, perishables cover part of the day: `fridgeSafeHoursWithoutPower / 24` of one day's kcal.
+   - A `full_freezer` asset covers up to `freezerSafeHoursWithoutPower / 24` more days.
+   - Then pantry stock, eating no-cook food first when there is no way to cook. Food that needs cooking uses cooking fuel.
+   - Then shops, if `stores !== 'down'` and the household can pay (card payments not down, or enough cash). When stores are `degraded`, buy at most `tuning.stores.degradedDaysOfNeedPerTrip` days of need, at `crisisPriceMultiplier`.
 
-**Society outcome:**
+5. **Power:**
+   - When the grid is up, needs are met and batteries recharge.
+   - When it is down, the supply is battery charge plus solar (`solarWp × standards.solarYieldWhPerWp[weather.sun]`, only with outdoor space) plus any generator (fuel hours × W, with a carbon-monoxide risk event if placement is unsafe).
+   - Allocate in the strategy's power-priority order.
 
-- cliff: a cliff level was reached
-- drifting: any track ≥ 6, or society < 25 in the fast world
-- course_corrected: society ≥ 60 and no track ≥ 5
-- muddling: otherwise
+6. **Air.** When `air_quality` is not `normal`, use up masks that protect against that hazard. A purifier running on power removes `tuning.purifierIndoorShare` of the mask need.
 
-Select the `EpilogueDef` for (personal, society).
+7. **Medical:**
+   - Members with medication use one medical day each per day.
+   - Refrigerated medication also needs cold: fridge power or `coldStorageHours`.
+   - A gap counts toward `daysToCritical.medication`.
 
-### Debrief
+8. **Thermal.** Heating fails when it is electric or district and the power is down. Cooling fails when the power is down. If the weather is `heat` or `cold` and capability does not meet the requirement, count stress days, weighted for infants, older adults and members with limited mobility.
 
-- **Timeline:** from `firedEvents`.
-- **Shadow run:** replay the same fired events on the same turns for the same profile with no preparations, choosing the default (no-requirement, no-cost) option each time. Report the final meters, resources and personal outcome; `damageAvoided` is the shadow damage minus the actual damage.
-- **`mostValuablePreps`:** leave-one-out over owned preparations, per event. Return the top 5.
-- **`calibration`:** the mean Brier score over `beliefHistory` against the true world.
-- **`overprep`:** set when the average spend share exceeded the threshold.
+9. **Sanitation.** When `water_supply === 'down'`, use up sanitation person-days.
 
-### Plan
+10. **Information.** When telecom is degraded or down, a broadcast radio meets it; otherwise phones meet it if they have power. Without information, misinformation events are not mitigated.
 
-1. **Score every preparation:** `Σ_c exposure[c] × channelImportance[c] × protection[c] + 0.5 × noRegret`. Here `channelImportance` is each channel's share of total event intensity in the pack, weighted by world priors.
-2. **Group by layer:** take the top 3–5 in each layer, and mark the ones held at the end as `done`.
-3. **`thisWeek`:** the three highest-scoring preparations with `cost.money === 0`, falling back to the cheapest.
-4. **Disclaimer:** `content.meta.planDisclaimer`.
+11. **Events.** Apply event effects, or the mitigation effects if a mitigation applies (item owned, strategy option chosen, or asset present).
+
+12. **Health and morale.**
+    - A day counts toward critical when a need's met share is below `tuning.severeShortfallMet`.
+    - A need is critical when its counter reaches `standards.daysToCritical.*`.
+    - Health and morale (0–100) move by the `tuning.health` and `tuning.morale` weights.
+    - Record `NEED_CRITICAL` the first time.
+
+13. **Evacuation.** If the strategy says `critical_need`, leave on the first critical day with outcome `evacuated`. If it says `official_order`, leave when the scenario issues one (an event effect).
+
+14. **Logging.** Write `LogEntry` codes and trigger tidbits.
+
+**Verdict:**
+
+- **`needed_help`:** any critical need. `selfSufficientDays` is the first critical day.
+- **`evacuated`:** see step 13.
+- **`comfortable`:** every applicable need met at `tuning.verdict.comfortableMinMet` or better every day.
+- **`got_through`:** every day at `gotThroughMinMet` or better.
+- **`hardship`:** anything else.
+
+### helpedMost, suggest, stressTest, shoppingList
+
+- **`helpedMost`:** for each item category in the loadout, remove it and re-run on the same instance. Report `daysGained` and `outcomeWithout`. Sort by the largest effect.
+- **`suggest`:**
+  1. For each item that fits the remaining storage, has its requirements met and costs no more than `extraBudget`, add the most useful quantity within budget (at least 1) and re-run.
+  2. Rank by outcome improvement first, then by days gained per unit of currency.
+  3. Return the top 5.
+- **`stressTest`:**
+  - Run `runs` random scenarios with seeds `${seed}:${i}`.
+  - Report verdict shares, the median of self-sufficient days, which need failed first, and the five weakest runs (with their seeds, so the frontend can replay them).
+- **`shoppingList`:** lines at regional prices; rotation dates are `today` plus shelf life.
+
+### Tidbits
+
+- Triggered by `scenarioStart`, `event`, `needShortfall`, `outcome`, `purchasePattern` and `idle`.
+- Never return the same tidbit twice in one run.
+- Cap the number at `tuning.maxTidbitsPerRun`.
+- Prefer event and shortfall triggers over idle ones.
 
 ## Fixture content
 
-Real content comes later from Claude. Until then, create `engine/fixtures/mini-pack.ts`. Label every number in it as a placeholder.
+Real content comes later from Claude's content build. Until then, create `engine/fixtures/mini-pack.ts` and label every number as a placeholder. Include:
 
-- **Size:** 3 worlds (placeholder priors 0.30 / 0.45 / 0.25), 3 tracks (fraud WS-A1, cyber WS-A2, agents WS-B2), 9 events, 15 signals and 12 preparations spread over at least 6 layers, including one antenna preparation with `societyPerTurn`.
-- **Endings and drills:** 4 epilogues and 1 drill.
-- **Source for the preparations:** use the 13 entries in `research/preparations/core-preparations.json` as the real-world anchor (ids, names, summaries).
+- 1 region: `us`.
+- 14 items, taken from `research/items/example-items.json`.
+- Standards from `research/standards/example-standards.json`, filling missing quantities with clearly marked placeholders.
+- 7 strategies: one per group in FRAMEWORK §5.5.
+- 3 scenarios: Grid Down (`research/scenario-specs/SCN-grid-down.json`), plus Poisoned Tap and Frozen Payments built from the table in FRAMEWORK §5.6.
+- 4 events.
+- 7 tidbits, from `research/tidbits/example-tidbits.json`.
+- 3 storage presets, 2 challenges, and tuning.
 
 ## Tests (Vitest)
 
-- **Determinism:** the same seed and the same actions give identical serialized states.
-- **Serialization:** `serialize` → `deserialize` round-trips exactly.
-- **No leaks:** a deep scan of `view()` JSON before the end finds no `hidden`, no world id outside the player's own belief, and no exact society value.
-- **Bounds:** meters stay within 0–100; money is never negative.
-- **Content validation:** `validateContent` catches dangling ids, priors that don't sum to 1, events without a free choice, and choices that need missing preparations.
-- **Legal actions:** every action from `legalActions()` is accepted by `step()`, and illegal actions return errors without changing state.
-- **Drill mode** plays its beats in order.
-- **Shadow run:** it equals a manual replay without preparations.
+**General:**
 
-## Balance bot
+- **Determinism:** the same request gives deep-equal results, and `rollScenario` is stable for a seed.
+- **Bounds:** met shares in 0–1; health and morale in 0–100; no negative stock; money never negative.
+- **Validation:** `validateContent` catches dangling ids, impossible timelines, missing standards and unknown strategy options.
+- **Arithmetic:** `checkPlan` and `coverage` match hand-worked examples for a 2-adult household.
+- **Monotonicity (property test):** adding any item never lowers `selfSufficientDays` on the same instance.
+- **Reproducibility:** `stressTest` with the same seed gives the same report.
 
-`npm run sim -w engine -- --games 5000` plays automated policies in every world. It prints, for each world × policy:
+**Sanity scenarios that must hold:**
 
-- the distribution of personal outcomes,
-- mean final meters,
-- events at L≥3,
-- the cliff rate,
-- the distribution of society outcomes.
+1. Poisoned Tap (chemical) with a filter and no stored water ends in `needed_help` within `daysToCritical.water` + 1 days. With enough stored water, it gets through.
+2. Grid Down: a 14th-floor apartment loses tap water; a 2nd-floor one keeps it.
+3. A solar panel with no outdoor space gives a `checkPlan` warning and zero yield.
+4. Refrigerated medication without cold storage in Grid Down turns critical at `daysToCritical.medication`.
+5. Running a generator indoors triggers the carbon-monoxide event.
+6. Frozen Payments with no cash and an empty pantry gives a food shortfall. With cash, food gets bought.
 
-**Policies:**
+## Design sanity targets
 
-- `idle`: never prepares.
-- `no_regret`: buys only `noRegret ≥ 2`.
-- `balanced`: covers the top exposures and keeps spend near 30–40% of income.
-- `prepper`: spends the maximum, mostly on pantry and locks.
-- `civic`: balanced plus antenna.
+These describe how the game should feel. They are not forecasts; report how close the fixtures come.
 
-**Design targets.** These are game numbers for learning, not forecasts.
-
-1. `balanced` beats `idle` on mean final meters in every world.
-2. `prepper` doesn't beat `balanced` on average, and is worse in the plateau world.
-3. `civic` clearly improves society outcomes (about +10–20 points of `course_corrected` in steady and fast worlds) at a small personal cost.
-4. No policy is best in all three worlds.
-5. **Events per campaign:**
-   - Plateau: 2–4 events at L2+, rarely L3+.
-   - Steady: 4–7 at L2+, 1–3 at L3+.
-   - Fast: 6–10 at L2+, with L4+ common.
-   - The cliff rate in the fast world is 10–25% while society stays low.
-6. In the steady world, the shadow-run gap for `balanced` averages at least 10 meter points.
-
-Write the results to `docs/balance-report.md`.
+- A household that follows basic official guidance (about 3 days of water and food, light, a radio and first aid) gets through most 2–3 day scenarios, but needs help in long Grid Down variants in tall buildings.
+- Spending most of the budget on one category fails most of a stress test.
+- For a plan with no water, the top "what to buy next" suggestion is water.
 
 ## Milestones
 
 | Milestone | Scope | Done when |
 |---|---|---|
-| E1 | Package skeleton, PRNG streams, `newGame`, `view`, `serialize`/`deserialize`, fixtures | Determinism and leak tests pass |
-| E2 | Planning actions, END_TURN, tracks, events, choices, damage, text CLI | The fixture pack is playable end to end in the terminal |
-| E3 | Signals and verification, beliefs, ongoing effects, upkeep, expiry, society, over-preparation | All tests pass |
-| E4 | Endings, debrief (shadow run, calibration, most valuable preparations), plan, drills | The drill and a full campaign play in the CLI |
-| E5 | Balance bot and report | Targets met or deviations explained |
+| E1 | Package, PRNG streams, `validateContent`, `checkPlan`, `coverage`, fixtures | Tests pass |
+| E2 | `rollScenario`; `simulate` for water, food, power, cash and systems; CLI | Grid Down plays end to end in the CLI |
+| E3 | Air, medical, thermal, sanitation, information, events, strategies, health and morale, verdicts, tidbits | All sanity scenarios pass |
+| E4 | `helpedMost`, `suggest`, `stressTest`, `shoppingList` | Tests pass; performance budgets met |
+| E5 | `docs/engine-report.md`: sanity targets, performance, decisions | Owner reviews |
 
-**The first vertical slice** needs only E1, E2 and the drill part of E4. The frontend will start against it.
+**The vertical slice needs E1–E3 with Grid Down.** The frontend starts against the fixtures.
 
 ## Contract changes
 
-If something in `schema/game-contract.ts` is missing or ambiguous, don't work around it silently. Open a small PR that edits only that file, bumps `CONTRACT_VERSION`, adds a changelog line to `docs/FRAMEWORK.md` §11, and explains the reason in two or three sentences. Keep engine work on branches named `engine/<topic>` with small PRs.
+If something in `schema/game-contract.ts` is missing or ambiguous, don't work around it silently. Open a small PR that:
+
+- edits only that file;
+- bumps `CONTRACT_VERSION`;
+- adds a changelog line to `docs/FRAMEWORK.md` §11;
+- explains the reason in two or three sentences.
+
+Keep engine work on branches named `engine/<topic>`, with small PRs.

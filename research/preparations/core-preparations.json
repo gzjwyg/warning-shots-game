@@ -1,6 +1,6 @@
 {
   "record_type": "preparation_library",
-  "schema_version": "0.1",
+  "schema_version": "0.2",
   "notes": "Seed library: 13 preparations with official sources, written with the framework. Phase R5 extends it to at least 60 across all eight layers (workshop, hearth and antenna have none yet) and adds regional costs.",
   "preparations": [
     {

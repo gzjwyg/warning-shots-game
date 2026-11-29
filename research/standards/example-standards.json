@@ -1,0 +1,114 @@
+{
+  "record_type": "standards",
+  "schema_version": "0.2",
+  "notes": "FORMAT EXAMPLE written with the framework. Values are illustrative placeholders, not researched data. Gemini replaces this file in phase G2 with every quantity in the StandardQuantity list, each with a range and official or scientific sources.",
+  "standards": [
+    {
+      "id": "STD-water-drink-cook-adult",
+      "quantity": "water_drink_cook_l_per_person_day",
+      "value": 3,
+      "range": [2, 4],
+      "unit": "L",
+      "applies_to": "adult",
+      "conditions": "Temperate climate, light activity",
+      "placeholder": true,
+      "source_ids": []
+    },
+    {
+      "id": "STD-water-hygiene",
+      "quantity": "water_hygiene_l_per_person_day",
+      "value": 1,
+      "unit": "L",
+      "applies_to": "all",
+      "conditions": "Bare minimum for hand-washing and basic hygiene",
+      "placeholder": true,
+      "source_ids": []
+    },
+    {
+      "id": "STD-water-hot-multiplier",
+      "quantity": "water_hot_climate_multiplier",
+      "value": 1.5,
+      "range": [1.3, 2],
+      "unit": "multiplier",
+      "applies_to": "all",
+      "conditions": "Hot weather",
+      "placeholder": true,
+      "source_ids": []
+    },
+    {
+      "id": "STD-kcal-adult",
+      "quantity": "kcal_per_person_day",
+      "value": 2000,
+      "range": [1800, 2600],
+      "unit": "kcal",
+      "applies_to": "adult",
+      "placeholder": true,
+      "source_ids": []
+    },
+    {
+      "id": "STD-phone-wh",
+      "quantity": "phone_wh_per_person_day",
+      "value": 15,
+      "range": [10, 20],
+      "unit": "Wh",
+      "applies_to": "all",
+      "conditions": "One smartphone charge per day",
+      "placeholder": true,
+      "source_ids": []
+    },
+    {
+      "id": "STD-fridge-safe-hours",
+      "quantity": "fridge_safe_hours_without_power",
+      "value": 4,
+      "unit": "h",
+      "applies_to": "household",
+      "conditions": "Door kept closed",
+      "placeholder": true,
+      "source_ids": []
+    },
+    {
+      "id": "STD-freezer-safe-hours",
+      "quantity": "freezer_safe_hours_without_power",
+      "value": 48,
+      "range": [24, 48],
+      "unit": "h",
+      "applies_to": "household",
+      "conditions": "Full freezer, door kept closed; about half as long when half full",
+      "placeholder": true,
+      "source_ids": []
+    },
+    {
+      "id": "STD-solar-yield-mixed",
+      "quantity": "solar_yield_wh_per_wp_mixed",
+      "value": 2.5,
+      "range": [1.5, 3.5],
+      "unit": "Wh per Wp per day",
+      "applies_to": "household",
+      "conditions": "Mid-latitude, mixed weather, panel placed well",
+      "placeholder": true,
+      "source_ids": []
+    },
+    {
+      "id": "STD-high-rise-floor",
+      "quantity": "high_rise_pressure_loss_floor",
+      "value": 6,
+      "range": [4, 10],
+      "unit": "floor",
+      "applies_to": "household",
+      "conditions": "Depends on building pumps and mains pressure",
+      "placeholder": true,
+      "source_ids": []
+    },
+    {
+      "id": "STD-critical-water",
+      "quantity": "days_to_critical_without_water",
+      "value": 2,
+      "range": [1, 3],
+      "unit": "days",
+      "applies_to": "all",
+      "notes": "Game threshold: after this many days of severe water shortfall, the household would need outside help. Gemini must source it conservatively.",
+      "placeholder": true,
+      "source_ids": []
+    }
+  ]
+}
