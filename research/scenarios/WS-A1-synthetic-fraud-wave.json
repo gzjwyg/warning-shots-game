@@ -1,0 +1,266 @@
+{
+  "record_type": "scenario_card",
+  "schema_version": "0.1",
+  "id": "WS-A1",
+  "title": "Synthetic Fraud Wave",
+  "family": "A",
+  "secondary_families": ["D"],
+  "domains": ["finance", "information", "psychological"],
+  "one_liner": "Cheap voice and video clones turn impersonation scams into a personal, industrial-scale and always-on threat.",
+  "summary": "Generative AI lets criminals clone a voice from seconds of audio, fake live video of a known person, and write fluent, personalised messages in any language at almost no cost. Old scripts (the relative in trouble, the urgent request from the boss, the bank's fraud department) become far more convincing and can run at huge scale. The warning shot is a rising wave rather than one event: individual losses are severe, and the total can erode trust in phone and video calls themselves, pushing banks, telecoms and families to adopt new verification habits.",
+  "signal_types": ["incident", "trend"],
+  "severity": {
+    "typical": 2,
+    "min": 1,
+    "max": 3,
+    "observed_max": 2,
+    "notes": "Devastating for individual victims, moderate for society. Reaches L3 if a coordinated wave forces national changes to payments or phone verification."
+  },
+  "onset": "slow",
+  "reach": "national",
+  "mechanism": {
+    "causal_chain": [
+      "Public audio, video and leaked personal data provide raw material.",
+      "Off-the-shelf tools clone a voice or face and script a personalised pretext.",
+      "The target receives an urgent, emotional request through a familiar channel: a call, video call or message.",
+      "Urgency and familiar cues override verification habits.",
+      "Money moves through hard-to-reverse rails such as wire transfers, crypto, gift cards or instant payments."
+    ],
+    "capability_preconditions": [
+      "Voice cloning from short samples, close to real time",
+      "Fluent text generation in many languages",
+      "Cheap automation of outreach at scale"
+    ],
+    "actors": ["Organised fraud groups", "Scam compounds", "Opportunistic individuals", "State-linked actors impersonating officials"],
+    "enabling_conditions": [
+      "Instant, irreversible payment rails",
+      "Abundant public voice and video samples",
+      "Data breaches exposing personal details",
+      "Weak caller authentication on some networks"
+    ],
+    "existing_defenses": [
+      "Bank fraud detection and payment holds",
+      "Caller authentication frameworks on some phone networks",
+      "Public warnings from law enforcement",
+      "Family verification habits"
+    ]
+  },
+  "precursors": [
+    { "incident_id": "INC-2024-002", "relevance": "A full multi-person deepfake video call defeated a corporate employee; about US$25M lost." },
+    { "incident_id": "INC-2024-001", "relevance": "A cloned head-of-state voice was used in mass robocalls; regulators responded with rules on AI voices." },
+    { "incident_id": "INC-2025-005", "relevance": "AI voice messages impersonating a senior official reached foreign ministers, showing reach into high-trust channels." }
+  ],
+  "leading_indicators": [
+    {
+      "indicator": "Reported losses to impostor and investment scams in national fraud statistics",
+      "observable_by": "public",
+      "where_to_watch": "FTC Consumer Sentinel data (US); national police and banking-industry fraud statistics elsewhere",
+      "current_reading": "US consumers reported $12.5B in fraud losses in 2024, up 25% on 2023; impostor scams were the most reported category.",
+      "source_ids": ["SRC-ftc-fraud-2024"]
+    },
+    {
+      "indicator": "Law-enforcement warnings that specifically name AI voice or video impersonation",
+      "observable_by": "public",
+      "where_to_watch": "FBI IC3 public service announcements, Europol, national cyber agencies",
+      "current_reading": "The FBI warned in December 2024 that criminals use generative AI to commit fraud on a larger scale; a July 2026 PSA described AI-generated videos of an FBI leader used to lure victims to a spoofed site.",
+      "source_ids": ["SRC-ic3-psa241203", "SRC-ic3-psa260720"]
+    },
+    {
+      "indicator": "Banks or telecoms changing verification or payment rules because of synthetic media",
+      "observable_by": "public",
+      "where_to_watch": "Bank customer notices, payments regulators, telecom industry announcements"
+    }
+  ],
+  "escalation_ladder": [
+    {
+      "level": 1,
+      "what_it_looks_like": "Scattered cloned-voice scams and impersonation attempts reported in the news.",
+      "observed": true,
+      "example_incident_ids": ["INC-2024-001", "INC-2025-005"]
+    },
+    {
+      "level": 2,
+      "what_it_looks_like": "Large single losses at companies; regulators and police issue AI-specific warnings.",
+      "observed": true,
+      "example_incident_ids": ["INC-2024-002"],
+      "quantitative_anchor": "Single losses above $10M; national warnings issued"
+    },
+    {
+      "level": 3,
+      "what_it_looks_like": "A coordinated wave hits millions of households within weeks; banks add payment delays; phone and video calls stop being trusted by default.",
+      "observed": false,
+      "quantitative_anchor": "Over $1B in officially attributed AI-enabled impersonation losses in one country-year, or emergency changes to payment or phone verification rules"
+    }
+  ],
+  "likelihood": {
+    "estimates": [
+      {
+        "outcome": "In at least one country, AI-enabled impersonation fraud is officially estimated at over $1B in losses in a single year, or prompts emergency changes to national payment or phone verification rules.",
+        "min_severity": 3,
+        "by_year": 2030,
+        "world": "steady",
+        "probability": { "low": 0.5, "central": 0.7, "high": 0.85 },
+        "estimative_term": "likely",
+        "confidence": "low",
+        "methods": ["trend_extrapolation", "judgment"],
+        "reasoning": "PLACEHOLDER written by the framework author to show the format, not a research result. Fraud losses are already in the billions and rising; the open question is whether official statistics will separate AI-enabled fraud from fraud in general. Replace in phase R4.",
+        "resolution_criteria": "A government agency, regulator or central bank publishes an estimate above $1B for AI-enabled impersonation fraud in one year, or a national regulator mandates new verification or payment-delay rules citing synthetic media.",
+        "source_ids": ["SRC-ftc-fraud-2024", "SRC-ic3-psa241203"],
+        "placeholder": true
+      }
+    ],
+    "key_drivers": [
+      "Cost and quality of real-time voice and video cloning",
+      "Speed and reversibility of payment rails",
+      "Adoption of caller authentication and bank-side payment holds",
+      "Public awareness of verification habits"
+    ],
+    "cruxes": [
+      "Will defences (payment holds, authenticated calling, content provenance) scale as fast as cloning tools?",
+      "Will official statistics ever separate AI-enabled fraud from fraud in general?"
+    ],
+    "expert_disagreement": "To be researched in R4.",
+    "update_triggers": [
+      "A national regulator mandates payment delays citing deepfakes: raises the L3 estimate.",
+      "Authenticated calling is widely deployed and impersonation calls fall: lowers it."
+    ]
+  },
+  "impacts": {
+    "channels": [
+      { "channel": "money", "intensity": 3, "typical_duration": "Often permanent", "description": "Direct theft, rarely recovered when paid by wire, crypto or gift card." },
+      { "channel": "information", "intensity": 2, "typical_duration": "Lasting", "description": "Familiar voices and faces stop being proof of identity." },
+      { "channel": "wellbeing", "intensity": 2, "typical_duration": "Months", "description": "Shame, fear and family conflict after a loss; anxiety about every urgent call." },
+      { "channel": "services", "intensity": 1, "typical_duration": "Days to weeks", "description": "Accounts frozen or locked during fraud investigations." }
+    ],
+    "timeline": [
+      { "window": "first_hours", "experience": "An urgent call or video from someone you trust asks for money or codes, right now." },
+      { "window": "first_days", "experience": "Bank disputes, police reports and frozen accounts; realising the voice was synthetic." },
+      { "window": "first_months", "experience": "Recovery rarely succeeds; families adopt code words; banks add friction to transfers." }
+    ],
+    "exposure_modifiers": [
+      { "factor": "household:older_dependents", "effect": "higher", "magnitude": 2, "channels": ["money", "wellbeing"], "why": "Older relatives are frequent targets of family-emergency and impostor scams." },
+      { "factor": "digital:high", "effect": "higher", "magnitude": 1, "channels": ["money", "information"], "why": "More public voice and video, and more accounts to attack." },
+      { "factor": "work:knowledge_high_ai_exposure", "effect": "higher", "magnitude": 1, "channels": ["money"], "why": "Staff who can approve payments are targets of executive impersonation." }
+    ],
+    "most_exposed_groups": [
+      "Older adults",
+      "Recent immigrants contacted in their first language",
+      "Finance and payroll staff",
+      "People who post a lot of voice or video publicly"
+    ],
+    "regional_notes": "Reimbursement rules differ widely: the UK introduced mandatory reimbursement for many authorised push payment scams in 2024 (verify in R3), while many countries have no such rule. Research per region."
+  },
+  "response": {
+    "likely_responses": [
+      "Law-enforcement warnings and awareness campaigns",
+      "Bank payment holds and confirmation-of-payee checks",
+      "Caller authentication on phone networks",
+      "Rules on AI-generated voices in robocalls"
+    ],
+    "good_response": "Verification becomes cheap and normal: authenticated calling, bank-side delays for unusual transfers, provenance on official communications, and family code words as an everyday habit.",
+    "poor_response": "Blame falls on victims, defences lag, and trust in phone and video calls collapses, hurting the people who rely on them most, such as older adults and families far apart.",
+    "second_order_risks": [
+      "Mandatory online identity checks that erode privacy",
+      "The 'liar's dividend': real recordings dismissed as fake"
+    ],
+    "signal_value": {
+      "rating": 1,
+      "what_it_reveals": "Mostly how vulnerable society is to cheap persuasion and impersonation, a building block for larger information attacks. It says little about loss of control."
+    }
+  },
+  "preparations": {
+    "general": ["PREP-household-plan", "PREP-emergency-fund", "PREP-password-manager"],
+    "specific": [
+      { "prep_id": "PREP-family-safe-word", "why": "A pre-agreed word defeats a cloned voice that doesn't know it.", "effectiveness": 3 },
+      { "prep_id": "PREP-callback-rule", "why": "Calling back on a known number takes the channel away from the scammer.", "effectiveness": 3 },
+      { "prep_id": "PREP-strong-mfa", "why": "Stops the account takeovers that often follow social engineering.", "effectiveness": 2 },
+      { "prep_id": "PREP-elder-scam-talk", "why": "Older relatives are frequent targets; a talk in advance is the cheapest protection.", "effectiveness": 2 },
+      { "prep_id": "PREP-credit-freeze", "why": "Limits new-account fraud with stolen identities where credit freezes exist.", "effectiveness": 1 },
+      { "prep_id": "PREP-limit-public-voice", "why": "Slightly reduces raw material for clones.", "effectiveness": 1 }
+    ],
+    "during": [
+      "Slow down: a request that is urgent, secret and about money or codes is a red flag.",
+      "Ask for the safe word, or a detail only the real person would know.",
+      "Hang up and call back on a number you already have.",
+      "Never pay by gift card, crypto or wire transfer because of a call."
+    ],
+    "after": [
+      "Call your bank's fraud line at once; speed matters for recalling payments.",
+      "Report to the police and the national fraud reporting service (IC3 in the US).",
+      "Change passwords and secure your email and phone accounts.",
+      "Tell family; shame keeps people from reporting, and scammers return to past victims."
+    ],
+    "avoid": [
+      "Treating caller ID or a familiar voice as proof of identity.",
+      "Paying 'recovery' services that promise to get your money back; official agencies never charge for this.",
+      "Posting long voice clips publicly together with your full name and family details."
+    ]
+  },
+  "misconceptions": [
+    {
+      "myth": "I'd recognise my own child's voice.",
+      "reality": "Cloned voices can be convincing, especially on a bad line and under stress. Verify with a safe word or a call back instead of relying on recognition.",
+      "source_ids": ["SRC-ftc-family-emergency-ai-2023"]
+    },
+    {
+      "myth": "Scam messages are easy to spot from bad spelling and grammar.",
+      "reality": "AI removes the spelling and grammar errors that used to give scams away.",
+      "source_ids": ["SRC-ic3-psa241203"]
+    }
+  ],
+  "game": {
+    "suitability": {
+      "personal_relevance": 5,
+      "actionability": 5,
+      "evidence_base": 4,
+      "narrative_potential": 4,
+      "distinctiveness": 3,
+      "info_hazard_risk": 1,
+      "distress_risk": 2
+    },
+    "hooks": [
+      "11:40 pm: your sister's voice, crying, says she has been arrested abroad and needs bail money within the hour.",
+      "A video call from your manager asks you to rush a payment before an audit.",
+      "Your father calls to ask whether it was really you who phoned him yesterday."
+    ],
+    "choice_seeds": [
+      {
+        "situation": "A crying voice that sounds exactly like your sister says she needs $2,000 for bail and begs you not to tell anyone.",
+        "options": [
+          {
+            "option": "Send the money now",
+            "consequence": "The money is gone; the bank can't recall a crypto transfer.",
+            "grounding": "This is the family-emergency pattern described by the FBI and FTC; crypto and gift-card payments are rarely recovered."
+          },
+          {
+            "option": "Ask for the family safe word",
+            "consequence": "The caller hangs up.",
+            "requires_prep": "PREP-family-safe-word",
+            "grounding": "The FBI recommends a secret word or phrase to verify identity."
+          },
+          {
+            "option": "Hang up and call your sister's own number",
+            "consequence": "She answers from home, confused and safe.",
+            "grounding": "FBI and FTC advice: call the person back on a number you know is theirs."
+          }
+        ]
+      }
+    ],
+    "content_warnings": ["Fraud", "Family distress"],
+    "notes": "Strong candidate for the first playable drill: very relevant, cheap preparations, low distress, solid evidence."
+  },
+  "source_ids": ["SRC-ic3-psa241203", "SRC-ic3-psa260720", "SRC-ftc-fraud-2024", "SRC-ftc-family-emergency-ai-2023", "SRC-cnn-arup-2024"],
+  "meta": {
+    "status": "draft",
+    "version": "0.1.0",
+    "last_updated": "2026-11-29",
+    "research_cutoff": "2026-11-29",
+    "authors": ["Claude (framework format example)"],
+    "open_questions": [
+      "Does any official body estimate AI-specific fraud losses yet?",
+      "Which countries mandate reimbursement or payment delays for scams?",
+      "Has anyone evaluated whether family code words work in practice?"
+    ],
+    "change_log": ["0.1.0 (2026-11-29): format example written with the framework; the likelihood estimate is a placeholder."]
+  }
+}

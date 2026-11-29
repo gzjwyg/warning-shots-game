@@ -1,0 +1,281 @@
+{
+  "record_type": "preparation_library",
+  "schema_version": "0.1",
+  "notes": "Seed library: 13 preparations with official sources, written with the framework. Phase R5 extends it to at least 60 across all eight layers (workshop, hearth and antenna have none yet) and adds regional costs.",
+  "preparations": [
+    {
+      "id": "PREP-family-safe-word",
+      "name": "Agree a family safe word",
+      "layer": "locks",
+      "kind": "plan",
+      "what_to_do": "Agree a word or phrase with close family that you never post or text. Anyone who calls asking for money or urgent help must say it. Practise once so older and younger relatives remember it.",
+      "channels": [
+        { "channel": "money", "effectiveness": 3, "note": "Defeats cloned-voice emergency scams that don't know the word." },
+        { "channel": "information", "effectiveness": 1 }
+      ],
+      "cost": { "tier": "free", "money_range_usd": "$0", "setup_time": "minutes", "upkeep": "Change it if it may have leaked." },
+      "shelf_life_months": null,
+      "no_regret": 1,
+      "generality": "multi_scenario",
+      "phases": ["before", "during"],
+      "scenario_ids": ["WS-A1", "WS-A4"],
+      "profile_fit": [
+        { "factor": "household:older_dependents", "effect": "more_important", "note": "Older relatives are frequent targets of family-emergency scams." },
+        { "factor": "household:children", "effect": "adapt", "note": "Choose a word children can remember and teach them never to share it." }
+      ],
+      "pitfalls": [
+        "Don't store it in a shared note or group chat.",
+        "A caller who says the person is too upset to remember the word is a red flag, not an exception."
+      ],
+      "evidence": { "grade": "B", "basis": "Recommended by the FBI (2024). Effectiveness has not been formally evaluated." },
+      "source_ids": ["SRC-ic3-psa241203"]
+    },
+    {
+      "id": "PREP-callback-rule",
+      "name": "Hang up and call back",
+      "layer": "windows",
+      "kind": "habit",
+      "what_to_do": "For any urgent request involving money, codes or secrets, end the call and contact the person or organisation through a number you already have: a saved contact, the back of your card, or the official website. Never use a number the caller gives you.",
+      "channels": [
+        { "channel": "money", "effectiveness": 3 },
+        { "channel": "information", "effectiveness": 2 }
+      ],
+      "cost": { "tier": "free", "money_range_usd": "$0", "setup_time": "minutes" },
+      "shelf_life_months": null,
+      "no_regret": 2,
+      "generality": "multi_scenario",
+      "phases": ["during"],
+      "scenario_ids": ["WS-A1", "WS-A4"],
+      "evidence": { "grade": "B", "basis": "Consistent FBI and FTC advice." },
+      "source_ids": ["SRC-ic3-psa241203", "SRC-ftc-family-emergency-ai-2023"]
+    },
+    {
+      "id": "PREP-limit-public-voice",
+      "name": "Limit public voice and video samples",
+      "layer": "locks",
+      "kind": "habit",
+      "what_to_do": "Make personal social media accounts private, limit followers to people you know, and think twice before posting long clips of your voice together with names and family details.",
+      "channels": [
+        { "channel": "money", "effectiveness": 1 },
+        { "channel": "information", "effectiveness": 1 },
+        { "channel": "rights", "effectiveness": 1 }
+      ],
+      "cost": { "tier": "free", "money_range_usd": "$0", "setup_time": "hours" },
+      "shelf_life_months": null,
+      "no_regret": 1,
+      "generality": "scenario_specific",
+      "phases": ["before"],
+      "scenario_ids": ["WS-A1"],
+      "pitfalls": ["Cloning needs only seconds of audio, so this lowers risk but cannot remove it. Pair it with a safe word."],
+      "evidence": { "grade": "C", "basis": "FBI recommendation; the protective effect is probably small given how little audio cloning needs." },
+      "source_ids": ["SRC-ic3-psa241203"]
+    },
+    {
+      "id": "PREP-strong-mfa",
+      "name": "Turn on strong multi-factor authentication",
+      "layer": "locks",
+      "kind": "habit",
+      "what_to_do": "Turn on multi-factor authentication for email, banking, your phone carrier and cloud accounts, starting with email. Prefer passkeys, an authenticator app or a hardware security key over text-message codes.",
+      "channels": [
+        { "channel": "money", "effectiveness": 2 },
+        { "channel": "services", "effectiveness": 2 },
+        { "channel": "information", "effectiveness": 1 }
+      ],
+      "cost": { "tier": "low", "money_range_usd": "$0 with an app or passkeys; about $25-60 per hardware key", "setup_time": "hours" },
+      "shelf_life_months": null,
+      "no_regret": 3,
+      "generality": "all_hazards",
+      "phases": ["before"],
+      "pitfalls": [
+        "Store recovery codes offline; losing every factor can lock you out.",
+        "Text-message codes can be stolen through SIM swaps."
+      ],
+      "evidence": { "grade": "B", "basis": "Core CISA guidance for individuals." },
+      "source_ids": ["SRC-cisa-secure-our-world"]
+    },
+    {
+      "id": "PREP-password-manager",
+      "name": "Use a password manager",
+      "layer": "locks",
+      "kind": "habit",
+      "what_to_do": "Use a reputable password manager so every account has a long, unique password. Start with email and banking, then work through the rest.",
+      "channels": [
+        { "channel": "money", "effectiveness": 2 },
+        { "channel": "services", "effectiveness": 2 }
+      ],
+      "cost": { "tier": "low", "money_range_usd": "$0-40 per year", "setup_time": "hours" },
+      "shelf_life_months": null,
+      "no_regret": 3,
+      "generality": "all_hazards",
+      "phases": ["before"],
+      "evidence": { "grade": "B", "basis": "Core CISA guidance for individuals." },
+      "source_ids": ["SRC-cisa-secure-our-world"]
+    },
+    {
+      "id": "PREP-credit-freeze",
+      "name": "Freeze your credit where available",
+      "layer": "locks",
+      "kind": "habit",
+      "what_to_do": "Where credit bureaus exist, freeze your credit files so nobody can open new accounts in your name. Lift the freeze temporarily when you apply for credit.",
+      "channels": [
+        { "channel": "money", "effectiveness": 2 },
+        { "channel": "rights", "effectiveness": 1 }
+      ],
+      "cost": { "tier": "free", "money_range_usd": "$0 in the US", "setup_time": "minutes" },
+      "shelf_life_months": null,
+      "no_regret": 2,
+      "generality": "multi_scenario",
+      "phases": ["before", "after"],
+      "regional_notes": "Free by law at the three nationwide US bureaus. Other countries use different systems; research per region in R5.",
+      "evidence": { "grade": "B", "basis": "FTC guidance." },
+      "source_ids": ["SRC-ftc-credit-freeze"]
+    },
+    {
+      "id": "PREP-elder-scam-talk",
+      "name": "Talk with older relatives about AI voice scams",
+      "layer": "porch",
+      "kind": "relationship",
+      "what_to_do": "Have a calm conversation with older relatives: explain that voices and video can be faked, agree the family safe word, and promise they will never be in trouble for calling you to check.",
+      "channels": [
+        { "channel": "money", "effectiveness": 2 },
+        { "channel": "wellbeing", "effectiveness": 1 }
+      ],
+      "cost": { "tier": "free", "money_range_usd": "$0", "setup_time": "minutes" },
+      "shelf_life_months": null,
+      "no_regret": 2,
+      "generality": "scenario_specific",
+      "phases": ["before"],
+      "scenario_ids": ["WS-A1"],
+      "profile_fit": [
+        { "factor": "household:older_dependents", "effect": "more_important", "note": "Highest-value preparation for this household type." }
+      ],
+      "evidence": { "grade": "B", "basis": "Consistent with FTC and FBI advice on family-emergency scams; no formal evaluation." },
+      "source_ids": ["SRC-ftc-family-emergency-ai-2023", "SRC-ic3-psa241203"]
+    },
+    {
+      "id": "PREP-household-plan",
+      "name": "Write a household emergency plan",
+      "layer": "porch",
+      "kind": "plan",
+      "what_to_do": "Agree how your household will reach each other, where to meet if you can't get home, who collects children or checks on relatives, and keep a paper list of key phone numbers.",
+      "channels": [
+        { "channel": "safety", "effectiveness": 2 },
+        { "channel": "information", "effectiveness": 2 },
+        { "channel": "wellbeing", "effectiveness": 2 },
+        { "channel": "utilities", "effectiveness": 1 }
+      ],
+      "cost": { "tier": "free", "money_range_usd": "$0", "setup_time": "hours", "upkeep": "Review once a year." },
+      "shelf_life_months": null,
+      "no_regret": 2,
+      "generality": "all_hazards",
+      "phases": ["before", "during"],
+      "evidence": { "grade": "B", "basis": "Standard civil-protection guidance." },
+      "source_ids": ["SRC-readygov-plan"]
+    },
+    {
+      "id": "PREP-72h-kit",
+      "name": "Keep 72 hours of water, food and essentials",
+      "layer": "pantry",
+      "kind": "item",
+      "what_to_do": "Store water (about 4 litres or 1 US gallon per person per day), non-perishable food, a torch, batteries, a first-aid kit and any essential medicines for at least three days. Check dates once or twice a year.",
+      "channels": [
+        { "channel": "utilities", "effectiveness": 3 },
+        { "channel": "supplies", "effectiveness": 3 },
+        { "channel": "health", "effectiveness": 2 }
+      ],
+      "cost": { "tier": "moderate", "money_range_usd": "about $50-150 per person", "setup_time": "hours", "upkeep": "Rotate food and water every 6-12 months." },
+      "shelf_life_months": 12,
+      "no_regret": 2,
+      "generality": "all_hazards",
+      "phases": ["before", "during"],
+      "profile_fit": [
+        { "factor": "housing:apartment_high_rise", "effect": "more_important", "note": "Water pumps and lifts can stop in a power cut." },
+        { "factor": "health:medication_dependent", "effect": "adapt", "note": "Ask a doctor or pharmacist how to keep a small medication buffer." }
+      ],
+      "pitfalls": ["Don't buy in bulk during a shortage; it makes the shortage worse for others. Build the kit in calm times."],
+      "evidence": { "grade": "B", "basis": "Official guidance in the US (Ready.gov), Finland (72 hours) and the EU Preparedness Union Strategy (2025)." },
+      "source_ids": ["SRC-readygov-kit", "SRC-72tuntia", "SRC-eu-preparedness-2025"]
+    },
+    {
+      "id": "PREP-emergency-fund",
+      "name": "Build an emergency fund",
+      "layer": "foundation",
+      "kind": "habit",
+      "what_to_do": "Set aside money you can reach quickly but don't spend, building toward several months of essential expenses. Even a small buffer reduces the damage of a sudden job loss or a frozen account.",
+      "channels": [
+        { "channel": "income", "effectiveness": 3 },
+        { "channel": "money", "effectiveness": 2 },
+        { "channel": "wellbeing", "effectiveness": 2 }
+      ],
+      "cost": { "tier": "high", "money_range_usd": "Money set aside, not spent; build gradually", "setup_time": "ongoing" },
+      "shelf_life_months": null,
+      "no_regret": 3,
+      "generality": "all_hazards",
+      "phases": ["before", "after"],
+      "profile_fit": [
+        { "factor": "finances:tight", "effect": "adapt", "note": "Start with a small target, such as one week of essentials." }
+      ],
+      "evidence": { "grade": "B", "basis": "Standard financial-preparedness guidance." },
+      "source_ids": ["SRC-readygov-financial"]
+    },
+    {
+      "id": "PREP-cash-reserve",
+      "name": "Keep some cash at home",
+      "layer": "foundation",
+      "kind": "item",
+      "what_to_do": "Keep enough cash in small notes for a few days of essentials, stored safely, in case card payments, ATMs or banking apps stop working.",
+      "channels": [
+        { "channel": "money", "effectiveness": 2 },
+        { "channel": "services", "effectiveness": 2 },
+        { "channel": "utilities", "effectiveness": 1 },
+        { "channel": "supplies", "effectiveness": 1 }
+      ],
+      "cost": { "tier": "low", "money_range_usd": "Money set aside; amount varies", "setup_time": "minutes" },
+      "shelf_life_months": null,
+      "no_regret": 1,
+      "generality": "all_hazards",
+      "phases": ["before", "during"],
+      "pitfalls": ["Keep it modest and out of sight; cash at home can be stolen or lost in a fire."],
+      "evidence": { "grade": "B", "basis": "Standard financial-preparedness guidance." },
+      "source_ids": ["SRC-readygov-financial"]
+    },
+    {
+      "id": "PREP-document-backup",
+      "name": "Back up key documents offline",
+      "layer": "foundation",
+      "kind": "item",
+      "what_to_do": "Keep copies of IDs, insurance, prescriptions, bank contacts and important photos in an encrypted backup that isn't always connected, plus a paper or USB copy in a safe place.",
+      "channels": [
+        { "channel": "services", "effectiveness": 2 },
+        { "channel": "money", "effectiveness": 1 },
+        { "channel": "rights", "effectiveness": 1 }
+      ],
+      "cost": { "tier": "low", "money_range_usd": "about $10-30 for a USB drive", "setup_time": "hours", "upkeep": "Refresh once a year." },
+      "shelf_life_months": null,
+      "no_regret": 2,
+      "generality": "all_hazards",
+      "phases": ["before", "after"],
+      "evidence": { "grade": "B", "basis": "Standard financial-preparedness guidance." },
+      "source_ids": ["SRC-readygov-financial"]
+    },
+    {
+      "id": "PREP-emergency-radio",
+      "name": "Get a battery or hand-crank radio",
+      "layer": "windows",
+      "kind": "item",
+      "what_to_do": "Keep a battery-powered or hand-crank radio with spare batteries so you can hear official information if power, internet and mobile networks fail.",
+      "channels": [
+        { "channel": "information", "effectiveness": 3 },
+        { "channel": "safety", "effectiveness": 1 },
+        { "channel": "utilities", "effectiveness": 1 }
+      ],
+      "cost": { "tier": "low", "money_range_usd": "about $20-50", "setup_time": "minutes" },
+      "shelf_life_months": null,
+      "no_regret": 1,
+      "generality": "all_hazards",
+      "phases": ["before", "during"],
+      "evidence": { "grade": "B", "basis": "Standard emergency-kit guidance." },
+      "source_ids": ["SRC-readygov-kit"]
+    }
+  ]
+}

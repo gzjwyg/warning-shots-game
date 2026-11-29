@@ -1,0 +1,17 @@
+{
+  "name": "warning-shots-game",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Research catalog of AI warning shots and the educational game Personal Customized Realistic Shelter (working title).",
+  "type": "module",
+  "scripts": {
+    "validate": "node tools/validate-research.mjs",
+    "validate:strict": "node tools/validate-research.mjs --strict",
+    "check:contract": "tsc --noEmit --strict --target es2022 --module es2022 schema/game-contract.ts"
+  },
+  "devDependencies": {
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1",
+    "typescript": "^5.6.3"
+  }
+}

@@ -1,0 +1,580 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://warning-shots-game.local/schema/research.schema.json",
+  "title": "Warning Shots research records",
+  "description": "v0.1 contract for every JSON file under /research. Each file declares a record_type and is validated against the matching definition. Gemini writes these files; the content build turns them into game content. Change only through the protocol in docs/FRAMEWORK.md (section 11).",
+  "type": "object",
+  "required": ["record_type", "schema_version"],
+  "properties": {
+    "record_type": { "enum": ["scenario_card", "incident_log", "preparation_library", "source_ledger"] },
+    "schema_version": { "const": "0.1" }
+  },
+  "allOf": [
+    { "if": { "required": ["record_type"], "properties": { "record_type": { "const": "scenario_card" } } }, "then": { "$ref": "#/$defs/ScenarioCard" } },
+    { "if": { "required": ["record_type"], "properties": { "record_type": { "const": "incident_log" } } }, "then": { "$ref": "#/$defs/IncidentLog" } },
+    { "if": { "required": ["record_type"], "properties": { "record_type": { "const": "preparation_library" } } }, "then": { "$ref": "#/$defs/PreparationLibrary" } },
+    { "if": { "required": ["record_type"], "properties": { "record_type": { "const": "source_ledger" } } }, "then": { "$ref": "#/$defs/SourceLedger" } }
+  ],
+  "$defs": {
+    "ScenarioId": { "type": "string", "pattern": "^WS-[A-F][0-9]{1,2}$", "description": "Archetype id, e.g. WS-A1. Letter = family." },
+    "IncidentId": { "type": "string", "pattern": "^INC-[0-9]{4}-[0-9]{3}$", "description": "INC-<year>-<seq>, e.g. INC-2026-002." },
+    "PrepId": { "type": "string", "pattern": "^PREP-[a-z0-9]+(-[a-z0-9]+)*$", "description": "e.g. PREP-family-safe-word." },
+    "SourceId": { "type": "string", "pattern": "^SRC-[a-z0-9]+(-[a-z0-9]+)*$", "description": "e.g. SRC-ic3-psa241203." },
+    "Family": {
+      "enum": ["A", "B", "C", "D", "E", "F"],
+      "description": "A misuse; B misalignment and loss of control; C accidents and correlated failures; D structural shifts; E geopolitics and the race; F response shocks."
+    },
+    "Domain": {
+      "enum": ["cyber", "bio_chem", "information", "finance", "infrastructure", "labor", "military", "psychological", "governance", "ai_rnd", "physical_security", "energy", "health", "privacy"]
+    },
+    "Severity": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 7,
+      "description": "AI Event Severity Ladder. 0 lab signal; 1 anomaly; 2 incident; 3 serious incident; 4 disaster; 5 major disaster; 6 global catastrophe (recoverable); 7 existential or unrecoverable (outside the warning-shot range)."
+    },
+    "SignalType": { "enum": ["demonstration", "near_miss", "incident", "trend"] },
+    "Onset": { "enum": ["flash", "fast", "slow"], "description": "flash = hours to days; fast = weeks to months; slow = years." },
+    "Reach": { "enum": ["individual", "local", "national", "multinational", "global"] },
+    "World": {
+      "enum": ["plateau", "steady", "fast", "unconditional"],
+      "description": "Conditioning world for an estimate. plateau = AI as normal technology; steady = transformative AI in the 2030s; fast = automated AI R&D before 2030. unconditional = averaged over worlds."
+    },
+    "Channel": {
+      "enum": ["utilities", "money", "income", "information", "health", "safety", "supplies", "wellbeing", "rights", "services"],
+      "description": "Personal impact channels: how a warning shot reaches an ordinary person."
+    },
+    "Layer": {
+      "enum": ["foundation", "pantry", "locks", "windows", "workshop", "porch", "hearth", "antenna"],
+      "description": "Shelter layers. foundation money and documents; pantry supplies and power; locks digital security; windows information and verification; workshop skills and income; porch household and community; hearth health and wellbeing; antenna civic voice (acts on causes, not consequences)."
+    },
+    "Intensity": { "type": "integer", "minimum": 0, "maximum": 3, "description": "0 none, 1 minor, 2 moderate, 3 major." },
+    "Score5": { "type": "integer", "minimum": 1, "maximum": 5 },
+    "EstimativeTerm": {
+      "enum": ["almost_no_chance", "very_unlikely", "unlikely", "roughly_even", "likely", "very_likely", "almost_certain"],
+      "description": "Words of estimative probability (ICD 203 bands): 1-5%, 5-20%, 20-45%, 45-55%, 55-80%, 80-95%, 95-99%."
+    },
+    "Confidence": { "enum": ["low", "medium", "high"], "description": "Confidence in the evidence base, separate from the probability itself." },
+    "Reliability": {
+      "enum": ["A", "B", "C", "D"],
+      "description": "A peer-reviewed, official statistics or primary documents from the organisation involved; B reputable journalism with named sourcing, lab technical reports, established think tanks; C vendor or industry reports, surveys with unclear methods, advocacy summaries; D social media, anonymous claims, AI-generated summaries. D must be corroborated before use."
+    },
+    "DateLoose": { "type": "string", "pattern": "^[0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?$", "description": "YYYY, YYYY-MM or YYYY-MM-DD." },
+    "Probability": { "type": "number", "minimum": 0, "maximum": 1 },
+    "ProfileFactor": {
+      "description": "factor:value from the shared profile vocabulary (mirrors PlayerProfile in schema/game-contract.ts).",
+      "anyOf": [
+        {
+          "enum": [
+            "setting:dense_urban", "setting:suburban", "setting:rural", "setting:remote",
+            "housing:apartment_high_rise", "housing:apartment_low_rise", "housing:house", "housing:shared", "housing:insecure",
+            "household:lives_alone", "household:partner", "household:children", "household:older_dependents", "household:pets",
+            "health:chronic_condition", "health:mobility_limited", "health:medication_dependent", "health:pregnant",
+            "work:knowledge_high_ai_exposure", "work:knowledge_low_ai_exposure", "work:frontline_service", "work:trades_manual",
+            "work:healthcare", "work:public_sector", "work:student", "work:retired", "work:self_employed", "work:between_jobs",
+            "finances:tight", "finances:moderate", "finances:comfortable",
+            "digital:low", "digital:medium", "digital:high",
+            "climate:hot", "climate:temperate", "climate:cold",
+            "transport:car", "transport:transit", "transport:walk_bike"
+          ]
+        },
+        { "type": "string", "pattern": "^region:([a-z]{2}|generic)$" }
+      ]
+    },
+    "StringList": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+    "SourceIdList": { "type": "array", "items": { "$ref": "#/$defs/SourceId" }, "uniqueItems": true },
+
+    "LikelihoodEstimate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["outcome", "min_severity", "by_year", "world", "probability", "estimative_term", "confidence", "methods", "reasoning", "resolution_criteria"],
+      "properties": {
+        "outcome": { "type": "string", "minLength": 20, "description": "Precise, resolvable statement of what happens." },
+        "min_severity": { "$ref": "#/$defs/Severity" },
+        "by_year": { "type": "integer", "minimum": 2026, "maximum": 2050 },
+        "world": { "$ref": "#/$defs/World" },
+        "probability": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["low", "central", "high"],
+          "properties": {
+            "low": { "$ref": "#/$defs/Probability" },
+            "central": { "$ref": "#/$defs/Probability" },
+            "high": { "$ref": "#/$defs/Probability" }
+          }
+        },
+        "estimative_term": { "$ref": "#/$defs/EstimativeTerm" },
+        "confidence": { "$ref": "#/$defs/Confidence" },
+        "methods": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "enum": ["base_rate", "reference_class", "expert_survey", "forecast_platform", "prediction_market", "decomposition", "trend_extrapolation", "analogy", "judgment"] }
+        },
+        "reasoning": { "type": "string", "minLength": 20 },
+        "resolution_criteria": { "type": "string", "minLength": 20, "description": "How we would know, later, whether this happened." },
+        "external_forecasts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["platform", "question", "value", "as_of"],
+            "properties": {
+              "platform": { "type": "string" },
+              "question": { "type": "string" },
+              "value": { "type": "string" },
+              "as_of": { "type": "string", "format": "date" },
+              "source_id": { "$ref": "#/$defs/SourceId" }
+            }
+          }
+        },
+        "source_ids": { "$ref": "#/$defs/SourceIdList" },
+        "placeholder": { "type": "boolean", "description": "True if the numbers are a framework placeholder, not a research result." }
+      }
+    },
+
+    "ScenarioCard": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["record_type", "schema_version", "id", "title", "family", "domains", "one_liner", "summary", "signal_types", "severity", "onset", "reach", "mechanism", "precursors", "leading_indicators", "escalation_ladder", "likelihood", "impacts", "response", "preparations", "misconceptions", "game", "source_ids", "meta"],
+      "properties": {
+        "record_type": { "const": "scenario_card" },
+        "schema_version": { "const": "0.1" },
+        "id": { "$ref": "#/$defs/ScenarioId" },
+        "title": { "type": "string", "maxLength": 80 },
+        "family": { "$ref": "#/$defs/Family" },
+        "secondary_families": { "type": "array", "items": { "$ref": "#/$defs/Family" }, "uniqueItems": true },
+        "domains": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/Domain" }, "uniqueItems": true },
+        "one_liner": { "type": "string", "maxLength": 160 },
+        "summary": { "type": "string", "maxLength": 1200 },
+        "signal_types": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/SignalType" }, "uniqueItems": true },
+        "severity": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["typical", "min", "max", "observed_max"],
+          "properties": {
+            "typical": { "$ref": "#/$defs/Severity" },
+            "min": { "$ref": "#/$defs/Severity" },
+            "max": { "$ref": "#/$defs/Severity" },
+            "observed_max": { "$ref": "#/$defs/Severity", "description": "Highest level actually observed in the real world so far." },
+            "notes": { "type": "string" }
+          }
+        },
+        "onset": { "$ref": "#/$defs/Onset" },
+        "reach": { "$ref": "#/$defs/Reach" },
+        "mechanism": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["causal_chain", "capability_preconditions", "actors"],
+          "properties": {
+            "causal_chain": { "type": "array", "minItems": 2, "items": { "type": "string" } },
+            "capability_preconditions": { "$ref": "#/$defs/StringList" },
+            "actors": { "$ref": "#/$defs/StringList" },
+            "enabling_conditions": { "$ref": "#/$defs/StringList" },
+            "existing_defenses": { "$ref": "#/$defs/StringList" }
+          }
+        },
+        "precursors": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["incident_id", "relevance"],
+            "properties": {
+              "incident_id": { "$ref": "#/$defs/IncidentId" },
+              "relevance": { "type": "string" }
+            }
+          }
+        },
+        "leading_indicators": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["indicator", "observable_by", "where_to_watch"],
+            "properties": {
+              "indicator": { "type": "string" },
+              "observable_by": { "enum": ["public", "specialists", "labs_only"] },
+              "where_to_watch": { "type": "string" },
+              "current_reading": { "type": "string" },
+              "source_ids": { "$ref": "#/$defs/SourceIdList" }
+            }
+          }
+        },
+        "escalation_ladder": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["level", "what_it_looks_like", "observed"],
+            "properties": {
+              "level": { "$ref": "#/$defs/Severity" },
+              "what_it_looks_like": { "type": "string" },
+              "observed": { "type": "boolean", "description": "True if something at this level has already happened." },
+              "example_incident_ids": { "type": "array", "items": { "$ref": "#/$defs/IncidentId" } },
+              "quantitative_anchor": { "type": "string", "description": "e.g. '>$1B losses in one country-year' or 'services down >72h for >1M people'." }
+            }
+          }
+        },
+        "likelihood": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["estimates", "key_drivers", "cruxes"],
+          "properties": {
+            "estimates": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/LikelihoodEstimate" } },
+            "key_drivers": { "$ref": "#/$defs/StringList" },
+            "cruxes": { "$ref": "#/$defs/StringList" },
+            "expert_disagreement": { "type": "string" },
+            "update_triggers": { "$ref": "#/$defs/StringList", "description": "Observable events that should move these estimates, and in which direction." }
+          }
+        },
+        "impacts": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["channels", "timeline"],
+          "properties": {
+            "channels": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["channel", "intensity", "description"],
+                "properties": {
+                  "channel": { "$ref": "#/$defs/Channel" },
+                  "intensity": { "$ref": "#/$defs/Intensity" },
+                  "typical_duration": { "type": "string" },
+                  "description": { "type": "string" }
+                }
+              }
+            },
+            "timeline": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["window", "experience"],
+                "properties": {
+                  "window": { "enum": ["first_hours", "first_days", "first_weeks", "first_months", "years"] },
+                  "experience": { "type": "string" }
+                }
+              }
+            },
+            "exposure_modifiers": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["factor", "effect", "magnitude", "why"],
+                "properties": {
+                  "factor": { "$ref": "#/$defs/ProfileFactor" },
+                  "effect": { "enum": ["higher", "lower"] },
+                  "magnitude": { "type": "integer", "minimum": 1, "maximum": 3 },
+                  "channels": { "type": "array", "items": { "$ref": "#/$defs/Channel" } },
+                  "why": { "type": "string" }
+                }
+              }
+            },
+            "most_exposed_groups": { "$ref": "#/$defs/StringList" },
+            "regional_notes": { "type": "string" }
+          }
+        },
+        "response": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["likely_responses", "good_response", "poor_response", "signal_value"],
+          "properties": {
+            "likely_responses": { "$ref": "#/$defs/StringList" },
+            "good_response": { "type": "string" },
+            "poor_response": { "type": "string" },
+            "second_order_risks": { "$ref": "#/$defs/StringList" },
+            "signal_value": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["rating", "what_it_reveals"],
+              "properties": {
+                "rating": { "$ref": "#/$defs/Intensity" },
+                "what_it_reveals": { "type": "string" }
+              }
+            }
+          }
+        },
+        "preparations": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["general", "specific", "during", "after", "avoid"],
+          "properties": {
+            "general": { "type": "array", "items": { "$ref": "#/$defs/PrepId" }, "uniqueItems": true, "description": "All-hazards preparations from the library that matter here." },
+            "specific": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["prep_id", "why"],
+                "properties": {
+                  "prep_id": { "$ref": "#/$defs/PrepId" },
+                  "why": { "type": "string" },
+                  "effectiveness": { "$ref": "#/$defs/Intensity" }
+                }
+              }
+            },
+            "during": { "$ref": "#/$defs/StringList", "description": "What to do while it is happening." },
+            "after": { "$ref": "#/$defs/StringList" },
+            "avoid": { "$ref": "#/$defs/StringList", "description": "Common mistakes and counterproductive actions." }
+          }
+        },
+        "misconceptions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["myth", "reality"],
+            "properties": {
+              "myth": { "type": "string" },
+              "reality": { "type": "string" },
+              "source_ids": { "$ref": "#/$defs/SourceIdList" }
+            }
+          }
+        },
+        "game": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["suitability", "hooks"],
+          "properties": {
+            "suitability": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["personal_relevance", "actionability", "evidence_base", "narrative_potential", "distinctiveness", "info_hazard_risk", "distress_risk"],
+              "properties": {
+                "personal_relevance": { "$ref": "#/$defs/Score5" },
+                "actionability": { "$ref": "#/$defs/Score5" },
+                "evidence_base": { "$ref": "#/$defs/Score5" },
+                "narrative_potential": { "$ref": "#/$defs/Score5" },
+                "distinctiveness": { "$ref": "#/$defs/Score5" },
+                "info_hazard_risk": { "$ref": "#/$defs/Score5", "description": "Higher is worse. 4 or 5 means codex-only, never playable." },
+                "distress_risk": { "$ref": "#/$defs/Score5", "description": "Higher is worse." }
+              }
+            },
+            "hooks": { "$ref": "#/$defs/StringList", "description": "Story seeds: concrete moments a player could live through." },
+            "choice_seeds": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["situation", "options"],
+                "properties": {
+                  "situation": { "type": "string" },
+                  "options": {
+                    "type": "array",
+                    "minItems": 2,
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": ["option", "consequence", "grounding"],
+                      "properties": {
+                        "option": { "type": "string" },
+                        "consequence": { "type": "string" },
+                        "requires_prep": { "$ref": "#/$defs/PrepId" },
+                        "grounding": { "type": "string", "description": "Why this outcome is realistic; cite guidance where possible." }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "content_warnings": { "$ref": "#/$defs/StringList" },
+            "notes": { "type": "string" }
+          }
+        },
+        "source_ids": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/SourceId" }, "uniqueItems": true },
+        "meta": { "$ref": "#/$defs/Meta" }
+      }
+    },
+
+    "Meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "version", "last_updated", "research_cutoff"],
+      "properties": {
+        "status": { "enum": ["stub", "draft", "reviewed", "verified", "game_ready"] },
+        "version": { "type": "string" },
+        "last_updated": { "type": "string", "format": "date" },
+        "research_cutoff": { "type": "string", "format": "date" },
+        "authors": { "$ref": "#/$defs/StringList" },
+        "reviewers": { "$ref": "#/$defs/StringList" },
+        "open_questions": { "$ref": "#/$defs/StringList" },
+        "change_log": { "$ref": "#/$defs/StringList" }
+      }
+    },
+
+    "Incident": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "date", "title", "summary", "family", "severity", "signal_type", "ai_role", "attribution", "verification", "source_ids"],
+      "properties": {
+        "id": { "$ref": "#/$defs/IncidentId" },
+        "date": { "$ref": "#/$defs/DateLoose" },
+        "title": { "type": "string", "maxLength": 120 },
+        "summary": { "type": "string", "maxLength": 900 },
+        "family": { "$ref": "#/$defs/Family" },
+        "scenario_ids": { "type": "array", "items": { "$ref": "#/$defs/ScenarioId" }, "uniqueItems": true },
+        "severity": { "$ref": "#/$defs/Severity" },
+        "signal_type": { "$ref": "#/$defs/SignalType" },
+        "ai_role": {
+          "enum": ["tool_misused", "agent_autonomous", "model_behavior", "deployment_side_effect", "algorithmic_system", "target", "governance_action", "analog_non_ai"],
+          "description": "tool_misused: people used AI to cause harm. agent_autonomous: an AI agent took harmful actions itself. model_behavior: concerning behavior in tests or chat. deployment_side_effect: AI used as intended, with harmful side effects (e.g. displacement). algorithmic_system: non-generative automated system. target: AI systems were attacked. governance_action: AI systems were restricted or suspended by an institution. analog_non_ai: non-AI event used as an analogy."
+        },
+        "is_analog": { "type": "boolean", "description": "True for a non-AI or pre-generative-AI event used as an analogy, e.g. the 2010 Flash Crash." },
+        "harm": { "type": "string" },
+        "response": { "type": "string", "description": "What institutions did afterwards." },
+        "response_quality": { "enum": ["ignored", "misattributed", "narrow_patch", "systemic_reform", "overreaction", "too_early_to_tell"] },
+        "signal_value": { "$ref": "#/$defs/Intensity", "description": "How much this event tells us about larger risks." },
+        "attribution": { "enum": ["confirmed", "reported", "alleged", "disputed"], "description": "How firmly the AI role is established." },
+        "verification": { "enum": ["verified", "partially_verified", "unverified"], "description": "How well this record was checked against primary sources." },
+        "source_ids": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/SourceId" }, "uniqueItems": true },
+        "notes": { "type": "string" }
+      }
+    },
+    "IncidentLog": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["record_type", "schema_version", "research_cutoff", "incidents"],
+      "properties": {
+        "record_type": { "const": "incident_log" },
+        "schema_version": { "const": "0.1" },
+        "research_cutoff": { "type": "string", "format": "date" },
+        "notes": { "type": "string" },
+        "incidents": { "type": "array", "items": { "$ref": "#/$defs/Incident" } }
+      }
+    },
+
+    "Preparation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "layer", "kind", "what_to_do", "channels", "cost", "no_regret", "generality", "phases", "evidence", "source_ids"],
+      "properties": {
+        "id": { "$ref": "#/$defs/PrepId" },
+        "name": { "type": "string", "maxLength": 70 },
+        "layer": { "$ref": "#/$defs/Layer" },
+        "kind": { "enum": ["item", "habit", "skill", "plan", "relationship", "civic"] },
+        "what_to_do": { "type": "string", "maxLength": 600 },
+        "channels": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["channel", "effectiveness"],
+            "properties": {
+              "channel": { "$ref": "#/$defs/Channel" },
+              "effectiveness": { "$ref": "#/$defs/Intensity" },
+              "note": { "type": "string" }
+            }
+          }
+        },
+        "cost": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["tier", "setup_time"],
+          "properties": {
+            "tier": { "enum": ["free", "low", "moderate", "high"], "description": "USD reference: free $0; low under $50; moderate $50-500; high over $500." },
+            "money_range_usd": { "type": "string" },
+            "setup_time": { "enum": ["minutes", "hours", "days", "ongoing"] },
+            "upkeep": { "type": "string" }
+          }
+        },
+        "shelf_life_months": { "type": ["integer", "null"], "minimum": 1 },
+        "no_regret": { "$ref": "#/$defs/Intensity", "description": "Benefit in everyday life even if no warning shot comes." },
+        "generality": { "enum": ["all_hazards", "multi_scenario", "scenario_specific"] },
+        "phases": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "enum": ["before", "during", "after"] } },
+        "scenario_ids": { "type": "array", "items": { "$ref": "#/$defs/ScenarioId" }, "uniqueItems": true },
+        "profile_fit": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["factor", "effect", "note"],
+            "properties": {
+              "factor": { "$ref": "#/$defs/ProfileFactor" },
+              "effect": { "enum": ["more_important", "less_important", "not_applicable", "adapt"] },
+              "note": { "type": "string" }
+            }
+          }
+        },
+        "pitfalls": { "$ref": "#/$defs/StringList" },
+        "regional_notes": { "type": "string" },
+        "evidence": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["grade", "basis"],
+          "properties": {
+            "grade": { "$ref": "#/$defs/Reliability", "description": "A official guidance plus evidence it works; B consistent official guidance; C expert opinion; D plausible but untested." },
+            "basis": { "type": "string" }
+          }
+        },
+        "source_ids": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/SourceId" }, "uniqueItems": true }
+      }
+    },
+    "PreparationLibrary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["record_type", "schema_version", "preparations"],
+      "properties": {
+        "record_type": { "const": "preparation_library" },
+        "schema_version": { "const": "0.1" },
+        "notes": { "type": "string" },
+        "preparations": { "type": "array", "items": { "$ref": "#/$defs/Preparation" } }
+      }
+    },
+
+    "Source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "publisher", "type", "reliability", "link_status"],
+      "properties": {
+        "id": { "$ref": "#/$defs/SourceId" },
+        "title": { "type": "string" },
+        "authors": { "$ref": "#/$defs/StringList" },
+        "publisher": { "type": "string" },
+        "date_published": { "$ref": "#/$defs/DateLoose" },
+        "url": { "type": ["string", "null"], "format": "uri" },
+        "type": {
+          "enum": ["peer_reviewed", "preprint", "government", "intergovernmental", "lab_report", "industry_report", "news", "think_tank", "ngo", "forecast_platform", "survey", "advocacy", "database", "court_record", "other"]
+        },
+        "reliability": { "$ref": "#/$defs/Reliability" },
+        "link_status": {
+          "enum": ["verified", "seen_in_search", "unchecked", "missing", "broken", "paywalled"],
+          "description": "verified: opened and the content matches the claims cited. seen_in_search: URL appeared in search results but the page was not read. unchecked: URL recalled, not yet checked. missing: no URL yet."
+        },
+        "accessed": { "type": "string", "format": "date" },
+        "key_points": { "$ref": "#/$defs/StringList" },
+        "quotes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["text"],
+            "properties": {
+              "text": { "type": "string", "maxLength": 400 },
+              "locator": { "type": "string" }
+            }
+          }
+        },
+        "notes": { "type": "string" }
+      }
+    },
+    "SourceLedger": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["record_type", "schema_version", "sources"],
+      "properties": {
+        "record_type": { "const": "source_ledger" },
+        "schema_version": { "const": "0.1" },
+        "notes": { "type": "string" },
+        "sources": { "type": "array", "items": { "$ref": "#/$defs/Source" } }
+      }
+    }
+  }
+}
