@@ -11,7 +11,7 @@ Earlier designs, kept for reference. Nothing here is current. The current direct
 ## About the two archived pages
 
 - **Not standalone documents.** Both files are artifact pages: no `<!doctype>`, and the body starts with `<title>`. To view one locally, wrap it in a minimal HTML document, or paste it into any page that loads it as the body.
-- **The blueprint** is the v0.2 overview page as it was last published.
+- **The blueprint** is the v0.2 overview page as published before it was archived. The live page now carries an "Archived" banner pointing to the v0.3 plan.
 - **The prototype is useful as a content reference.** Its `CONTENT` block encodes the asset library as data: 35 modules plus 7 traps, 24 events, 4 cascades, 3 compound crises, titles and 16 tidbits. Its `RULES` block is a reference engine stub.
 
 **Known issue in the prototype:** answering a rumour changes the meters immediately, which gives away whether the rumour is true before the quarter resolves. The fix is to hold truth-dependent effects until the quarter resolves. It was designed but not applied, because the prototype was halted first.
