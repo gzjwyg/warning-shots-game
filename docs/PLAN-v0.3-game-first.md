@@ -1,10 +1,14 @@
 # v0.3 Plan: game-like mechanics, hardcore reality
 
-> **Status:** revision 2 (30 Nov 2026), for the owner's review. Nothing in it is being built yet.
+> **Status:** revision 3 (30 Nov 2026). **Approved by the owner**, with decisions D1–D11 as recommended. Work has started.
 >
 > **What it replaces:** the game design in [FRAMEWORK.md §5](FRAMEWORK.md) and the v0.2 briefs, for all game work. The research sections of the framework (§1–4), the research schema and the v0.2 engine contract stay valid. The contract grows additively (§8).
 >
-> **Revision 2** applies the owner's instruction: *"Keep it as realistic as possible: game-like in its mechanics, but hardcore and realistic in its story, interactions, and events."* §1 lists what changed from revision 1.
+> **Revisions:**
+> - **Revision 2** applies the owner's instruction: *"Keep it as realistic as possible: game-like in its mechanics, but hardcore and realistic in its story, interactions, and events."*
+> - **Revision 3** applies the follow-up: *"Simplify the single-match flow slightly; the actions each day in the game should not be too cumbersome."*
+>
+> §1 lists what changed in each.
 >
 > **Inputs:**
 > - the owner's proposal (`briefs/inventory-ui-and-risk-futures-proposal.zh.md` on branch `proposal/inventory-ui-and-risk-futures`);
@@ -33,7 +37,7 @@
 - **Hardcore by default.** No undo and one autosave. Information is partial, every action costs real time, bodies and money are real, and outcomes can be serious. They are told plainly, never graphically.
 - **Built on GPT's engine.** It keeps its tested core and gains an hour-by-hour clock, a model of what the household knows, and people with bodies.
 - **First milestone (M1, "Summer blackout, for real"):** one scenario, 栖河里 Tower 3, 14th floor, a July evening.
-  - Three days on an hour clock.
+  - Three days on a real clock. Each day is one morning plan of up to three tasks, at most two interruptions, and an evening card.
   - Four scenes: living room, storage closet, balcony, stairwell and lobby.
   - Two hands-on segments: the solar panel and the crank radio.
   - Notices, group chat, SMS alerts and radio bulletins.
@@ -51,7 +55,20 @@
 
 ---
 
-## 1. What changed from revision 1
+## 1. What changed
+
+### Revision 3: a lighter run
+
+| Area | Revision 2 | Revision 3 |
+|---|---|---|
+| Run flow | Six beats: briefing, prep, the hours before, crisis, aftermath, debrief | Four steps: **set up**, **prep**, **the crisis**, **aftermath and debrief**. The hours before become the crisis's opening plan when a scenario gives warning. |
+| A day | Four slots, each choosing an action card, plus interruptions | **One morning plan** of up to three tasks that must fit the day's waking hours. The day then plays itself. At most two interruptions. One evening card. |
+| Routine needs | Chosen as actions | Automatic: meals, drinking water, sleep, hygiene and medicine follow the house rules set in prep (adjustable each evening). |
+| Hands-on segments | Whenever an item is used | The first time an item is used, or when conditions change. After that, the result applies automatically. |
+| Decisions | Many small ones | About three to five meaningful ones per in-game day. |
+| Length | 25–35 min | About 20–30 min |
+
+### Revision 2: realism
 
 | Area | Revision 1 | Revision 2 |
 |---|---|---|
@@ -72,7 +89,7 @@
 
 | Layer | Rule | Examples |
 |---|---|---|
-| **Mechanics:** how you play | Game-like. Clear rules, visible feedback, skill expression, goals, scoring, progression. | Grid inventory; time slots with action cards; segments you can get better at; stars; a calibration score; skills and relationships that carry over |
+| **Mechanics:** how you play | Game-like. Clear rules, visible feedback, skill expression, goals, scoring, progression. | Grid inventory; a daily plan of up to three tasks; segments you can get better at; stars; a calibration score; skills and relationships that carry over |
 | **Substance:** what you play | Hardcore realistic. Every story beat, interaction and event follows how the world actually works, and has a source. | Solar physics; the real Chinese broadcast bands; blackout cascades timed from real incidents; people who behave as disaster research says they do; consequences that persist |
 
 **When they collide, the mechanic bends:**
@@ -131,19 +148,17 @@ Ten rules for every story beat, interaction and event. A scenario ships only aft
 
 | Mode | What it is | Length |
 |---|---|---|
-| **Scenario** (M1) | One realistic crisis, start to finish: briefing (meta layer) → prep → the hours before (if the scenario gives warning) → the crisis on the hour clock → aftermath → debrief (meta layer). | 25–35 min, with a checkpoint each in-game morning |
+| **Scenario** (M1) | One realistic crisis, start to finish, in four steps (below). | About 20–30 min, with a checkpoint each in-game morning |
 | **Campaign** (M3) | Years of ordinary life in the same flat. Quiet months pass in a few decisions: budget, maintenance, expiry, rotating stock. Crises arrive at real base rates: scams and short outages often, multi-day blackouts rarely, pandemics very rarely. AI-linked incidents are weighted by the world track (plateau, steady or fast). | 60–90 min per campaign, in sittings |
 
-**A scenario run, beat by beat:**
+**A scenario run, in four steps:**
 
-| Beat | Layer | The player | Real time on the clock |
+| Step | Layer | The player | Time |
 |---|---|---|---|
-| **Briefing** | Meta | Picks a home, household and scenario. Sees real-world base rates and crowd forecasts for this kind of crisis. Plays "Guess the crowd". | — |
-| **Prep** | Story | Shops (deliveries take realistic days), packs the grids, sets up items, agrees house rules with the family. | Days to weeks before, skipped |
-| **The hours before** | Story | If there is warning (a heat-wave grid alert, a typhoon, a maintenance notice), a few real hours to act: fill water, charge devices, get cash, check on relatives. Sudden crises give no warning. | 0–12 h |
-| **The crisis** | Story | Hour clock in slots. Choose actions, each with a real duration; handle interruptions; use items through segments. | 1–5 days, depending on the scenario |
-| **Aftermath** | Story | Restoration and cleanup. Weeks later, the investigation summary arrives: what really happened, and the AI warning shot behind it. | Skipped to weeks after |
-| **Debrief** | Meta | Shows:<br>• what you knew next to what was true, hour by hour;<br>• the household's outcomes;<br>• what helped and what to change;<br>• the case file;<br>• real-world odds and quests. | — |
+| **1. Set up** | Meta | One screen: household, home, scenario. A briefing card shows real-world base rates and crowd forecasts for this kind of crisis; "Guess the crowd" is optional. | ~1 min |
+| **2. Prep** | Story | Shops on the phone; deliveries take realistic days, which are skipped. Packs the grids. Sets up the items that need it, once each (solar panel, radio). Picks the house rules on the fridge whiteboard (§4.3). | ~5–8 min |
+| **3. The crisis** | Story | Three days (in M1). Each day: a morning plan, the day playing itself, at most two interruptions, an evening card (§4.3). If the scenario gives warning (a heat-wave grid alert, a typhoon, a maintenance notice), it opens with a short plan for the last hours: up to two tasks. Sudden crises give no warning. | ~12–18 min |
+| **4. Aftermath and debrief** | Story, then meta | Restoration and cleanup. Weeks later, the investigation summary arrives: what really happened, and the AI warning shot behind it. Then the debrief:<br>• what you knew next to what was true;<br>• the household's outcomes;<br>• what helped;<br>• your forecast score;<br>• the case file;<br>• real-world odds;<br>• "try again with changes". | ~3 min |
 
 ### 4.2 The five pillars, with their realism specifications
 
@@ -178,6 +193,8 @@ Their consequences follow real incident patterns (W2).
 4. A record the engine consumes.
 
 You can retry during prep, but not during the crisis: the result stands, and so does the time spent.
+
+A segment runs only when it matters: the first time an item is used (setting up the panel, finding the station on the radio), or when conditions change it. After that, its result applies automatically every day, so days never turn into repeated mini-games.
 
 *Reality:* each segment is a real procedure with its real failure modes (§7). Guided mode explains; realistic mode lets you find out.
 
@@ -218,18 +235,49 @@ You can retry during prep, but not during the crisis: the result stands, and so 
 - **In the story, the forecast is yours.** "How long do we plan for?" sets the household's rationing plan. It is scored against what happened, a Brier-style calibration score, which teaches normalcy bias and the planning fallacy through your own decisions.
 - **Debrief:** your calibration history, plus "here is how often this happens in the real world".
 
-### 4.3 Time and actions
+### 4.3 The day loop
 
-- **The clock.** The engine runs a minute-resolution clock from T0. The UI groups it into four slots a day: morning 06–12, afternoon 12–18, evening 18–22, night 22–06.
-- **Actions cost real time** and may span slots. Each has a realistic duration distribution from research:
-  - carrying water up 14 floors;
-  - queueing at the corner shop;
-  - checking on a relative;
-  - charging the radio;
-  - cooking without electricity;
-  - sleeping (or failing to).
-- **Interruptions fire at their scheduled minute:** a knock at the door, an SMS, the radio bulletin, power flickering back.
-- **The hours before.** When a scenario gives warning, the same clock runs before T0.
+A day asks for a few meaningful decisions, not a stream of small ones. The target is about three to five per in-game day.
+
+**1. Morning: plan the day.** One screen, the whiteboard on the fridge.
+- Pick **up to three tasks** from the day's short list, usually five to seven options that fit the situation.
+- A time bar shows the waking hours. Each task shows its real typical duration (a range), what it gets you, and what it risks. The plan must fit the bar.
+- The order is automatic, and fixed-time tasks (the noon bulletin, the water distribution at 14:00) go to their time.
+- "Same as yesterday" pre-fills the plan.
+- M1 examples:
+  - fetch water from the gate (1.5–2.5 h with 14 floors of stairs; heavy);
+  - queue at the corner shop with cash (1–3 h; stock uncertain);
+  - check on Grandma on 6F (30–60 min);
+  - listen to the noon bulletin (15 min; needs a charged radio);
+  - cook a hot meal on the gas hob (about 1 h);
+  - help Old Song carry water (1 h; he remembers);
+  - rest through the hottest hours.
+
+**2. The day plays itself.**
+- The clock skips through the hours while the scene changes: light moves, neighbouring towers stay dark, the water jug's level drops.
+- Short beats, a line of text or a sound, mark what happens.
+- **Routine needs are automatic.** Meals, drinking water, sleep, hygiene and medicine follow the house rules and draw on real stock.
+
+**3. Interruptions: at most two a day.** A knock at the door, a call, a rumour in the group, the smell of smoke. Each is one decision with two or three options and a real cost in time, money or risk. Lesser events go into the evening card instead.
+
+**4. Evening: one card.**
+- What changed, in plain words, shown also in the room itself.
+- Tomorrow's outlook, as far as the household knows.
+- A chance to change the house rules.
+- Then the checkpoint.
+
+**House rules.** Set in prep and adjustable each evening; they carry the realistic trade-offs, so routines don't need clicks.
+
+| Rule | Options |
+|---|---|
+| Water | Normal, careful, minimum (litres per person per day, from sources) |
+| Who checks on whom | Grandma, the 6F neighbours; how often |
+| Information | Official channels only, verify before acting, or follow the group |
+| We plan for … days | The household's own forecast: it sets rationing, and the debrief scores it |
+
+**The clock underneath.** The engine still runs a minute clock from T0. Tasks take real durations drawn from research, and events fire at their real minute. The player simply doesn't have to drive it slot by slot.
+
+**The hours before.** When a scenario gives warning, the crisis opens with a short plan on the same loop: up to two tasks in the time left, such as filling water, charging, getting cash or checking on relatives.
 
 ### 4.4 Bodies, people and money
 
@@ -389,13 +437,13 @@ Each segment lists the real procedure, the variables the player controls, the wa
 |---|---|---|---|---|
 | **Solar panel** (folding panel + power station) | Choose a spot (shade from the railing and neighbouring towers, hour by hour); azimuth and tilt; unfold fully; read the station's input label; connect with the right adapter to the solar input; series or parallel within the input limits; secure it against wind. | Partial shade collapses output; wrong port or polarity; series wiring over the voltage limit; heat derating; dust; the station overheating in the sun; building rules against hanging things outside the railing. | Rated W × irradiance(hour, season, latitude, cloud) × angle × shade × temperature × conversion efficiency, giving W per hour and Wh per day. The live meter and the simulation use the same function. | M1 |
 | **Crank radio** | Charge by cranking (realistic crank-to-listening ratio); pick the band (FM; MW at 9 kHz steps in China; shortwave); extend the antenna for FM, rotate the whole radio for MW; move near a window; tune through static; listen at the bulletin times; write down what matters. | Wrong band; the station drifts; noise from the power station's inverter; concrete blocking the signal; a flat battery; missing the bulletin time. | Reception(band, antenna, position, hour, interference) gives which bulletins are heard, and how clearly. | M1 |
-| **Water: store, carry, treat** | Fill the bathtub and containers in the minutes of pressure left; carry from the distribution point up the stairs; treat by boiling (if the gas works), a hollow-fibre filter, or tablets, keeping clean and dirty sides apart and labelling containers. | The pressure ends mid-fill; a fall on dark stairs; filters stop germs but not chemicals; too little contact time; a dirty container; a clogged filter. | Litres by flow-over-time; carrying time and fatigue by floors and kg; safe litres; illness risk. | M2 (filling and carrying are timed actions in M1) |
+| **Water: store, carry, treat** | Fill the bathtub and containers in the minutes of pressure left; carry from the distribution point up the stairs; treat by boiling (if the gas works), a hollow-fibre filter, or tablets, keeping clean and dirty sides apart and labelling containers. | The pressure ends mid-fill; a fall on dark stairs; filters stop germs but not chemicals; too little contact time; a dirty container; a clogged filter. | Litres by flow-over-time; carrying time and fatigue by floors and kg; safe litres; illness risk. | M2 (in M1, filling and carrying are day-plan tasks) |
 | **Power budget** | Plug devices into the station within continuous and surge watts; watch the runtime; schedule by priority. | A fridge's compressor surge; inverter losses; a phone draining faster while it searches for signal. | Wh accounting with conversion losses and surge checks | M2 |
 | **The call** (cloned voice) | A relative's voice asks for money now. Use the family codeword, hang up and call back on a known number, check with another relative, use the anti-fraud channels (W2 confirms which). | Time pressure; a plausible story; the real relative unreachable because the network is down. | Each script step sets the money at risk; real fraud scripts from W2 | M2 |
 | **Rumour check** | Check the timestamp and origin; spot recycled photos; compare with the notice board and the radio; ask Zhou or Chen directly. | A forwarded screenshot of a screenshot; an old disaster photo; a real notice with a wrong date. | The knowledge model updates; acting on false information costs time and money | M2 |
 | **Drain and door seals** | Refill the water traps of floor drains, seal unused drains, close the bathroom door, run the exhaust fan only when it helps. | Traps dry out again within days; a missed drain. | Exposure between flats in outbreak scenarios | M3 |
 | **Lift entrapment** (if it is you) | Press the alarm, use the intercom, stay calm, don't force the doors; wait for property staff or the fire service. | The intercom is dead in the blackout; the phone has no signal. | Waiting time from sources; stress | M2 |
-| **Heat or cold care** | Recognise the danger signs; cool water, shade and airflow (or layers, in winter); fluids; get help from the community health station when it is needed. | Missing the signs in an elderly person who says "I'm fine". | Body state thresholds, non-clinical and reviewed | M1, as actions |
+| **Heat or cold care** | Recognise the danger signs; cool water, shade and airflow (or layers, in winter); fluids; get help from the community health station when it is needed. | Missing the signs in an elderly person who says "I'm fine". | Body state thresholds, non-clinical and reviewed | M1, as tasks and house rules |
 
 ---
 
@@ -434,14 +482,18 @@ export interface SetupRecord {
 // Engine gains: previewInteraction(content, ctx, record): { value: number; unit: string; quality: number; failures: string[] }
 //               (the same function drives the live meter and the simulated yield)
 
-// Live it: time, people, consequences
-export interface ActionDef { id: string; kind: string; duration: Distribution; requires?: string[]; risks?: RiskDef[]; sourceIds: string[] }
-export interface PlayerAction { actionId: string; startMinute: number; actorId: string; instanceId?: string; targetId?: string; setup?: SetupRecord }
+// Live it: the day loop on a real clock (revision 3)
+export interface HouseRules { water: 'normal' | 'careful' | 'minimum'; checkOn: string[]; info: 'officialOnly' | 'verifyFirst' | 'followGroup'; planForDays: number }
+export interface TaskDef { id: string; minutes: Distribution; fixedAtMinuteOfDay?: number; needs?: string[]; effects: EffectRef[]; risks?: RiskRef[]; sourceIds: string[] }
+export interface DayPlan { day: number; taskIds: string[]; houseRules?: HouseRules }          // at most tuning.tasksPerDay (3)
+export interface Interrupt { id: string; eventId: string; atMinute: number; options: Array<{ id: string; minutes?: Distribution }> }
 // Engine gains: startRun(content, request): RunState
-//               act(content, state, action): { state: RunState; elapsed: number; beats: Beat[]; scene: SceneState }
-//               advance(content, state, untilMinute): { state; beats; scene }            // skipping time, events still fire
-//               finishRun(content, state): RunResult                                   // same shape as simulate(), so debrief and stress tests stay
-// RunState gains: clockMinute; members[] (hydration, thermal, fatigue, sleep, meds, mobility, mood);
+//               dayOptions(content, state): TaskOption[]                       // the day's short list, with typical durations as the household knows them
+//               planDay(content, state, plan): DayProgress                     // runs the clock until an interruption or the end of the day
+//               answer(content, state, interruptId, optionId): DayProgress     // resumes the day
+//               finishRun(content, state): RunResult                           // same shape as simulate(), so debrief and stress tests stay
+// DayProgress = { state, beats, scene: SceneState, interrupt?, evening? }; at most tuning.interruptsPerDay (2) interruptions
+// RunState gains: clockMinute; houseRules; members[] (hydration, thermal, fatigue, sleep, meds, mobility, mood);
 //                 npcs[] (availability, needs, relationship); money (cash, digital, available?)
 
 // Know it
@@ -518,10 +570,10 @@ export interface Message { factId: string; channel: 'notice' | 'groupChat' | 'sm
 |---|---|---|---|---|---|
 | B1 | Review and lock this plan, including D1–D11. | Owner + Claude | S | — | Owner sign-off. |
 | B2 | **Feel prototype:** a standalone page with the closet grid, the solar segment (with a provisional, labelled model), and a blackout minute on the hour clock in the living room. | Claude | M | B1 | The owner has played it; changes are noted. |
-| B3 | UX flows and screen specs for M1, desktop and phone, every state. | Claude | M | B1 | Specs in `docs/ux/`. |
+| B3 | UX flows and screen specs for M1, desktop and phone, every state: set up, prep, the day loop (morning plan, interruption, evening card), debrief. | Claude | M | B1 | Specs in `docs/ux/`. |
 | B4 | Playtest script with two scales: "Was it fun?" and "Did anything feel unrealistic?" | Claude | S | B1 | `docs/playtest.md` |
 | B5 | Story bible: setting, cast with lives, tone, channels, scenario arc, aftermath template. | Claude | M | W5, W6 | `docs/story/bible.md` |
-| B6 | M1 script, minute by minute: events, messages, NPC beats, options with durations and consequences, the aftermath summary. | Claude | L | W2, W3, W5, B5 | Script in the content pack; passes W9. |
+| B6 | M1 script on the real clock: events and messages at their minute; each day's task list with durations and consequences; at most two interruptions a day; evening cards; the aftermath summary. | Claude | L | W2, W3, W5, B5 | Script in the content pack; passes W9. |
 | B7 | Case-file and investigation-summary template that links each in-game cause to real incidents. | Claude + Gemini | S | W2 | — |
 
 ### C. Pack it
@@ -570,8 +622,8 @@ export interface Message { factId: string; channel: 'notice' | 'groupChat' | 'sm
 
 | ID | Task | Owner | Size | Depends | Done when |
 |---|---|---|---|---|---|
-| F1 | Engine hour clock: `startRun`, `act`, `advance`, `finishRun`; action durations as distributions; events at their minute; replay from seed plus action log; `simulate()` kept. | GPT | XL | C1 | The same actions give the same result; `finishRun` with no actions matches `simulate`. |
-| F2 | Crisis UI: slots on the clock, action cards with durations, interruptions, time skipping, checkpoints each morning. | Claude | L | F1, E3 | The M1 scenario plays end to end. |
+| F1 | Engine day loop on a minute clock: `startRun`, `dayOptions`, `planDay`, `answer`, `finishRun`. Task durations as distributions; routine needs driven by house rules; events at their minute; at most two interruptions a day; replay from seed plus plans and answers; `simulate()` kept. | GPT | XL | C1 | The same plans and answers give the same result; `finishRun` with empty plans matches `simulate`. |
+| F2 | Crisis UI: morning plan on the fridge whiteboard with a time bar; the day playing itself; interruption cards; evening card with house rules; checkpoints each morning. | Claude | L | F1, E3 | The M1 scenario plays end to end with three to five decisions per day. |
 | F3 | Debrief: household outcomes, stars, what helped (from the engine's leave-one-out runs), what to change, case file, quests. | Claude + GPT | M | F1, K4 | — |
 | F5 | Bodies and people: member state (non-clinical, thresholds from W3 and W5, reviewed); NPC availability, needs and relationships; behaviour rules. | GPT | L | W3, W5 | Tests for each threshold and behaviour rule. |
 | F4 | The cash-only scenario on the hour clock. **(M2)** | GPT + Claude | L | F2 | — |
@@ -613,7 +665,7 @@ export interface Message { factId: string; channel: 'notice' | 'groupChat' | 'sm
 
 | Milestone | Playable result | Exit check |
 |---|---|---|
-| **M1 "Summer blackout, for real"** | 盛夏停电 end to end on the hour clock:<br>• four scenes: living room, closet, balcony, stairwell and lobby;<br>• closet, fridge and balcony grids;<br>• solar and radio segments;<br>• water filling and carrying, shop queue, care for the elderly as timed actions;<br>• the five channels;<br>• the household's own "how long do we plan for?" forecast, scored in the debrief;<br>• the knowledge-versus-truth debrief;<br>• zh-CN. | J5 and W9 pass; experts spot-check the solar, radio and water facts. |
+| **M1 "Summer blackout, for real"** | 盛夏停电 end to end on a real clock, three days of the light day loop (§4.3):<br>• four scenes: living room, closet, balcony, stairwell and lobby;<br>• closet, fridge and balcony grids;<br>• solar and radio segments;<br>• water filling and carrying, shop queue, care for the elderly as day-plan tasks, with routines on house rules;<br>• the five channels;<br>• the household's own "how long do we plan for?" forecast, scored in the debrief;<br>• the knowledge-versus-truth debrief;<br>• zh-CN. | J5 and W9 pass; experts spot-check the solar, radio and water facts. |
 | **M2 "Know it, use it"** | Kitchen, bathroom, hallway; five more segments (water treatment, power budget, the call, rumour check, lift); the cash-only scenario; the briefing with base rates and crowd odds; skills, relationships, field notes and case files. | Playtest and realism review. |
 | **M3 "Years"** | Campaign mode: base-rate crises, maintenance and ageing, consequences that carry over. More scenarios: winter cold, river flood, an outbreak lockdown. English locale. | Returning players complete a campaign. |
 | **M4 "Release"** | Accessibility and performance polish; outside realism review; release build. | Release checklist. |
@@ -636,7 +688,9 @@ export interface Message { factId: string; channel: 'notice' | 'groupChat' | 'sm
 
 ## 12. Decisions for the owner
 
-| # | Decision | Recommendation |
+**All eleven were approved as recommended on 30 November 2026.**
+
+| # | Decision | Approved |
 |---|---|---|
 | D1 | How GPT's slice joins the default branch | Create `main` from GPT's commit `ebfc169` plus this plan; every agent opens PRs into it. |
 | D2 | Language order | zh-CN first, English second. |
@@ -648,7 +702,7 @@ export interface Message { factId: string; channel: 'notice' | 'groupChat' | 'sm
 | D8 | Severity policy | Serious but non-fatal outcomes for the player's household (hospitalisation, evacuation, losses). Deaths only as plain, offstage facts in news or aftermath reports. Never graphic. Content notes at the start. |
 | D9 | Default difficulty | Realistic (ironman) by default; Guided mode available for classrooms and accessibility. |
 | D10 | Real incidents | In the story, events are fictionalised. Case files name the real incidents they echo, with sources and respect for the people affected. |
-| D11 | Run length | Accept 25–35 minutes per scenario, with a checkpoint each in-game morning. |
+| D11 | Run length | A checkpoint each in-game morning. Approved as 25–35 minutes; with the lighter day loop of revision 3, a run should take about 20–30 minutes. |
 
 ---
 
@@ -663,6 +717,7 @@ export interface Message { factId: string; channel: 'notice' | 'groupChat' | 'sm
 | Unsafe imitation | The J6 safety review. Dangerous practices appear only as consequences with the correct lesson. Medical text is non-prescriptive. |
 | Sensitivity around real tragedies | Fictionalised in the story; named with care and sources in case files; reviewed (W9). |
 | Engine scope grows (the hour clock, knowledge, people) | Additive APIs; `simulate()` kept; strong tests; M1 limited to one scenario. |
+| Days feel like busywork | Up to three tasks a day; at most two interruptions; routines on house rules; segments only on first use. Playtests count decisions per day and ask whether any felt pointless. |
 | Drag and drop on phones and for keyboard users | Tap-to-place, a keyboard path, "Tidy up". |
 | Art realism without an artist | An art sheet, a small palette, shared components; the raster-art decision after B2. |
 | Four agents drifting apart | One integration branch, contract first, CI on every PR, reviews. |
