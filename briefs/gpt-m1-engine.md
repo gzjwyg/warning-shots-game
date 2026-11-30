@@ -102,7 +102,7 @@ Gemini's W7 replaces these with sourced values.
 - Plain tasks: cook on the gas hob; rest through the hottest hours.
 
 **House rules:**
-- water, for drinking and cooking: normal 3, careful 2.5, minimum 2 L per person per day (provisional, as in prototype v2). Hygiene draws on utility water first;
+- water, for drinking and cooking: normal 3, careful 2.5, minimum 2 L per person per day (provisional, as in the feel prototype). Hygiene draws on utility water first;
 - plan-for-days options: 1, 3 and 7.
 
 **People:** Zhou (property), Chen (grid worker), Old Song (17F), Fang (9F, nurse), A-Jie (3F), Wang (shop), Grandma (6F).

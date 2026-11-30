@@ -1,6 +1,6 @@
 # v0.3 Plan: game-like mechanics, hardcore reality
 
-> **Status:** revision 3 (30 Nov 2026). **Approved by the owner**, with decisions D1–D11 as recommended. Work has started.
+> **Status:** revision 4 (30 Nov 2026). **Approved by the owner**, with decisions D1–D11 as recommended. Work has started.
 >
 > **What it replaces:** the game design in [FRAMEWORK.md §5](FRAMEWORK.md) and the v0.2 briefs, for all game work. The research sections of the framework (§1–4), the research schema and the v0.2 engine contract stay valid. The contract grows additively (§8).
 >
@@ -195,6 +195,11 @@ Ten rules for every story beat, interaction and event. A scenario ships only aft
 1. **The first run** starts at 19:38 with no prep. The family has what a typical urban household has: a half-charged power bank, birthday candles, an old torch in a drawer, a few bottles of water, instant noodles, ¥23 in cash.
 2. **After the debrief,** the player prepares with this month's spare money (renminbi, sourced price bands) and replays **the same night with the same seed**.
 3. **The second debrief** compares the two runs side by side: water at the end of day 1, power left, Grandma's insulin, stars.
+
+What makes the loop pay off (learned from prototype v3):
+- **The first debrief names what was missing,** in the player's own story: "the torch in the drawer died after ten", "the pots were full and the tap still ran".
+- **The shop remembers.** Each item that would have helped carries a "last time" note from the player's own run.
+- **The second debrief names cause and effect:** "buckets → 40 litres of drinking water caught (last time 20)". It is just as honest about purchases that did nothing: "the solar panel: bought, but no time was set aside to put it out"; "the 80,000 mAh bargain: half a charge, then it got hot". 
 
 Players feel why a headlamp by the door, a cool bag for Grandma's insulin or ¥300 in cash matters, because they lived the night without them.
 
@@ -615,7 +620,7 @@ export interface Message { factId: string; channel: 'notice' | 'groupChat' | 'sm
 | ID | Task | Owner | Size | Depends | Done when |
 |---|---|---|---|---|---|
 | B1 | Review and lock this plan, including D1–D11. | Owner + Claude | S | — | Owner sign-off. |
-| B2 | **Feel prototype.**<br>• v1 (closet grid, solar sliders, a day as a log) was reviewed honestly in §1.<br>• **v2** (cold open, prepare and replay, night moments, task scenes, family strip) is [published](https://claude.ai/artifact/D4dWPpWyiijzEXNsPiwC7o). | Claude | M | B1 | Done; the owner plays v2 and notes changes. |
+| B2 | **Feel prototype.**<br>• v1 (closet grid, solar sliders, a day as a log) was reviewed honestly in §1.<br>• v2: cold open, prepare and replay, night moments, task scenes, family strip.<br>• **v3** (a real search in the dark, tappable item cards, a shop that remembers the last run, a debrief of cause and effect) is [published](https://claude.ai/artifact/D4dWPpWyiijzEXNsPiwC7o). | Claude | M | B1 | Done; the owner plays v3 and notes changes. |
 | B3 | UX flows and screen specs for M1, desktop and phone, every state: set up, prep, the day loop (morning plan, interruption, evening card), debrief. | Claude | M | B1 | Specs in `docs/ux/`. |
 | B4 | Playtest script with two scales: "Was it fun?" and "Did anything feel unrealistic?" | Claude | S | B1 | `docs/playtest.md` |
 | B5 | Story bible: setting, cast with lives, tone, channels, scenario arc, aftermath template. | Claude | M | W5, W6 | `docs/story/bible.md` |
@@ -630,7 +635,7 @@ export interface Message { factId: string; channel: 'notice' | 'groupChat' | 'sm
 | C3 | Engine: keep spots (reachable in the dark or not), the home's starting items for the cold open; capacity stays the v0.2 litre check. | GPT | S | C1 | Tests: a light on the door hook is usable at T0; a light in the closet costs the "find a light" moment. |
 | C4 | Shelf view: items drawn on real shelves and auto-arranged; tap to inspect or use; new purchases marked; a capacity bar; keyboard and screen-reader path. | Claude | M | C1, E2 | Every item is reachable without a pointer. |
 | C5 | Prep summary on the closet door: what the purchases cover, in days per need. | Claude | S | C4 | Updates live while shopping. |
-| C6 | The shop as a phone app: this month's spare money in renminbi, closet capacity, cash kept at home, where the light is kept, traps with "bestseller" badges. | Claude | M | C4, W7 | — |
+| C6 | The shop as a phone app: this month's spare money in renminbi, closet capacity, cash kept at home, where the light is kept, traps with "bestseller" badges, and "last time" notes from the player's previous run. | Claude | M | C4, W7 | — |
 | C7 | Content: the M1 household's starting items, keep spots, M1 item specs and price bands, two realistic traps. | Claude + GPT | S | W7, C3 | The pack validates. |
 | C8 | Ageing and rotation: expiry dates, battery self-discharge. **(M3)** | GPT + Claude | M | M2 | — |
 
@@ -671,7 +676,7 @@ export interface Message { factId: string; channel: 'notice' | 'groupChat' | 'sm
 |---|---|---|---|---|---|
 | F1 | Engine day loop on a minute clock: `startRun`, `dayOptions`, `planDay`, `answer`, `finishRun`.<br>• Prompts for task scenes and interruptions.<br>• Task durations as distributions; routine needs driven by house rules; events at their minute; at most two interruptions a day.<br>• The cold open from the home's starting items.<br>• Replay from seed plus plans and answers; `simulate()` kept. | GPT | XL | C1 | The same plans and answers give the same result. The same seed with a different loadout replays the same night. |
 | F2 | Crisis UI:<br>• the morning plan on the fridge whiteboard with a time bar;<br>• task scenes with people and one trade-off each;<br>• interruption cards;<br>• the evening as a family scene with house rules;<br>• the family strip with goal and stars;<br>• a checkpoint each morning. | Claude | L | F1, E3 | The M1 scenario plays end to end with three to five decisions per day. |
-| F3 | Debrief: what you knew next to what was true; stars; a run-against-run comparison for replays; what helped (from the engine's leave-one-out runs); what to change; case file; quests. | Claude + GPT | M | F1, K4 | — |
+| F3 | Debrief: what you knew next to what was true; stars; a run-against-run comparison for replays; what made the difference and what went unused (cause and effect per purchase, from the engine's leave-one-out runs); what to change; case file; quests. | Claude + GPT | M | F1, K4 | — |
 | F5 | Bodies and people: member state (non-clinical, thresholds from W3 and W5, reviewed); NPC availability, needs and relationships; behaviour rules. | GPT | L | W3, W5 | Tests for each threshold and behaviour rule. |
 | F4 | The cash-only scenario on the hour clock. **(M2)** | GPT + Claude | L | F2 | — |
 | F6 | Consequences that carry between crises in campaign mode. **(M3)** | GPT | M | F5 | — |
@@ -719,10 +724,10 @@ export interface Message { factId: string; channel: 'notice' | 'groupChat' | 'sm
 
 **Order for M1.** Research now gates the scenario.
 
-1. **Owner:** A1 and B1; play prototype v2 and note changes.
+1. **Owner:** A1 and B1; play prototype v3 and note changes.
 2. **Gemini starts at once,** in parallel: W2, W3, W5, W7 and W8 (`briefs/gemini-m1-research.md`).
 3. **Claude, while research runs:**
-   - done: C1 (contract) and B2 (feel prototype v2);
+   - done: C1 (contract) and B2 (feel prototype v3);
    - next: E1 (art sheet), B3, B5 and W6;
    - then E2, E3, C4–C6, D1, D4, D5, D8, K2, F2 and H1–H2 as the engine pieces land.
 4. **GPT:** C3, D3, F1, K1 and F5 against the C1 types; then O4, H3, J1, A3 and A4 (`briefs/gpt-m1-engine.md`).
