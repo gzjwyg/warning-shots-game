@@ -22,6 +22,26 @@ npm run stress -w engine -- --runs 500 --seed QIHE-72
 
 Pass `--profile path/to/profile.json` and `--loadout path/to/loadout.json` for custom contract inputs. The CLI performs file I/O outside the engine.
 
+## Grid storage and event times
+
+Run `npm run demo:modules -w engine -- QIHE-72` from the repository root to see each placement, shelf load, remaining purchase and notice time as JSON. The example uses a small [provisional household and three notices](./fixtures/m1-provisional.ts). All example dimensions, weights and notice windows are playtest values. The shipping pack supplies its own catalog.
+
+~~~ts
+import { autoPack, checkPlacements, sampleMinute, scheduleEvents } from '@shelter/engine';
+
+const placements = autoPack(content, profile, loadout, seed);
+const check = checkPlacements(content, profile, { ...loadout, placements });
+const notices = scheduleEvents(seed, script.scenarioId, script.messages);
+const duration = sampleMinute(seed, [script.scenarioId, 'task', task.id, day, occurrence], task.minutes);
+~~~
+
+- **Grid edits.** Set `profile.home.homeId` to the authored home. Pass the proposed complete placement list for each drag, rotation or move. Replace the moved stack in that list, keeping its `instanceId`. Each accepted stack consumes cells and purchased units. The result gives issue codes, occupied cells and load by container, and counts still in the courier box. A missing `placements` field preserves the v0.2 litre-based planner. An explicit empty list starts a grid with every purchase in the box.
+- **Placement rules.** Coordinates start at the upper left. Each container has its own grid. Slots default to `general`. A rotated stack swaps width and height. Stacks share cells up to their item limit and distribute their total weight equally across occupied rows. The checker reports the first issue for each invalid placement in input order. A repeated or empty instance ID and a nonpositive stack quantity raise `LOADOUT_INVALID`.
+- **Automatic packing.** Heavier units go first, then larger footprints. The seed breaks equal-priority ties. The engine tries containers in authored order, bottom row first within each container and left to right, checking the natural and allowed rotated orientations. It places the first feasible stack, splits it at load limits, and leaves the balance in `unplaced` when checked. A second tidy with the same inputs keeps reusable stack IDs for equipment setups. This first-fit rule can leave space that a manual rearrangement could use.
+- **Clock.** `sampleMinute` returns an inclusive integer minute. Omit the mode for a uniform draw or supply one for a rounded triangular draw. Negative offsets represent warning time. `scheduleEvents` resolves each ID in its own seed stream and sorts by minute, then ID. Inserting or reordering notices preserves the time of existing notices. The day loop decides whether a household can receive a scheduled message.
+
+The two grid methods are also available as `engine.autoPack` and `engine.checkPlacements`. The grid and clock use only content, caller state and the seed. The frontend owns rendering, draft drag state and translated labels.
+
 ## Playable model
 
 | Input or rule | Demo value or decision |

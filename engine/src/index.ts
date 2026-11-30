@@ -10,9 +10,15 @@ import type {
   StressReport,
   Suggestion,
 } from '../../schema/game-contract';
+import { autoPack, checkPlacements } from './inventory';
 import { checkPlan, coverage, eligible, needMap, needs, price, supplies } from './planning';
 import { rollScenario, systems } from './scenario';
 import { outcomeRank, run } from './simulation';
+
+export { autoPack, checkPlacements };
+export type { GridCheck, GridPlacement, StorageCatalog, StorageContainer, StorageItem } from './inventory';
+export { sampleMinute, sampleRange, scheduleEvents } from './seeded-time';
+export type { TimeRange } from './seeded-time';
 
 function validateContent(pack: ContentPack): EngineError[] {
   const errors: EngineError[] = [];
@@ -301,7 +307,9 @@ const shoppingList: Engine['shoppingList'] = (pack, profile, loadout, today) => 
     disclaimer: pack.meta.disclaimer,
   };
 };
-export const engine: Engine = {
+export const engine: Engine & { checkPlacements: typeof checkPlacements; autoPack: typeof autoPack } = {
+  checkPlacements,
+  autoPack,
   validateContent,
   checkPlan,
   coverage,
