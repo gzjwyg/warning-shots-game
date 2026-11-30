@@ -9,7 +9,7 @@
 >   - W8: procedures and failure modes for the solar panel and the radio.
 > - **Later:** W4 (base rates), W6 (document style guide, with Claude) and the monthly W10 refresh.
 >
-> The plan's appendix has the hand-off note.
+> **Start with [`gemini-m1-research.md`](gemini-m1-research.md)**, the self-contained M1 brief, which lists exact questions and the delivery format.
 
 Paste this brief into Gemini together with the files listed in "Attach these". It is self-contained: Gemini has not seen any earlier conversation.
 

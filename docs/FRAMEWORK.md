@@ -756,6 +756,10 @@ Ordered by dependency, not dates.
 
 - **0.1.0 (2026-11-29):** initial `research.schema.json` and `game-contract.ts`.
 - **0.2.0 (2026-11-29):** the game is redesigned as a supply planner and disaster simulator. `research.schema.json` adds `item_catalog`, `standards`, `scenario_spec` and `tidbit_set`. `game-contract.ts` is rewritten around `checkPlan`, `coverage`, `rollScenario`, `simulate`, `suggest`, `stressTest` and `shoppingList`.
+- **0.3.0 (2026-11-30):** additive; see [the v0.3 plan](PLAN-v0.3-game-first.md) §8. Every v0.2 type and method is unchanged.
+  - New optional fields: on `ItemDef` (footprint, slots, interactions, price band), `ContentPack` (homes, interactions, stations, tasks, house rules, people, scripts), `Loadout` (placements), `RunRequest` (setups, house rules) and `Tuning` (day loop).
+  - New types for inventory placement, hands-on setups, the day loop on a minute clock, the knowledge model and clocked results.
+  - New engine methods live in `EngineV03`: `checkPlacements`, `autoPack`, `previewInteraction`, `startRun`, `dayOptions`, `planDay`, `answer`, `finishRun`.
 
 ---
 
