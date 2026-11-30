@@ -2,7 +2,7 @@
  * game-contract.ts — v0.3 DRAFT (v0.2 plus additive v0.3 types; see the end of this file)
  *
  * v0.3 follows docs/PLAN-v0.3-game-first.md:
- *   - game-like mechanics: inventory grids, hands-on setups, a light day loop;
+ *   - game-like mechanics: items shown on shelves (display, not a puzzle), hands-on moments, a light day loop with task scenes;
  *   - hardcore reality: real timelines, real procedures, a knowledge model.
  * Every v0.2 type and Engine method is unchanged. New fields on existing types are optional. New
  * engine methods live in EngineV03, so the v0.2 engine and content keep compiling while v0.3 lands.
@@ -87,7 +87,7 @@ export interface PlayerProfile {
     tenure: 'rent' | 'own';
     outdoor: Array<'balcony' | 'yard' | 'roof'>;   // empty = no outdoor space
     heating: 'electric' | 'gas' | 'district' | 'wood' | 'none';
-    /** v0.3: a HomeDef id. It supplies the containers, spots and scenes for inventory and setups. */
+    /** v0.3: a HomeDef id. It supplies the keep spots, balcony spots, scenes and starting items. */
     homeId?: string;
   };
   storage: {
@@ -167,14 +167,12 @@ export interface ItemDef {
   tidbitIds?: string[];
   sourceIds: string[];
   /* v0.3, all optional */
-  /** Grid footprint, derived from real product dimensions (plan task W7). */
-  footprint?: Footprint;
-  /** Container kinds this item may go in. Default ['general']. */
-  slots?: SlotTag[];
-  /** Hands-on setups this item has (InteractionDef ids). */
+  /** Hands-on moments this item takes part in (InteractionDef ids). */
   interactionIds?: string[];
   /** Sourced price band in local currency, no brands (decision D5). */
   priceBand?: PriceBand;
+  /** Keep spots this item may be kept at (KeepSpotDef ids). Default: the closet. */
+  keepSpots?: string[];
 }
 
 /** What one unit provides. Units: litres, kcal, Wh, W, hours, person-days. */
@@ -200,6 +198,8 @@ export interface ItemProvides {
   mask?: { type: 'surgical' | 'n95' | 'p100' | 'elastomeric'; personDays: number; protects: Array<'smoke' | 'pathogen' | 'chemical'> };
   airCleaning?: { roomM2: number; powerW: number; protects: Array<'smoke' | 'pathogen'> };
   medicalDays?: number;
+  /** v0.3: empty capacity a unit can be filled to (buckets, jugs, folded containers), for the water catch. */
+  containerL?: number;
   firstAid?: 0 | 1 | 2 | 3;
   sanitationPersonDays?: number;
   comms?: Array<'broadcast_radio' | 'two_way_radio' | 'satellite'>;
@@ -359,8 +359,8 @@ export interface SourceRef { id: string; title: string; publisher?: string; date
 /** Item id → quantity. */
 export interface Loadout {
   items: Record<string, number>;
-  /** v0.3: where each unit sits. Absent → the v0.2 litre check applies. */
-  placements?: Placement[];
+  /** v0.3: where an item is kept, when it matters (item id → KeepSpotDef id). Absent → the closet. */
+  keepAt?: Record<string, string>;
 }
 
 /** Strategy id → option id. Missing strategies use their default option. */
@@ -404,7 +404,7 @@ export interface RunRequest {
   strategy: StrategyChoice;
   scenario: { scenarioId: string; variantId?: string } | { random: true; world?: WorldId };
   seed: string;
-  /** v0.3: results of hands-on setups done in prep (the solar panel's placement, the radio's station). */
+  /** v0.3: setups that hold for the whole run, for simulate() and stress tests (e.g. where the panel stands). In a clocked run, moments arrive through `perform`. */
   setups?: SetupRecord[];
   /** v0.3: house rules at the start of a clocked run. Defaults come from ContentPack.houseRules. */
   houseRules?: HouseRules;
@@ -547,32 +547,20 @@ export interface Engine {
 export interface Distribution { min: number; mode?: number; max: number }
 
 /* ------------------------------------------------------------------ */
-/* Pack it: homes, containers, placement                               */
+/* Show it: homes, keep spots, starting items                          */
+/* Items are shown on shelves for display and interaction only; there  */
+/* is no packing puzzle. Capacity stays the v0.2 litre check.          */
 /* ------------------------------------------------------------------ */
-
-/** Container kinds. An item may go only in a container that accepts one of its slots. */
-export type SlotTag = 'general' | 'cold' | 'flat' | 'fixed' | 'hazard' | 'portable' | 'valuables';
-
-/** Cells an item covers. `stack`: units of the same item that share one placement (small consumables). */
-export interface Footprint { w: number; h: number; rotatable?: boolean; stack?: number }
 
 export interface PriceBand { min: number; max: number; currency: string; sourceIds: string[] }
 
-/** One storage space of a home, as a grid. Sized from real dimensions (task W7). */
-export interface ContainerDef {
-  id: string;                         // 'CTR-closet'
+/** Where an item is kept, when that matters: a light on the door hook is in your hand at T0. */
+export interface KeepSpotDef {
+  id: string;                         // 'KEEP-door-hook', 'KEEP-closet', 'KEEP-freezer', 'KEEP-bedside'
   label: string;
-  sceneId: string;                    // where the player sees it
-  cols: number;
-  rows: number;
-  /** Physical volume one cell stands for. The validator checks footprints against ItemDef.volumeL with it. */
-  cellLitres: number;
-  accepts: SlotTag[];
-  /** Total load limit (carried containers such as the go-bag). */
-  maxKg?: number;
-  /** Load limit per row, top row first (shelves: heavy things belong low). */
-  maxKgPerRow?: number[];
-  sourceIds?: string[];
+  sceneId: string;
+  /** False: reaching it in the dark costs the "find a light" moment. */
+  reachableInDark: boolean;
 }
 
 /** A place where a fixed item can stand, such as a balcony spot for the solar panel. */
@@ -599,26 +587,12 @@ export interface HomeDef {
     | 'balcony' | 'gas_hob' | 'induction_hob' | 'bathtub' | 'floor_drains'
     | 'booster_pumped_water' | 'roof_tank' | 'lift' | 'electric_water_heater'
   >;
-  containers: ContainerDef[];
+  keepSpots: KeepSpotDef[];
   spots: SpotDef[];
   sceneIds: string[];
+  /** What a typical household here already has: the first run's loadout (the cold open). */
+  startingItems: Record<string, number>;
   sourceIds?: string[];
-}
-
-/** Where one unit (or one stack) sits. `x`, `y`: top-left cell, 0-based; `rotated` swaps w and h. */
-export interface Placement { instanceId: string; itemId: string; containerId: string; x: number; y: number; rotated: boolean; units?: number }
-
-export type PlacementIssueCode =
-  | 'OVERLAP' | 'OUT_OF_BOUNDS' | 'WRONG_CONTAINER' | 'OVER_WEIGHT' | 'OVER_ROW_WEIGHT'
-  | 'UNPLACED' | 'UNKNOWN_CONTAINER' | 'NO_FOOTPRINT' | 'STACK_TOO_HIGH';
-
-export interface PlacementCheck {
-  ok: boolean;
-  issues: Array<{ code: PlacementIssueCode; instanceId?: string; itemId?: string; containerId?: string; row?: number }>;
-  /** Per container: cells used of capacity, and load. */
-  usage: Record<string, { cells: number; capacity: number; kg: number; maxKg?: number }>;
-  /** Units bought but not placed: they wait in the courier box and can't be kept. */
-  unplaced: Array<{ itemId: string; units: number }>;
 }
 
 /* ------------------------------------------------------------------ */
@@ -640,19 +614,23 @@ export interface InteractionDef {
   itemIds: string[];
   sceneId: string;
   /** Which physical model turns the inputs into outputs (implemented in the engine, task D3). */
-  model: 'solar' | 'radio' | 'water_fill' | 'water_treatment' | 'power_budget' | 'scam_call' | 'rumour_check' | 'lift_entrapment';
+  model: 'find_light' | 'water_catch' | 'radio' | 'solar' | 'water_treatment' | 'power_budget' | 'scam_call' | 'rumour_check' | 'lift_entrapment';
   inputs: InteractionInputSpec[];
   /** Model parameters from research (W8): efficiencies, limits, thresholds. Names are per model. */
   params: Record<string, number | string | boolean | number[]>;
   sourceIds: string[];
 }
 
-/** What the player chose in a setup: physical choices only, never outcomes. */
+/**
+ * What the player did in a hands-on moment: physical choices and their timing, never outcomes.
+ * Real-time actions arrive as seconds into the moment (e.g. tubOpenAtS); the engine turns them into minutes and litres.
+ */
 export interface SetupRecord {
   interactionId: string;
-  instanceId: string;                 // the placed unit it applies to
+  /** The item it applies to, when there is one: the panel, the radio, the light picked up. */
+  itemId?: string;
   inputs: Record<string, number | string | boolean>;
-  atMinute?: number;                  // undefined = done in prep
+  atMinute?: number;                  // undefined = done in prep; set by the engine during a run
 }
 
 export interface InteractionContext {
@@ -673,6 +651,8 @@ export interface InteractionPreview {
   quality: number;
   /** Real failure modes present, e.g. 'PARTIAL_SHADE', 'WRONG_PORT', 'OVER_VOLTAGE', 'INVERTER_NOISE', 'WRONG_BAND'. */
   failures: string[];
+  /** Named parts of the value, e.g. { drinkingL: 18, utilityL: 140 } for the water catch. */
+  parts?: Record<string, number>;
 }
 
 export interface RadioStationDef {
@@ -734,6 +714,11 @@ export interface TaskDef {
     | { kind: 'cash'; min: number }
   >;
   effects: TaskEffect[];
+  /** Revision 4: a task plays as a short scene with a person and one real trade-off. The clock pauses on a 'task' prompt. */
+  personId?: string;
+  options?: OptionDef[];
+  /** Or the task plays as a hands-on moment (setting up the panel): the clock pauses on a 'moment' prompt. */
+  interactionId?: string;
   risks?: TaskRisk[];
   sourceIds: string[];
 }
@@ -751,7 +736,8 @@ export interface TaskOption {
 /** The morning plan: up to tuning.dayLoop.tasksPerDay tasks. The engine orders them; fixed-time tasks go to their time. */
 export interface DayPlan { day: number; taskIds: string[]; houseRules?: HouseRules }
 
-export interface InterruptOptionDef { id: string; minutes?: Distribution; effects: TaskEffect[]; risks?: TaskRisk[] }
+/** One choice in a task scene or an interruption. */
+export interface OptionDef { id: string; minutes?: Distribution; effects: TaskEffect[]; risks?: TaskRisk[]; needs?: TaskDef['needs'] }
 
 /** A knock, a call, a rumour, the smell of smoke. At most tuning.dayLoop.interruptsPerDay fire per day; the rest go to the evening card. */
 export interface InterruptDef {
@@ -766,7 +752,7 @@ export interface InterruptDef {
   >;
   /** Higher wins when more interruptions compete for the day. */
   priority: number;
-  options: InterruptOptionDef[];
+  options: OptionDef[];
   sourceIds: string[];
 }
 
@@ -815,6 +801,12 @@ export interface ScenarioScript {
   timeline: Array<{ system: SystemId; fromMinute: Distribution; toMinute: Distribution | 'end'; state: SystemState; floors?: [number, number]; sourceIds: string[] }>;
   /** Each day's short list of tasks, before availability checks. */
   tasksByDay: Array<{ day: number; taskIds: string[] }>;
+  /**
+   * Hands-on moments at their minute: find a light at T0, catch the water as pressure falls, the radio at bulletin time.
+   * The interaction's model decides whether it applies: no "find a light" when one is kept where it can be reached in the dark,
+   * no radio moment without a radio.
+   */
+  moments: Array<{ interactionId: string; atMinute: Distribution; sourceIds: string[] }>;
   interrupts: InterruptDef[];
   facts: FactDef[];
   messages: MessageDef[];
@@ -880,9 +872,9 @@ export interface RunState {
   members: MemberState[];
   people: PersonState[];
   known: Knowledge[];
-  pendingInterrupt?: { id: string; optionIds: string[] };
+  pendingPrompt?: Prompt;
   /** Replay input: the same request plus these reproduce the run exactly. */
-  inputs: { plans: DayPlan[]; answers: Array<{ interruptId: string; optionId: string }> };
+  inputs: { plans: DayPlan[]; answers: Array<{ promptId: string; optionId: string }>; setups: SetupRecord[] };
   internal: unknown;
 }
 
@@ -893,11 +885,17 @@ export interface EveningSummary {
   outlook: Knowledge[];
 }
 
+/**
+ * Pauses the clock: a task's scene or an interruption (answered with `answer`), or a hands-on moment
+ * (`kind: 'moment'`, `id` = the InteractionDef id, no options; completed with `perform`).
+ */
+export interface Prompt { kind: 'task' | 'interrupt' | 'moment'; id: string; atMinute: number; optionIds: string[] }
+
 export interface DayProgress {
   state: RunState;
   beats: Beat[];
   scene: SceneState;
-  interrupt?: { id: string; optionIds: string[] };
+  prompt?: Prompt;
   evening?: EveningSummary;
 }
 
@@ -918,20 +916,23 @@ export interface ClockedRunResult extends RunResult {
 /* ------------------------------------------------------------------ */
 
 export interface EngineV03 extends Engine {
-  /** Live while packing: placements against containers, kinds, rows and weight. Under 2 ms. */
-  checkPlacements(content: ContentPack, profile: PlayerProfile, loadout: Loadout): PlacementCheck;
-  /** "Tidy up": deterministic packing of every unit that fits. */
-  autoPack(content: ContentPack, profile: PlayerProfile, loadout: Loadout, seed: string): Placement[];
   /** Live during a hands-on setup. The simulation calls the same function for its yield. */
   previewInteraction(content: ContentPack, context: InteractionContext, record: SetupRecord): InteractionPreview;
-  /** Start a clocked run from ContentPack.scripts. */
+  /**
+   * Start a clocked run from ContentPack.scripts, in phase 'planning' at T0. For the cold open, pass the home's
+   * startingItems as the loadout. The same request and seed with a different loadout replay the same night,
+   * so two runs compare exactly. When T0 is late in the day (the M1 blackout at 19:40), the first plan is empty:
+   * `planDay` with no tasks plays the first evening and its moments.
+   */
   startRun(content: ContentPack, request: RunRequest): RunState;
   /** The day's short list, as the household sees it. */
   dayOptions(content: ContentPack, state: RunState): TaskOption[];
-  /** Run the clock through the day's plan until an interruption or the evening. */
+  /** Run the clock through the day's plan until a prompt (a task's scene, an interruption or a moment) or the evening. */
   planDay(content: ContentPack, state: RunState, plan: DayPlan): DayProgress;
-  /** Answer the pending interruption and resume the day. */
-  answer(content: ContentPack, state: RunState, interruptId: string, optionId: string): DayProgress;
+  /** Answer the pending 'task' or 'interrupt' prompt and resume the day. */
+  answer(content: ContentPack, state: RunState, promptId: string, optionId: string): DayProgress;
+  /** Complete the pending 'moment' prompt with what the player did, and resume. The engine sets `atMinute`. */
+  perform(content: ContentPack, state: RunState, record: SetupRecord): DayProgress;
   /** End of the run: the v0.2 result plus the truth and knowledge timelines and the forecast score. */
   finishRun(content: ContentPack, state: RunState): ClockedRunResult;
 }

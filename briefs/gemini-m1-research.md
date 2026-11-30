@@ -9,7 +9,7 @@ Paste this brief into Gemini together with the files under "Attach these". It is
 *Personal Realistic Shelter* is an educational game about getting a household through AI-era crises: blackouts, payment outages, cloned-voice scams, outbreaks.
 
 The owner's rule is **game-like mechanics, hardcore reality**:
-- How you play is a game: packing an inventory grid, short hands-on tasks, a light daily plan.
+- How you play is a game: items you can see and use, short hands-on moments (find a light in the dark, catch water as the pressure falls, tune a radio, set up a solar panel), a light daily plan. The first run starts with what a typical family already has; then the player prepares and replays the same night.
 - What you play must be true to life: every event, procedure, number and timeline in the story comes from a real source.
 
 Your research is on the critical path. The first scenario can't be written until your timelines and numbers exist.
@@ -101,6 +101,7 @@ Answer each question with ranges, conditions and sources. Where rules differ by 
    - Typical roof and intermediate tank sizes, and how long they keep upper floors supplied once pumps stop.
    - Whether pumps must have backup power (standards).
    - Pressure on low floors during a blackout.
+   - How the flow at an upper-floor tap fades as the tank drains: minutes from full flow to a trickle, and typical flow rates of a bathtub tap and a kitchen tap (litres per minute).
 2. **Lifts:**
    - How common entrapment is in blackouts.
    - Rescue rules and typical response times (who rescues, and any time limits in regulations).
@@ -194,11 +195,27 @@ The M1 items:
 - a balcony (depth and width);
 - a 30–40 L go-bag.
 
-Also: a sensible load limit per shelf for typical flat-pack furniture.
+The game uses litres only, so a closet's usable volume matters more than its exact shape.
+
+**What a typical household already has.** The first run starts with it. In an urban Chinese flat, what emergency-relevant things do most families already keep? For example:
+- a torch, and how often its batteries are flat;
+- candles and a lighter;
+- bottled water and instant food, and how much;
+- power banks, and their usual charge;
+- cash at home;
+- a bathtub, and whether its plug is at hand.
+
+Use survey data where it exists (for example emergency-preparedness surveys by the Red Cross, insurers or universities); otherwise give a range marked `unsourced`.
 
 ---
 
-## W8: procedures and failure modes, solar panel and radio
+## W8: procedures and failure modes for the M1 moments
+
+**Light in the dark.** For a phone torch, a cheap torch, a headlamp, an LED lantern and candles:
+- typical brightness and run time;
+- how often stored torches don't work (flat or leaking batteries);
+- candle fire risk: how often household fires in blackouts start from candles, and the usual mistakes (near curtains, left burning while sleeping); ⚠
+- how fast a phone torch drains the battery.
 
 **Solar panel.** For latitudes 18–53°N, with a worked example around 30°N in July, cover:
 - **The sun:** its path and hourly irradiance (clear and cloudy), and the best tilt and direction.
