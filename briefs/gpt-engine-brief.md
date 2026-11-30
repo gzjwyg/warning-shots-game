@@ -2,7 +2,11 @@
 
 > **v0.2 brief, superseded for new work on 30 Nov 2026.**
 > - This brief produced the tested slice on `engine/zh-household-demo`.
-> - New engine work comes from [the v0.3 game-first plan](../docs/PLAN-v0.3-game-first.md): §4 (contract additions), §6 (tasks A3, A4, C3, D3, F1, H3, J1, J2) and its appendix.
+> - New engine work comes from [the v0.3 plan](../docs/PLAN-v0.3-game-first.md) (game-like mechanics, hardcore reality):
+>   - §3: the realism charter;
+>   - §8: contract additions;
+>   - §10: your tasks C3, D3, F1, K1, F5, O4, H3, J1, A3, A4 and J2;
+>   - the appendix.
 > - Everything here about purity, determinism and tests still applies.
 
 Paste this brief into GPT (or point Codex at the repository) together with the files listed in "Read first". It is self-contained.

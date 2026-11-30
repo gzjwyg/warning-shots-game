@@ -1,10 +1,15 @@
 # Brief for Gemini: research and data lead
 
-> **Updated priorities, 30 Nov 2026.** The research phases below (R1–R5) still stand. The game-data phases (G1–G4) now follow [the v0.3 game-first plan](../docs/PLAN-v0.3-game-first.md):
-> - **M1 tasks:** C2 (real item and storage sizes), D2 (realism notes for the solar and radio segments) and I3 (checking the blackout model for Chinese high-rises).
-> - **Later:** I4–I6 and the monthly market refresh (G3).
+> **Updated priorities, 30 Nov 2026.** The research phases below (R1–R5) still stand. The game-data phases (G1–G4) now follow [the v0.3 plan](../docs/PLAN-v0.3-game-first.md) (game-like mechanics, hardcore reality). Its realism charter (§3) puts your research on the critical path.
+> - **M1 tasks, all at once:** in the plan's workstream W (world realism):
+>   - W2: anchor incident timelines;
+>   - W3: how a Chinese high-rise behaves in an outage;
+>   - W5: how people behave in disasters;
+>   - W7: item and storage specifications, with renminbi price bands;
+>   - W8: procedures and failure modes for the solar panel and the radio.
+> - **Later:** W4 (base rates), W6 (document style guide, with Claude) and the monthly W10 refresh.
 >
-> Its appendix has the hand-off note.
+> The plan's appendix has the hand-off note.
 
 Paste this brief into Gemini together with the files listed in "Attach these". It is self-contained: Gemini has not seen any earlier conversation.
 

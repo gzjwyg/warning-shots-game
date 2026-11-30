@@ -17,7 +17,7 @@ Short notes about AI and rational thinking appear along the way, and you leave w
 
 | If you are... | Read |
 |---|---|
-| Anyone, first | [`docs/PLAN-v0.3-game-first.md`](docs/PLAN-v0.3-game-first.md): the current game-first direction and task breakdown (supersedes the game parts of the framework) |
+| Anyone, first | [`docs/PLAN-v0.3-game-first.md`](docs/PLAN-v0.3-game-first.md): the current plan (game-like mechanics, hardcore reality) and task breakdown; it supersedes the game parts of the framework |
 | The project owner | [`docs/FRAMEWORK.md`](docs/FRAMEWORK.md), especially §0, §5 (the game) and §10 (decisions) |
 | Gemini (research and all data) | [`briefs/gemini-research-brief.md`](briefs/gemini-research-brief.md) + [`schema/research.schema.json`](schema/research.schema.json) + the format examples in `research/` |
 | GPT (simulation engine) | [`briefs/gpt-engine-brief.md`](briefs/gpt-engine-brief.md) + [`schema/game-contract.ts`](schema/game-contract.ts) |
