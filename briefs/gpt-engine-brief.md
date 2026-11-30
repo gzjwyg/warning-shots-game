@@ -8,6 +8,7 @@
 >   - §10: your tasks C3, D3, F1, K1, F5, O4, H3, J1, A3, A4 and J2;
 >   - the appendix.
 > - Everything here about purity, determinism and tests still applies.
+> - **Start with [`gpt-m1-engine.md`](gpt-m1-engine.md)**, the self-contained M1 brief.
 
 Paste this brief into GPT (or point Codex at the repository) together with the files listed in "Read first". It is self-contained.
 

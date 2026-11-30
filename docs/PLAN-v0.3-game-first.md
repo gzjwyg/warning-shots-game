@@ -1,12 +1,13 @@
 # v0.3 Plan: game-like mechanics, hardcore reality
 
-> **Status:** revision 3 (30 Nov 2026). **Approved by the owner**, with decisions D1–D11 as recommended. Work has started.
+> **Status:** revision 4 (30 Nov 2026). **Approved by the owner**, with decisions D1–D11 as recommended. Work has started.
 >
 > **What it replaces:** the game design in [FRAMEWORK.md §5](FRAMEWORK.md) and the v0.2 briefs, for all game work. The research sections of the framework (§1–4), the research schema and the v0.2 engine contract stay valid. The contract grows additively (§8).
 >
 > **Revisions:**
 > - **Revision 2** applies the owner's instruction: *"Keep it as realistic as possible: game-like in its mechanics, but hardcore and realistic in its story, interactions, and events."*
 > - **Revision 3** applies the follow-up: *"Simplify the single-match flow slightly; the actions each day in the game should not be too cumbersome."*
+> - **Revision 4** applies: *"I'm not trying to force full backpack-management gameplay mechanics into it—it's just to make items easier to display and interact with."* It also reworks the design for engagement after an honest review of the feel prototype. The new prototype is [here](https://claude.ai/artifact/D4dWPpWyiijzEXNsPiwC7o).
 >
 > §1 lists what changed in each.
 >
@@ -21,25 +22,32 @@
 ## 0. In one minute
 
 - **Two layers, two rules.**
-  - *How you play* is a game: an inventory grid, time slots, hands-on segments that take skill, clear feedback, goals and progression.
+  - *How you play* is a game: items you can see and touch, a light daily plan, hands-on moments that take skill, clear feedback, goals and progression.
   - *What you play* is reality, played hard: the story, every interaction and every event follow how the world actually works, with sources, real timelines and consequences that stay.
   - When the two collide, the mechanic bends, never the reality.
 - **Five pillars:**
 
   | Pillar | What it means |
   |---|---|
-  | **Pack it** | Real storage spaces as inventory grids. |
-  | **Use it** | Real procedures as hands-on segments. |
+  | **Show it** | Your real shelves show what you have; tap an item to see it or use it. No packing puzzle. |
+  | **Use it** | Real procedures as short hands-on moments, at the moment they matter. |
   | **Live it** | Your real-looking flat, in first person, through hours that unfold on a real timeline. |
   | **Know it** | You know only what reaches you, through the channels a real household has. |
   | **Read the odds** | Real-world crowd forecasts and base rates. These stay outside the story, in the briefing and the debrief. |
 
+- **Play the same night twice.**
+  - The first run starts cold, with what a typical family already has.
+  - Then you prepare with a real budget and replay the same night.
+  - The debrief compares the two.
+
+  The loop is struggle, prepare, replay. It is also how preparedness changes in real life.
 - **Hardcore by default.** No undo and one autosave. Information is partial, every action costs real time, bodies and money are real, and outcomes can be serious. They are told plainly, never graphically.
 - **Built on GPT's engine.** It keeps its tested core and gains an hour-by-hour clock, a model of what the household knows, and people with bodies.
 - **First milestone (M1, "Summer blackout, for real"):** one scenario, 栖河里 Tower 3, 14th floor, a July evening.
-  - Three days on a real clock. Each day is one morning plan of up to three tasks, at most two interruptions, and an evening card.
+  - Played twice: unprepared, then prepared, on the same night.
+  - Three days on a real clock. Each day is one morning plan of up to three tasks (each a short scene with a person), at most two interruptions, and an evening family scene.
   - Four scenes: living room, storage closet, balcony, stairwell and lobby.
-  - Two hands-on segments: the solar panel and the crank radio.
+  - Hands-on moments: finding light in the dark, catching water as the pressure drops, tuning the radio at bulletin time, and setting up the solar panel as a morning task.
   - Notices, group chat, SMS alerts and radio bulletins.
   - A debrief that shows what you knew next to what was actually happening.
 
@@ -56,6 +64,29 @@
 ---
 
 ## 1. What changed
+
+### Revision 4: engagement, and items for display rather than puzzles
+
+**An honest review of the first feel prototype:**
+
+| Part | Verdict |
+|---|---|
+| Packing the closet | A chore with no stakes. "Tidy up" made it trivial, and the drama came much later. |
+| The solar setup | A slider toy: satisfying for a minute, then done, with abstract stakes. |
+| The blackout night | The strongest part. |
+| The day | Collapsed into a menu and a text log: no faces, obvious choices, invisible consequences. |
+
+**What revision 4 changes:**
+
+| Area | Revision 3 | Revision 4 |
+|---|---|---|
+| Items and storage | A grid inventory with footprints, rotation and shelf weights | Items shown on real shelves, easy to see and tap; space is a simple capacity bar. No packing puzzle. (The owner's intent: the backpack-style view is for display and interaction, not a mechanic.) |
+| First run | Prep first, then the crisis | A cold open: the first run uses what a typical family already has. Then prepare with a real budget and replay the same night, with a side-by-side debrief. |
+| Hands-on | Setups done during prep | Moments at the dramatic beat: find a light in the dark, catch water as the pressure drops, tune the radio at bulletin time. The solar panel is a morning task. |
+| Day tasks | Resolved into log lines | Each task is a short scene with a person and one real trade-off. |
+| Stakes | Numbers on an evening card | A family strip (you, partner, child, Grandma) with live status. The goal and stars are always visible. The evening is a family scene. |
+| Water | One pool | Drinking water and bathtub water (flushing and washing) are tracked separately, as in reality. |
+| Where things are kept | Grid coordinates | One realistic choice, such as whether the light hangs by the door. It matters in the dark. |
 
 ### Revision 3: a lighter run
 
@@ -89,11 +120,11 @@
 
 | Layer | Rule | Examples |
 |---|---|---|
-| **Mechanics:** how you play | Game-like. Clear rules, visible feedback, skill expression, goals, scoring, progression. | Grid inventory; a daily plan of up to three tasks; segments you can get better at; stars; a calibration score; skills and relationships that carry over |
+| **Mechanics:** how you play | Game-like. Clear rules, visible feedback, skill expression, goals, scoring, progression. | Items on shelves you can see and tap; hands-on moments; a daily plan of up to three tasks; segments you can get better at; stars; a calibration score; skills and relationships that carry over |
 | **Substance:** what you play | Hardcore realistic. Every story beat, interaction and event follows how the world actually works, and has a source. | Solar physics; the real Chinese broadcast bands; blackout cascades timed from real incidents; people who behave as disaster research says they do; consequences that persist |
 
 **When they collide, the mechanic bends:**
-- **Space** is abstracted into a grid, but footprints come from real dimensions and weights.
+- **Space** is one capacity bar in litres, but item volumes and closet sizes come from real measurements.
 - **Play time** is compressed by *skipping* hours, never by shortening them. The clock always shows real time.
 - **Scores** summarise outcomes; they never replace them. The household's state is the outcome.
 
@@ -156,45 +187,55 @@ Ten rules for every story beat, interaction and event. A scenario ships only aft
 | Step | Layer | The player | Time |
 |---|---|---|---|
 | **1. Set up** | Meta | One screen: household, home, scenario. A briefing card shows real-world base rates and crowd forecasts for this kind of crisis; "Guess the crowd" is optional. | ~1 min |
-| **2. Prep** | Story | Shops on the phone; deliveries take realistic days, which are skipped. Packs the grids. Sets up the items that need it, once each (solar panel, radio). Picks the house rules on the fridge whiteboard (§4.3). | ~5–8 min |
+| **2. Prep** | Story | **Skipped in the first run.** Shops on the phone with a real budget and limited closet space; deliveries take realistic days, which are skipped. Decides where the light is kept and how much cash stays at home. Picks the house rules (§4.3). | ~3–5 min |
 | **3. The crisis** | Story | Three days (in M1). Each day: a morning plan, the day playing itself, at most two interruptions, an evening card (§4.3). If the scenario gives warning (a heat-wave grid alert, a typhoon, a maintenance notice), it opens with a short plan for the last hours: up to two tasks. Sudden crises give no warning. | ~12–18 min |
 | **4. Aftermath and debrief** | Story, then meta | Restoration and cleanup. Weeks later, the investigation summary arrives: what really happened, and the AI warning shot behind it. Then the debrief:<br>• what you knew next to what was true;<br>• the household's outcomes;<br>• what helped;<br>• your forecast score;<br>• the case file;<br>• real-world odds;<br>• "try again with changes". | ~3 min |
 
+**The core loop: struggle, prepare, replay.**
+1. **The first run** starts at 19:38 with no prep. The family has what a typical urban household has: a half-charged power bank, birthday candles, an old torch in a drawer, a few bottles of water, instant noodles, ¥23 in cash.
+2. **After the debrief,** the player prepares with this month's spare money (renminbi, sourced price bands) and replays **the same night with the same seed**.
+3. **The second debrief** compares the two runs side by side: water at the end of day 1, power left, Grandma's insulin, stars.
+
+What makes the loop pay off (learned from prototype v3):
+- **The first debrief names what was missing,** in the player's own story: "the torch in the drawer died after ten", "the pots were full and the tap still ran".
+- **The shop remembers.** Each item that would have helped carries a "last time" note from the player's own run.
+- **The second debrief names cause and effect:** "buckets → 40 litres of drinking water caught (last time 20)". It is just as honest about purchases that did nothing: "the solar panel: bought, but no time was set aside to put it out"; "the 80,000 mAh bargain: half a charge, then it got hot". 
+
+Players feel why a headlamp by the door, a cool bag for Grandma's insulin or ¥300 in cash matters, because they lived the night without them.
+
 ### 4.2 The five pillars, with their realism specifications
 
-**Pack it: inventory**
+**Show it: your shelves**
 
 *Mechanic:*
-- Each storage spot in the flat is a grid. Items have footprints, rotate, and stack where that makes sense.
-- Purchases wait in the courier box until placed. You can't keep what you can't store.
-- "Tidy up" packs everything automatically.
-- Input paths: tap-to-place on touch; a full keyboard path; screen readers hear where each item went.
+- What you own sits visibly on the shelves of a real closet, drawn as the real objects.
+- Tap an item to see what it is, what it does and how to use it.
+- New purchases are marked. A simple bar shows how full the closet is. **There is no packing puzzle:** items arrange themselves.
 
 *Reality:*
-- **Spaces and items are real.** Containers are the spaces of a real Chinese flat (kitchen cabinet, wardrobe, under-bed, fridge, balcony, go-bag, wallet), sized from real dimensions (W7). Item footprints come from real product sizes, and weights are real.
-- **Placement rules follow the world.** Heavy water belongs low (top shelves have a weight limit). Cold items need the fridge. A panel belongs on a balcony that gets sun. The building's rules may forbid hanging things outside the railing.
-- **Shelf life and charge decay are visible and real.** Batteries self-discharge; food dates run out.
-
-*Coverage:* the closet door carries a calendar strip, one row per need with three days each, that fills as you pack. Exact numbers are one tap away.
+- **Space is a real limit.** Closets in Chinese flats are small, so 20 litres of bottled water crowds out other things (W7). The v0.2 litre check is the whole rule.
+- **Where something is kept matters, in one realistic place: light.** A headlamp on the hook by the door is in your hand at 19:40. One in the closet means searching with a phone light. Frozen ice packs live in the freezer, and cash at home is only there if you chose to keep it.
+- **Shelf life and charge are visible and real.** The power bank you never recharged is half empty.
 
 *Traps, realistic:*
-- counterfeit high-capacity power banks (fire risk, inflated capacity);
-- indoor generators and fuel;
-- a 40-case water bargain that swallows the closet.
+- A counterfeit "80,000 mAh" power bank: lighter than a real 20,000 mAh one; barely charges a phone and gets hot.
+- Bulk bargains that eat the closet.
+- Candles as your only light, which ties into the building fire.
 
 Their consequences follow real incident patterns (W2).
 
-**Use it: hands-on segments**
+**Use it: hands-on moments**
 
-*Mechanic:* every segment follows the same shell.
-1. A sentence of setup.
-2. 20–90 seconds of doing, with skill involved.
-3. A result card in real units, plus an everyday equivalent.
-4. A record the engine consumes.
+*Mechanic:* a moment is 10–30 seconds of doing, at the dramatic beat, never as homework in prep.
 
-You can retry during prep, but not during the crisis: the result stands, and so does the time spent.
+| Moment | When | What you do |
+|---|---|---|
+| **Find a light** | 19:40, if your light isn't by the door | Sweep a phone beam over the closet and pick what to use. The torch is dim and will die; candles are bright but a fire risk; the headlamp is right. |
+| **Catch the water** | 19:52, as booster pressure falls | Plug the bathtub first, open the tap, and send your partner to fill pots and buckets in the kitchen. Kitchen water is drinkable; bathtub water is for flushing and washing. Containers, not flow, are the limit. |
+| **Tune the radio** | 21:00, bulletin time | Crank, extend the antenna, move to the window, and find the station through static before the bulletin ends. |
+| **Set up the panel** | A morning task | Pick the spot that avoids the laundry rack in the morning and the neighbouring tower after 15:00, pick the right port, and tie it down on the 14th floor. |
 
-A segment runs only when it matters: the first time an item is used (setting up the panel, finding the station on the radio), or when conditions change it. After that, its result applies automatically every day, so days never turn into repeated mini-games.
+The result stands and the time is spent. A moment doesn't repeat once its result is known.
 
 *Reality:* each segment is a real procedure with its real failure modes (§7). Guided mode explains; realistic mode lets you find out.
 
@@ -253,14 +294,24 @@ A day asks for a few meaningful decisions, not a stream of small ones. The targe
   - help Old Song carry water (1 h; he remembers);
   - rest through the hottest hours.
 
-**2. The day plays itself.**
-- The clock skips through the hours while the scene changes: light moves, neighbouring towers stay dark, the water jug's level drops.
-- Short beats, a line of text or a sound, mark what happens.
+**2. The day plays out as short scenes.**
+- **Each chosen task is a short scene with a person and one real trade-off.** M1 examples:
+  - **Grandma's flat:** she is 33 °C and says "I'm fine". Move her up eight floors, leave water and cool her flat, or ask the 9F nurse to call by.
+  - **The corner shop:** cash only. Use cash, ask Wang to let you pay later, or try a QR code with one bar of signal.
+  - **The gate:** someone takes four cases and the volunteer lets it go, while A-Jie sells water at four times the price. Queue, buy, or speak up.
+  - **Old Song on 17F:** helping him costs an hour and your back. He lends you his radio.
+- Between scenes, the clock skips and the room changes: light moves, the water jug drops.
 - **Routine needs are automatic.** Meals, drinking water, sleep, hygiene and medicine follow the house rules and draw on real stock.
+- **The family strip is always visible:** you, your partner, your child and Grandma, each with a live status, plus the goal ("get through until the power returns; look after Grandma") and four stars:
+  - everyone well;
+  - Grandma safe;
+  - didn't fall for a rumour;
+  - helped a neighbour.
 
 **3. Interruptions: at most two a day.** A knock at the door, a call, a rumour in the group, the smell of smoke. Each is one decision with two or three options and a real cost in time, money or risk. Lesser events go into the evening card instead.
 
-**4. Evening: one card.**
+**4. Evening: a family scene.**
+- A few lines from the family, such as the child saying "I'm thirsty" or your partner asking about a rumour.
 - What changed, in plain words, shown also in the room itself.
 - Tomorrow's outlook, as far as the household knows.
 - A chance to change the house rules.
@@ -437,7 +488,8 @@ Each segment lists the real procedure, the variables the player controls, the wa
 |---|---|---|---|---|
 | **Solar panel** (folding panel + power station) | Choose a spot (shade from the railing and neighbouring towers, hour by hour); azimuth and tilt; unfold fully; read the station's input label; connect with the right adapter to the solar input; series or parallel within the input limits; secure it against wind. | Partial shade collapses output; wrong port or polarity; series wiring over the voltage limit; heat derating; dust; the station overheating in the sun; building rules against hanging things outside the railing. | Rated W × irradiance(hour, season, latitude, cloud) × angle × shade × temperature × conversion efficiency, giving W per hour and Wh per day. The live meter and the simulation use the same function. | M1 |
 | **Crank radio** | Charge by cranking (realistic crank-to-listening ratio); pick the band (FM; MW at 9 kHz steps in China; shortwave); extend the antenna for FM, rotate the whole radio for MW; move near a window; tune through static; listen at the bulletin times; write down what matters. | Wrong band; the station drifts; noise from the power station's inverter; concrete blocking the signal; a flat battery; missing the bulletin time. | Reception(band, antenna, position, hour, interference) gives which bulletins are heard, and how clearly. | M1 |
-| **Water: store, carry, treat** | Fill the bathtub and containers in the minutes of pressure left; carry from the distribution point up the stairs; treat by boiling (if the gas works), a hollow-fibre filter, or tablets, keeping clean and dirty sides apart and labelling containers. | The pressure ends mid-fill; a fall on dark stairs; filters stop germs but not chemicals; too little contact time; a dirty container; a clogged filter. | Litres by flow-over-time; carrying time and fatigue by floors and kg; safe litres; illness risk. | M2 (in M1, filling and carrying are day-plan tasks) |
+| **Find a light** | Sweep a phone beam over the closet in the dark; choose the torch, candles, headlamp or radio light. | A dead torch battery; candles near curtains; a phone flashlight draining the only phone. | Light quality and duration per source; fire risk for open flame; phone drain | M1 |
+| **Water: catch, carry, treat** | Catch: plug the tub, open the tap, send someone to fill drinkable containers in the kitchen while pressure lasts. Carry: from the distribution point up the stairs. Treat (M2): by boiling (if the gas works), a hollow-fibre filter, or tablets, keeping clean and dirty sides apart and labelling containers. | No plug in the tub; too few containers; the pressure ends mid-fill; a fall on dark stairs; filters stop germs but not chemicals; too little contact time; a dirty container. | Litres from pressure over time and container capacity, split into drinking and utility water; carrying time and fatigue by floors and kg; safe litres; illness risk. | Catch: M1. Carry: M1 day task. Treat: M2. |
 | **Power budget** | Plug devices into the station within continuous and surge watts; watch the runtime; schedule by priority. | A fridge's compressor surge; inverter losses; a phone draining faster while it searches for signal. | Wh accounting with conversion losses and surge checks | M2 |
 | **The call** (cloned voice) | A relative's voice asks for money now. Use the family codeword, hang up and call back on a known number, check with another relative, use the anti-fraud channels (W2 confirms which). | Time pressure; a plausible story; the real relative unreachable because the network is down. | Each script step sets the money at risk; real fraud scripts from W2 | M2 |
 | **Rumour check** | Check the timestamp and origin; spot recycled photos; compare with the notice board and the radio; ask Zhou or Chen directly. | A forwarded screenshot of a screenshot; an old disaster photo; a real notice with a wrong date. | The knowledge model updates; acting on false information costs time and money | M2 |
@@ -456,27 +508,21 @@ Each segment lists the real procedure, the variables the player controls, the wa
 
 **Existing behaviour stays.** These keep working unchanged:
 - `checkPlan`, `coverage`, `simulate`, `suggest`, `stressTest` and `shoppingList`;
-- a `Loadout` without placements.
+- storage capacity, which stays the v0.2 litre check (`OVER_STORAGE`).
 
 The sketch below shows intent. Claude writes the final types in C1; GPT may rename them in review.
 
 ```ts
-// Pack it
-export interface Footprint { w: number; h: number; rotatable?: boolean; stack?: number }
-export type SlotTag = 'general' | 'cold' | 'flat' | 'fixed' | 'hazard' | 'portable' | 'valuables';
-export interface ContainerDef {
-  id: string; label: string; sceneId: string; cols: number; rows: number; cellLitres: number;
-  accepts: SlotTag[]; maxKg?: number; maxKgPerRow?: number[]; requires?: string[];
-}
-// ItemDef gains: footprint, slots, interactionIds?, specs (W, Wh, L, kcal, kg, shelfLifeDays), priceBand {min, max, currency, sourceIds}
-export interface Placement { instanceId: string; itemId: string; containerId: string; x: number; y: number; rotated: boolean }
-// Loadout gains: placements?   PlanWarningCode gains: OVERLAP | OUT_OF_BOUNDS | WRONG_CONTAINER | OVER_WEIGHT | UNPLACED
-// Engine gains:  checkPlacements(content, profile, loadout): PlanCheck;  autoPack(content, profile, loadout, seed): Placement[]
+// Show it (revision 4: display, not a packing puzzle; capacity stays the v0.2 litre check)
+export interface KeepSpotDef { id: string; label: string; sceneId: string; reachableInDark: boolean }   // 'door-hook', 'closet', 'freezer', 'bedside'
+// HomeDef gains: keepSpots, startingItems (what a typical household already has: the first run's loadout)
+// ItemDef gains: interactionIds?, priceBand {min, max, currency, sourceIds}, keepSpots? (where it may be kept)
+// Loadout gains: keepAt?: Record<itemId, keepSpotId>      // e.g. the headlamp on the door hook
 
 // Use it
 export interface SetupRecord {
-  interactionId: string; instanceId: string;
-  inputs: Record<string, number | string | boolean>;   // physical choices: spotId, tiltDeg, azimuthDeg, port, band, frequency…
+  interactionId: string; itemId?: string;
+  inputs: Record<string, number | string | boolean>;   // physical choices and their timing: spotId, port, frequency, tubOpenAtS…
   atMinute?: number;
 }
 // Engine gains: previewInteraction(content, ctx, record): { value: number; unit: string; quality: number; failures: string[] }
@@ -484,15 +530,20 @@ export interface SetupRecord {
 
 // Live it: the day loop on a real clock (revision 3)
 export interface HouseRules { water: 'normal' | 'careful' | 'minimum'; checkOn: string[]; info: 'officialOnly' | 'verifyFirst' | 'followGroup'; planForDays: number }
-export interface TaskDef { id: string; minutes: Distribution; fixedAtMinuteOfDay?: number; needs?: string[]; effects: EffectRef[]; risks?: RiskRef[]; sourceIds: string[] }
+export interface TaskDef { id: string; minutes: Distribution; fixedAtMinuteOfDay?: number; needs?: string[]; effects: EffectRef[]; options?: OptionDef[]; personId?: string; risks?: RiskRef[]; sourceIds: string[] }
 export interface DayPlan { day: number; taskIds: string[]; houseRules?: HouseRules }          // at most tuning.tasksPerDay (3)
-export interface Interrupt { id: string; eventId: string; atMinute: number; options: Array<{ id: string; minutes?: Distribution }> }
-// Engine gains: startRun(content, request): RunState
+// A prompt pauses the clock: a task's scene or an interruption (one choice), or a hands-on moment.
+export interface Prompt { kind: 'task' | 'interrupt' | 'moment'; id: string; atMinute: number; optionIds: string[] }
+// Engine gains: startRun(content, request): RunState                          // no loadout → the home's startingItems (the cold open)
 //               dayOptions(content, state): TaskOption[]                       // the day's short list, with typical durations as the household knows them
-//               planDay(content, state, plan): DayProgress                     // runs the clock until an interruption or the end of the day
-//               answer(content, state, interruptId, optionId): DayProgress     // resumes the day
+//               planDay(content, state, plan): DayProgress                     // runs the clock until a prompt or the end of the day
+//               answer(content, state, promptId, optionId): DayProgress        // resumes the day
+//               perform(content, state, record: SetupRecord): DayProgress      // completes a 'moment' prompt and resumes
 //               finishRun(content, state): RunResult                           // same shape as simulate(), so debrief and stress tests stay
-// DayProgress = { state, beats, scene: SceneState, interrupt?, evening? }; at most tuning.interruptsPerDay (2) interruptions
+// DayProgress = { state, beats, scene: SceneState, prompt?, evening? }; at most tuning.interruptsPerDay (2) interruptions
+// Night moments (find a light, catch the water, tune the radio) sit in the script at their minute; the engine pauses on a
+// 'moment' prompt, and the frontend sends back what the player did as a SetupRecord.
+// Replays: the same request and seed with a different loadout reproduce the same night, so two runs compare exactly.
 // RunState gains: clockMinute; houseRules; members[] (hydration, thermal, fatigue, sleep, meds, mobility, mood);
 //                 npcs[] (availability, needs, relationship); money (cash, digital, available?)
 
@@ -510,10 +561,10 @@ export interface Message { factId: string; channel: 'notice' | 'groupChat' | 'sm
 ## 9. Answers to the proposal's open questions
 
 1. **Does the grid map one-to-one to volume and capacity?**
-   No. Each item gets a footprint, and each home gets containers.
-   - The footprints come from real product dimensions, and the containers from real room spaces (W7).
-   - `volumeL` and `weightKg` stay as the physical truth. The validator checks footprints against them.
-   - The engine validates placement, including weight per shelf.
+   *Revision 4:* there is no grid. The backpack-style view is for display and interaction only.
+   - Items are drawn on real shelves and arrange themselves.
+   - Capacity stays the v0.2 litre check (`OVER_STORAGE`), with real dimensions from W7.
+   - The one placement that matters is modelled as a keep spot (`Loadout.keepAt`): where the light is kept, the ice packs in the freezer, cash at home.
 2. **Where is the boundary between the segments and the engine?**
    - The frontend collects physical choices.
    - The engine owns pure, sourced models that turn choices into outputs. The same function drives the live meter and the simulation.
@@ -559,8 +610,8 @@ export interface Message { factId: string; channel: 'notice' | 'groupChat' | 'sm
 | W4 | Base rates for household risks in Chinese cities (power interruption statistics, telecom fraud, extreme weather, water and payment outages), plus AI incident frequencies from the catalog. | Gemini | M | — | A sourced table that campaign weights can use. |
 | W5 | How people behave in disasters: the panic myth, helping behaviour, rumour dynamics, the elderly staying put, price gouging and how it is regulated. | Gemini | M | — | Behaviour rules with sources for NPCs. |
 | W6 | Style guide for documents: property notices, owners' group threads, SMS alerts, radio bulletins, community workers' speech (zh-CN), fictionalised. | Claude + Gemini | M | W3 | A guide with templates and examples. |
-| W7 | Real dimensions, weights and specifications of the M1 items; the storage spaces of typical flats; renminbi price bands, without brands. | Gemini | M | — | A sourced table; footprints derived by a stated rule. |
-| W8 | Procedures and failure modes for the solar panel and the radio (M1), then water, power budget and lifts (M2): steps, variables, typical numbers, safety flags. | Gemini | M | — | Notes good enough for D3's models. |
+| W7 | Real dimensions, weights and specifications of the M1 items; the storage space of typical flats, in litres; what a typical household already has (the cold open's starting items); renminbi price bands, without brands. | Gemini | M | — | A sourced table; item volumes in litres by a stated rule. |
+| W8 | Procedures and failure modes for the M1 moments: the solar panel, the radio, light sources in the dark (torch, candles, headlamp, phone) and catching water as booster pressure falls. Then water treatment, power budget and lifts (M2): steps, variables, typical numbers, safety flags. | Gemini | M | — | Notes good enough for D3's models. |
 | W9 | Realism and sensitivity review of each scenario against the charter; spot checks by outside experts where possible (an emergency manager, an electrician, a nurse, a radio amateur). | Claude + Gemini, with optional experts | M per scenario | B6 | A checklist signed off; issues fixed. |
 | W10 | Monthly refresh of base rates and the market snapshot; enter Metaculus by hand. | Gemini | S, recurring | O2 | One dated file per refresh. |
 
@@ -569,33 +620,34 @@ export interface Message { factId: string; channel: 'notice' | 'groupChat' | 'sm
 | ID | Task | Owner | Size | Depends | Done when |
 |---|---|---|---|---|---|
 | B1 | Review and lock this plan, including D1–D11. | Owner + Claude | S | — | Owner sign-off. |
-| B2 | **Feel prototype:** a standalone page with the closet grid, the solar segment (with a provisional, labelled model), and a blackout minute on the hour clock in the living room. | Claude | M | B1 | The owner has played it; changes are noted. |
+| B2 | **Feel prototype.**<br>• v1 (closet grid, solar sliders, a day as a log) was reviewed honestly in §1.<br>• v2: cold open, prepare and replay, night moments, task scenes, family strip.<br>• **v3** (a real search in the dark, tappable item cards, a shop that remembers the last run, a debrief of cause and effect) is [published](https://claude.ai/artifact/D4dWPpWyiijzEXNsPiwC7o). | Claude | M | B1 | Done; the owner plays v3 and notes changes. |
 | B3 | UX flows and screen specs for M1, desktop and phone, every state: set up, prep, the day loop (morning plan, interruption, evening card), debrief. | Claude | M | B1 | Specs in `docs/ux/`. |
 | B4 | Playtest script with two scales: "Was it fun?" and "Did anything feel unrealistic?" | Claude | S | B1 | `docs/playtest.md` |
 | B5 | Story bible: setting, cast with lives, tone, channels, scenario arc, aftermath template. | Claude | M | W5, W6 | `docs/story/bible.md` |
 | B6 | M1 script on the real clock: events and messages at their minute; each day's task list with durations and consequences; at most two interruptions a day; evening cards; the aftermath summary. | Claude | L | W2, W3, W5, B5 | Script in the content pack; passes W9. |
 | B7 | Case-file and investigation-summary template that links each in-game cause to real incidents. | Claude + Gemini | S | W2 | — |
 
-### C. Pack it
+### C. Show it
 
 | ID | Task | Owner | Size | Depends | Done when |
 |---|---|---|---|---|---|
-| C1 | Contract v0.3 for the inventory (§8). | Claude | S | B1 | `check:contract` passes. |
-| C3 | Engine: `checkPlacements` and `autoPack`, with container kinds and weight per shelf. | GPT | M | C1 | Tests for overlap, bounds, rotation, kinds, weight, and deterministic auto-pack. |
-| C4 | `InventoryGrid` UI: drag, rotate, stack, ghost preview, courier box, tooltips, "Tidy up", tap-to-place, keyboard and screen-reader path. | Claude | L | C1, E2 | A browser test packs the default plan by mouse, by touch and by keyboard. |
-| C5 | Coverage calendar strip on the closet door. | Claude | S | C4 | Updates live while packing. |
-| C6 | The shop as a phone app, with realistic delivery times. Deliveries stop during the crisis; traps carry their "bestseller" badges. | Claude | M | C4, W7 | — |
-| C7 | Content: containers per home type, M1 footprints and specifications, two realistic traps. | Claude + GPT | S | W7, C3 | The pack validates. |
+| C1 | Contract v0.3 (§8). Revision 4 removes grid placement and adds keep spots, starting items, task scenes and prompts. | Claude | S | B1 | `check:contract` passes. |
+| C3 | Engine: keep spots (reachable in the dark or not), the home's starting items for the cold open; capacity stays the v0.2 litre check. | GPT | S | C1 | Tests: a light on the door hook is usable at T0; a light in the closet costs the "find a light" moment. |
+| C4 | Shelf view: items drawn on real shelves and auto-arranged; tap to inspect or use; new purchases marked; a capacity bar; keyboard and screen-reader path. | Claude | M | C1, E2 | Every item is reachable without a pointer. |
+| C5 | Prep summary on the closet door: what the purchases cover, in days per need. | Claude | S | C4 | Updates live while shopping. |
+| C6 | The shop as a phone app: this month's spare money in renminbi, closet capacity, cash kept at home, where the light is kept, traps with "bestseller" badges, and "last time" notes from the player's previous run. | Claude | M | C4, W7 | — |
+| C7 | Content: the M1 household's starting items, keep spots, M1 item specs and price bands, two realistic traps. | Claude + GPT | S | W7, C3 | The pack validates. |
 | C8 | Ageing and rotation: expiry dates, battery self-discharge. **(M3)** | GPT + Claude | M | M2 | — |
 
 ### D. Use it
 
 | ID | Task | Owner | Size | Depends | Done when |
 |---|---|---|---|---|---|
-| D1 | Segment shell: setup → do → result → record; retry in prep only; Guided-mode explanations. | Claude | M | C1 | D4 and D5 are built on it. |
-| D3 | Engine models: solar output and radio reception (M1); water, power budget and lift waiting time (M2). Each sourced from W8, with failure modes. | GPT | L | C1, W8 | Unit tests at the boundaries; preview equals simulation. |
-| D4 | Solar segment on the balcony: shade map by hour, sun arc, tilt and azimuth, the input label, adapters, series or parallel, securing, a live watt meter. | Claude | M | D1, D3, E3 | The meter matches the engine. |
-| D5 | Radio segment: crank (haptic), band switch, antenna or rotation, window position, a dial with real static and voice, bulletin times, notes. | Claude | M | D1, D3, E3 | What you hear enters the knowledge model. |
+| D1 | Moment shell: 10–30 seconds at the dramatic beat; the result stands; Guided-mode explanations. | Claude | M | C1 | D4, D5 and D8 are built on it. |
+| D3 | Engine models, each sourced from W8, with failure modes:<br>• M1: light sources (quality, duration, fire risk), catching water (pressure over time × container capacity, split into drinking and utility water), solar output, radio reception;<br>• M2: water treatment, power budget, lift waiting time. | GPT | L | C1, W8 | Unit tests at the boundaries; preview equals simulation. |
+| D4 | Solar panel as a morning task: the spot against shade by hour, the right port, tying it down on a high floor. | Claude | M | D1, D3, E3 | The result matches the engine. |
+| D5 | Radio moment at the 21:00 bulletin: crank, antenna, window, a dial through real static to the station before the bulletin ends. | Claude | M | D1, D3, E3 | What you hear enters the knowledge model. |
+| D8 | The "find a light" and "catch the water" moments at 19:40 and 19:52. | Claude | M | D1, D3, E3 | Both run in the M1 scenario and feed the engine. |
 | D6 | Water, power budget, the call, rumour check, lift entrapment. **(M2)** | Claude + GPT | XL | D1–D3, W2, W8 | Each has a test and a safety review. |
 | D7 | Drain seals, campaign maintenance chores. **(M3)** | Claude + GPT | L | D6 | — |
 
@@ -622,9 +674,9 @@ export interface Message { factId: string; channel: 'notice' | 'groupChat' | 'sm
 
 | ID | Task | Owner | Size | Depends | Done when |
 |---|---|---|---|---|---|
-| F1 | Engine day loop on a minute clock: `startRun`, `dayOptions`, `planDay`, `answer`, `finishRun`. Task durations as distributions; routine needs driven by house rules; events at their minute; at most two interruptions a day; replay from seed plus plans and answers; `simulate()` kept. | GPT | XL | C1 | The same plans and answers give the same result; `finishRun` with empty plans matches `simulate`. |
-| F2 | Crisis UI: morning plan on the fridge whiteboard with a time bar; the day playing itself; interruption cards; evening card with house rules; checkpoints each morning. | Claude | L | F1, E3 | The M1 scenario plays end to end with three to five decisions per day. |
-| F3 | Debrief: household outcomes, stars, what helped (from the engine's leave-one-out runs), what to change, case file, quests. | Claude + GPT | M | F1, K4 | — |
+| F1 | Engine day loop on a minute clock: `startRun`, `dayOptions`, `planDay`, `answer`, `finishRun`.<br>• Prompts for task scenes and interruptions.<br>• Task durations as distributions; routine needs driven by house rules; events at their minute; at most two interruptions a day.<br>• The cold open from the home's starting items.<br>• Replay from seed plus plans and answers; `simulate()` kept. | GPT | XL | C1 | The same plans and answers give the same result. The same seed with a different loadout replays the same night. |
+| F2 | Crisis UI:<br>• the morning plan on the fridge whiteboard with a time bar;<br>• task scenes with people and one trade-off each;<br>• interruption cards;<br>• the evening as a family scene with house rules;<br>• the family strip with goal and stars;<br>• a checkpoint each morning. | Claude | L | F1, E3 | The M1 scenario plays end to end with three to five decisions per day. |
+| F3 | Debrief: what you knew next to what was true; stars; a run-against-run comparison for replays; what made the difference and what went unused (cause and effect per purchase, from the engine's leave-one-out runs); what to change; case file; quests. | Claude + GPT | M | F1, K4 | — |
 | F5 | Bodies and people: member state (non-clinical, thresholds from W3 and W5, reviewed); NPC availability, needs and relationships; behaviour rules. | GPT | L | W3, W5 | Tests for each threshold and behaviour rule. |
 | F4 | The cash-only scenario on the hour clock. **(M2)** | GPT + Claude | L | F2 | — |
 | F6 | Consequences that carry between crises in campaign mode. **(M3)** | GPT | M | F5 | — |
@@ -642,7 +694,7 @@ export interface Message { factId: string; channel: 'notice' | 'groupChat' | 'sm
 
 | ID | Task | Owner | Size | Depends | Done when |
 |---|---|---|---|---|---|
-| H1 | Onboarding as the first evening of prep: placing the first item, setting up the panel, testing the radio. Guided mode on by default the first time. | Claude | M | C4, D4, F2 | A new player finishes without opening help. |
+| H1 | Onboarding is the cold open: the first run teaches by doing (the dark at 19:40, the falling tap, the knock), with guided hints on by default the first time. The first prep teaches the shop and the shelves. | Claude | M | C4, D8, F2 | A new player finishes both runs without opening help. |
 | H2 | Diegetic sound design and haptics; settings for sound and motion. | Claude | M | E2 | Settings persist across reloads. |
 | H3 | Ironman saves: one autosave per run, checkpoints each morning, replays after the run. | GPT | M | F1 | Survives a reload; no undo. |
 | H4 | Progression: skills, relationships, knowledge (field notes, case files). **(M2)** | Claude + Gemini | M | H3 | — |
@@ -652,8 +704,8 @@ export interface Message { factId: string; channel: 'notice' | 'groupChat' | 'sm
 
 | ID | Task | Owner | Size | Depends | Done when |
 |---|---|---|---|---|---|
-| J1 | Engine tests for every new API; property tests for placement and the clock. | GPT | M | C3, D3, F1, K1 | — |
-| J2 | Browser tests: packing, both segments, a full M1 run. | GPT + Claude | M | M1 UI | They run in CI. |
+| J1 | Engine tests for every new API; property tests for the clock, same-seed replay and the water catch. | GPT | M | C3, D3, F1, K1 | — |
+| J2 | Browser tests: the shop and shelves, the four moments, a full M1 run played twice. | GPT + Claude | M | M1 UI | They run in CI. |
 | J3 | Accessibility pass. | Claude | M | M1 UI | The checklist passes. |
 | J4 | Performance pass. | Claude | S | M1 UI | Within the A4 budgets. |
 | J5 | Playtest with five people, using both scales. | Owner + Claude | M | M1 | At least four of five want to replay, and no unresolved "unrealistic" flags. |
@@ -665,20 +717,20 @@ export interface Message { factId: string; channel: 'notice' | 'groupChat' | 'sm
 
 | Milestone | Playable result | Exit check |
 |---|---|---|
-| **M1 "Summer blackout, for real"** | 盛夏停电 end to end on a real clock, three days of the light day loop (§4.3):<br>• four scenes: living room, closet, balcony, stairwell and lobby;<br>• closet, fridge and balcony grids;<br>• solar and radio segments;<br>• water filling and carrying, shop queue, care for the elderly as day-plan tasks, with routines on house rules;<br>• the five channels;<br>• the household's own "how long do we plan for?" forecast, scored in the debrief;<br>• the knowledge-versus-truth debrief;<br>• zh-CN. | J5 and W9 pass; experts spot-check the solar, radio and water facts. |
+| **M1 "Summer blackout, for real"** | 盛夏停电 end to end on a real clock, three days of the light day loop (§4.3), played twice (cold open, then a prepared replay of the same night):<br>• four scenes: living room, closet, balcony, stairwell and lobby;<br>• the shelf view and the shop;<br>• moments: finding a light, catching water, tuning the radio, setting up the panel;<br>• task scenes with people (Grandma, the shop, the gate, Old Song) and routines on house rules;<br>• the family strip with goal and stars;<br>• the five channels;<br>• the household's own "how long do we plan for?" forecast, scored in the debrief;<br>• the knowledge-versus-truth debrief;<br>• zh-CN. | J5 and W9 pass; experts spot-check the solar, radio and water facts. |
 | **M2 "Know it, use it"** | Kitchen, bathroom, hallway; five more segments (water treatment, power budget, the call, rumour check, lift); the cash-only scenario; the briefing with base rates and crowd odds; skills, relationships, field notes and case files. | Playtest and realism review. |
 | **M3 "Years"** | Campaign mode: base-rate crises, maintenance and ageing, consequences that carry over. More scenarios: winter cold, river flood, an outbreak lockdown. English locale. | Returning players complete a campaign. |
 | **M4 "Release"** | Accessibility and performance polish; outside realism review; release build. | Release checklist. |
 
 **Order for M1.** Research now gates the scenario.
 
-1. **Owner:** A1 and B1.
-2. **Gemini starts at once,** in parallel: W2, W3, W5, W7 and W8.
+1. **Owner:** A1 and B1; play prototype v3 and note changes.
+2. **Gemini starts at once,** in parallel: W2, W3, W5, W7 and W8 (`briefs/gemini-m1-research.md`).
 3. **Claude, while research runs:**
-   - C1 (contract), E1 (art sheet), B2 (feel prototype, with clearly provisional numbers);
-   - B3, B5 and W6;
-   - then E2, E3, C4–C6, D1, D4, D5, K2, F2 and H1–H2 as the engine pieces land.
-4. **GPT:** C3, D3, F1, K1 and F5 against the C1 types; then O4, H3, J1, A3 and A4.
+   - done: C1 (contract) and B2 (feel prototype v3);
+   - next: E1 (art sheet), B3, B5 and W6;
+   - then E2, E3, C4–C6, D1, D4, D5, D8, K2, F2 and H1–H2 as the engine pieces land.
+4. **GPT:** C3, D3, F1, K1 and F5 against the C1 types; then O4, H3, J1, A3 and A4 (`briefs/gpt-m1-engine.md`).
 5. **Claude, once W2, W3 and W5 land:** B6, the minute-by-minute script; then K3 and the W9 and J6 reviews.
 6. **Together:** J2–J4, then the owner's J5 playtest.
 
