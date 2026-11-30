@@ -6,6 +6,10 @@ import type {
   SystemState,
 } from '../../schema/game-contract';
 
+import { randomStream } from './random';
+import { sampleRange } from './seeded-time';
+export { randomStream } from './random';
+
 export const systems: SystemId[] = [
   'power',
   'water_supply',
@@ -19,16 +23,6 @@ export const systems: SystemId[] = [
   'information_quality',
   'public_order',
 ];
-export function randomStream(seed: string) {
-  let state = 2166136261;
-  for (const char of seed) state = Math.imul(state ^ char.charCodeAt(0), 16777619);
-  return () => {
-    state = (state + 0x6d2b79f5) >>> 0;
-    let x = Math.imul(state ^ (state >>> 15), 1 | state);
-    x ^= x + Math.imul(x ^ (x >>> 7), 61 | x);
-    return ((x ^ (x >>> 14)) >>> 0) / 4294967296;
-  };
-}
 function weighted<T>(values: T[], weight: (v: T) => number, draw: () => number) {
   const sum = values.reduce((n, v) => n + weight(v), 0);
   if (!values.length || sum <= 0) throw new RangeError('CONTENT_INVALID: empty weighted pool');
@@ -60,17 +54,7 @@ export function rollScenario(
       ? scenario.variants.find((v) => v.id === selection.variantId)
       : weighted(scenario.variants, (v) => v.weight, randomStream(req.seed + ':variant'));
   if (!variant) throw new RangeError('UNKNOWN_ID: variant');
-  const { min, mode, max } = scenario.durationDays;
-  const u = randomStream(req.seed + ':duration')(),
-    span = max - min;
-  const durationDays =
-    span === 0
-      ? min
-      : Math.round(
-          u < (mode - min) / span
-            ? min + Math.sqrt(u * span * (mode - min))
-            : max - Math.sqrt((1 - u) * span * (max - mode)),
-        );
+  const durationDays = Math.round(sampleRange(scenario.durationDays, randomStream(req.seed + ':duration')()));
   const days = Array.from({ length: durationDays }, (_, offset) => {
     const states = Object.fromEntries(systems.map((s) => [s, 'normal'])) as Record<SystemId, SystemState>;
     for (const phase of scenario.timeline)

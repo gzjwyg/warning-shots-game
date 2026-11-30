@@ -7,6 +7,7 @@
   "scripts": {
     "test": "vitest run",
     "sim": "tsx cli.ts sim",
-    "stress": "tsx cli.ts stress"
+    "stress": "tsx cli.ts stress",
+    "demo:modules": "tsx examples/m1-modules.mjs"
   }
 }
