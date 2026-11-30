@@ -1,5 +1,11 @@
 # Brief for Gemini: research and data lead
 
+> **Updated priorities, 30 Nov 2026.** The research phases below (R1–R5) still stand. The game-data phases (G1–G4) now follow [the v0.3 game-first plan](../docs/PLAN-v0.3-game-first.md):
+> - **M1 tasks:** C2 (real item and storage sizes), D2 (realism notes for the solar and radio segments) and I3 (checking the blackout model for Chinese high-rises).
+> - **Later:** I4–I6 and the monthly market refresh (G3).
+>
+> Its appendix has the hand-off note.
+
 Paste this brief into Gemini together with the files listed in "Attach these". It is self-contained: Gemini has not seen any earlier conversation.
 
 ---

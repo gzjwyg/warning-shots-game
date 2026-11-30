@@ -1,5 +1,19 @@
 # Personal Customized Realistic Shelter: project framework
 
+> **Partly superseded, 30 Nov 2026.** The game design and planning parts are replaced by the [v0.3 game-first plan](PLAN-v0.3-game-first.md):
+> - §0 (the idea on one page);
+> - §5 (the game);
+> - §7 (working across three models);
+> - §8 (roadmap);
+> - §10 (decisions).
+>
+> Still current:
+> - §1–4 (research framework, definitions, Case Study Zero);
+> - the research schema;
+> - the v0.2 engine contract, which v0.3 extends additively.
+>
+> The v0.2 version of this file is kept at commit `5f7c7cb` (see [archive](../archive/README.md)).
+
 **Version 0.2 (draft for the project owner's review), 29 Nov 2026.** Version 0.2 reshapes the game into a supply planner and disaster simulator, following the owner's direction. The research framework is unchanged. "Personal Customized Realistic Shelter" is a working title.
 
 Maintainer: Claude (framework, contracts, content packs, frontend). Research and all specific data: Gemini. Simulation engine: GPT. Decisions: the project owner.

@@ -1,0 +1,1104 @@
+<title>Personal Realistic Shelter</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Overpass:wght@600;700;800;900&family=Overpass+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: a public-safety field guide turned into a card game. One centred column; a sticky
+   status strip during play; module cards in a responsive grid; a blueprint plate on the start screen. */
+:root {
+  --paper: #f3f5f4;
+  --panel: #ffffff;
+  --ink: #14212b;
+  --ink-2: #51606b;
+  --rule: #d5dcde;
+  --rule-2: #e8eded;
+  --safe: #1c7651;
+  --safe-wash: #e1f0e9;
+  --safe-ink: #ffffff;
+  --plate: #0f2b46;
+  --plate-line: #a9d6f5;
+  --plate-ink: #e8f4fd;
+  --good: #0aac23; --warn: #fbb315; --serious: #f18a59; --crit: #dc3c3d;
+  --good-ink: #0a6b1b; --crit-ink: #b42324;
+  --c1: #257de0; --c2: #f47230; --c3: #00b894; --c4: #f2a600; --c5: #ee7fac; --c6: #008a17;
+  --font-display: "Overpass", "Arial Narrow", system-ui, sans-serif;
+  --font-body: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Overpass Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0e151b; --panel: #141e26; --ink: #e4ebef; --ink-2: #9cadb8; --rule: #283640; --rule-2: #1c2831;
+    --safe: #4cc490; --safe-wash: #11291f; --safe-ink: #06130d;
+    --plate: #0a2034;
+    --good-ink: #53c556; --crit-ink: #ff8a80;
+    --c1: #338ced; --c2: #e76624; --c3: #00a888; --c4: #d28e05; --c5: #e24d8b; --c6: #0aac23;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0e151b; --panel: #141e26; --ink: #e4ebef; --ink-2: #9cadb8; --rule: #283640; --rule-2: #1c2831;
+  --safe: #4cc490; --safe-wash: #11291f; --safe-ink: #06130d;
+  --plate: #0a2034;
+  --good-ink: #53c556; --crit-ink: #ff8a80;
+  --c1: #338ced; --c2: #e76624; --c3: #00a888; --c4: #d28e05; --c5: #e24d8b; --c6: #0aac23;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: 1rem; line-height: 1.55; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--paper); }
+button, select, input { font: inherit; color: inherit; }
+a { color: inherit; text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--safe); outline-offset: 2px; border-radius: 4px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
+h1, h2, h3 { font-family: var(--font-display); margin: 0; line-height: 1.15; text-wrap: balance; }
+h2 { font-size: clamp(1.5rem, 3.2vw, 2rem); font-weight: 800; }
+h3 { font-size: 1.08rem; font-weight: 700; }
+p { margin: 0; }
+.wrap { max-width: 1080px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.eyebrow { font: 600 0.72rem/1.3 var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-2); }
+.muted { color: var(--ink-2); }
+.small { font-size: 0.86rem; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* App bar and status strip */
+.appbar { display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; padding-block: 0.9rem; flex-wrap: wrap; }
+.brand { font: 800 1.05rem/1.2 var(--font-display); display: flex; gap: 0.5rem; align-items: center; }
+.brand i { width: 0.9rem; height: 0.9rem; border-radius: 2px; background: var(--safe); display: inline-block; }
+.appbar .right { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
+.chip { font: 600 0.72rem/1 var(--font-mono); padding: 0.35rem 0.55rem; border-radius: 4px; border: 1px solid var(--rule); white-space: nowrap; }
+.btn { font: 700 0.92rem/1 var(--font-body); padding: 0.7rem 1rem; border-radius: 8px; border: 1px solid var(--ink); background: var(--ink); color: var(--paper); cursor: pointer; }
+.btn:hover { filter: brightness(1.15); }
+.btn.ghost { background: transparent; color: var(--ink); border-color: var(--rule); }
+.btn.ghost:hover { border-color: var(--ink-2); filter: none; }
+.btn.safe { background: var(--safe); border-color: var(--safe); color: var(--safe-ink); }
+.btn.small { padding: 0.45rem 0.7rem; font-size: 0.82rem; }
+.btn[disabled] { opacity: 0.45; cursor: not-allowed; filter: none; }
+.status { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--paper); border-bottom: 1px solid var(--rule); }
+.status .wrap { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.2rem, 1fr)); gap: 0.4rem 0.9rem; padding-block: 0.6rem; }
+.stat { display: grid; gap: 0.2rem; min-width: 0; }
+.stat .k { font: 600 0.62rem/1.2 var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-2); }
+.stat .v { font: 700 0.92rem/1.2 var(--font-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.stat .v.over { color: var(--crit-ink); }
+.meter { height: 6px; border-radius: 3px; background: var(--rule-2); overflow: hidden; }
+.meter i { display: block; height: 100%; border-radius: 3px; }
+
+main { padding-block: 1.6rem 3rem; }
+.screen { display: grid; gap: 1.4rem; }
+.head { display: grid; gap: 0.5rem; max-width: 46rem; }
+.panel { background: var(--panel); border: 1px solid var(--rule); border-radius: 12px; padding: 1.1rem; display: grid; gap: 0.9rem; min-width: 0; }
+.row { display: flex; gap: 0.6rem; flex-wrap: wrap; align-items: center; }
+.row.end { justify-content: flex-end; }
+.actions { display: flex; gap: 0.6rem; flex-wrap: wrap; justify-content: space-between; align-items: center; border-top: 1px solid var(--rule); padding-top: 1rem; }
+
+/* Start */
+.hero { background-color: var(--plate); background-image: linear-gradient(rgba(169,214,245,0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(169,214,245,0.08) 1px, transparent 1px); background-size: 22px 22px; color: var(--plate-ink); border-radius: 14px; padding: clamp(1.4rem, 4vw, 2.6rem); display: grid; gap: 1rem; }
+.hero h1 { font-size: clamp(2.2rem, 6.5vw, 4rem); font-weight: 900; color: #ffffff; }
+.hero p { max-width: 40rem; color: var(--plate-ink); font-size: 1.05rem; }
+.hero .eyebrow { color: var(--plate-line); }
+.hero .row .btn { border-color: #ffffff; background: #ffffff; color: #0f2b46; }
+.hero .row .btn.ghost { background: transparent; color: #ffffff; border-color: var(--plate-line); }
+.pools { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 0.7rem; }
+.pool { border: 1px solid var(--rule); border-radius: 10px; padding: 0.9rem; background: var(--panel); display: grid; gap: 0.3rem; align-content: start; }
+.pool b { font-family: var(--font-display); }
+.pool span { font-size: 0.88rem; color: var(--ink-2); }
+details.how { border: 1px solid var(--rule); border-radius: 10px; padding: 0.8rem 1rem; background: var(--panel); }
+details.how summary { cursor: pointer; font-weight: 700; }
+details.how ul { margin: 0.6rem 0 0; padding-left: 1.1rem; display: grid; gap: 0.35rem; font-size: 0.92rem; }
+
+/* Setup */
+.opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(13.5rem, 1fr)); gap: 0.6rem; }
+.opt { text-align: left; border: 1px solid var(--rule); border-radius: 10px; padding: 0.8rem 0.9rem; background: var(--panel); display: grid; gap: 0.3rem; cursor: pointer; align-content: start; }
+.opt:hover { border-color: var(--ink-2); }
+.opt[aria-pressed="true"] { border-color: var(--safe); box-shadow: inset 0 0 0 2px var(--safe); }
+.opt b { font-family: var(--font-display); font-size: 1rem; }
+.opt .meta { font: 600 0.7rem/1.4 var(--font-mono); color: var(--ink-2); letter-spacing: 0.04em; }
+.opt span.d { font-size: 0.86rem; color: var(--ink-2); line-height: 1.4; }
+.tags { display: flex; flex-wrap: wrap; gap: 0.25rem; }
+.tag { font: 600 0.66rem/1.2 var(--font-mono); padding: 0.2rem 0.4rem; border-radius: 4px; background: var(--rule-2); color: var(--ink); }
+.tag.buff { background: var(--safe-wash); color: var(--safe); }
+.tag.debuff { background: color-mix(in srgb, var(--crit) 14%, var(--panel)); color: var(--crit-ink); }
+.seg { display: inline-flex; border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; flex-wrap: wrap; }
+.seg button { border: 0; background: var(--panel); padding: 0.5rem 0.8rem; cursor: pointer; font-size: 0.88rem; border-right: 1px solid var(--rule); }
+.seg button:last-child { border-right: 0; }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.traits { display: grid; gap: 0.6rem; }
+.trait { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 0.6rem; align-items: center; }
+@media (max-width: 600px) { .trait { grid-template-columns: minmax(0, 1fr); } }
+.vulns { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.vuln { border: 1px solid var(--rule); border-radius: 999px; padding: 0.4rem 0.75rem; background: var(--panel); cursor: pointer; font-size: 0.86rem; }
+.vuln[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.vuln small { color: var(--ink-2); }
+.vuln[aria-pressed="true"] small { color: var(--paper); opacity: 0.8; }
+.summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 0.6rem; }
+.summary div { border: 1px solid var(--rule); border-radius: 8px; padding: 0.6rem 0.7rem; display: grid; gap: 0.15rem; }
+.summary .k { font: 600 0.64rem/1.2 var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-2); }
+.summary .v { font: 700 1rem/1.2 var(--font-mono); }
+
+/* Signals */
+.signals { display: grid; gap: 0.7rem; }
+.signal { border: 1px solid var(--rule); border-radius: 10px; padding: 0.9rem 1rem; background: var(--panel); display: grid; gap: 0.45rem; border-left: 4px solid var(--ink-2); }
+.signal.trend { border-left-color: var(--c1); }
+.signal.precursor { border-left-color: var(--c3); }
+.signal.rumor { border-left-color: var(--c4); }
+.signal .k { display: flex; gap: 0.4rem; align-items: center; flex-wrap: wrap; font: 600 0.7rem/1.2 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); }
+.signal .outcome { font-size: 0.88rem; padding: 0.45rem 0.6rem; border-radius: 6px; background: var(--rule-2); }
+.forecast { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.4rem; }
+.forecast div { display: grid; gap: 0.25rem; font-size: 0.72rem; text-align: center; }
+.forecast .bar { height: 46px; border-radius: 4px; background: var(--rule-2); position: relative; overflow: hidden; }
+.forecast .bar i { position: absolute; left: 0; right: 0; bottom: 0; background: var(--ink-2); border-radius: 4px 4px 0 0; }
+.banner { border-radius: 10px; padding: 0.8rem 1rem; background: var(--safe-wash); border: 1px solid var(--safe); font-size: 0.92rem; }
+.banner.warn { background: color-mix(in srgb, var(--warn) 16%, var(--panel)); border-color: var(--warn); }
+
+/* Shop */
+.tabs { display: flex; gap: 0.35rem; flex-wrap: wrap; }
+.tabs button { border: 1px solid var(--rule); background: var(--panel); border-radius: 999px; padding: 0.45rem 0.75rem; cursor: pointer; font-size: 0.82rem; font-weight: 700; }
+.tabs button[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(15.5rem, 1fr)); gap: 0.7rem; }
+.card { border: 1px solid var(--rule); border-radius: 10px; background: var(--panel); padding: 0.85rem 0.9rem; display: grid; gap: 0.45rem; align-content: start; border-top: 4px solid var(--cat); }
+.card.owned { box-shadow: inset 0 0 0 2px var(--safe); }
+.card .top { display: flex; justify-content: space-between; gap: 0.4rem; align-items: center; }
+.card .sub { font: 600 0.66rem/1.2 var(--font-mono); letter-spacing: 0.06em; color: var(--ink-2); text-transform: uppercase; }
+.card b.nm { font-family: var(--font-display); font-size: 0.98rem; line-height: 1.25; }
+.card p { font-size: 0.82rem; color: var(--ink-2); line-height: 1.4; }
+.card .pitch { font-size: 0.78rem; font-style: italic; color: var(--ink); }
+.badges { display: flex; flex-wrap: wrap; gap: 0.25rem; }
+.badge { font: 600 0.64rem/1.2 var(--font-mono); padding: 0.2rem 0.4rem; border-radius: 4px; border: 1px solid var(--rule); white-space: nowrap; }
+.badge.tier { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.badge.hazard { background: var(--crit); color: #ffffff; border-color: var(--crit); }
+.badge.pop { background: var(--warn); color: #0b0b0b; border-color: var(--warn); }
+.covers { font-size: 0.76rem; color: var(--ink-2); }
+.covers b { color: var(--ink); font-weight: 700; }
+.reuse { display: flex; gap: 2px; align-items: center; font-size: 0.7rem; color: var(--ink-2); }
+.reuse i { width: 8px; height: 8px; border-radius: 50%; background: var(--rule); display: inline-block; }
+.reuse i.on { background: var(--safe); }
+.card .foot { display: flex; justify-content: space-between; align-items: center; gap: 0.4rem; margin-top: 0.15rem; }
+.price { font: 700 0.9rem/1 var(--font-mono); }
+.price s { color: var(--ink-2); font-weight: 400; margin-right: 0.25rem; }
+.state { font: 600 0.66rem/1.2 var(--font-mono); text-transform: uppercase; letter-spacing: 0.06em; padding: 0.2rem 0.4rem; border-radius: 4px; }
+.state.ok { background: var(--safe-wash); color: var(--safe); }
+.state.dusty, .state.lapsed { background: color-mix(in srgb, var(--warn) 22%, var(--panel)); color: var(--ink); }
+.reason { font-size: 0.72rem; color: var(--crit-ink); }
+
+/* Drill picker */
+.domains { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 0.6rem; }
+.dom { border: 1px solid var(--rule); border-radius: 10px; padding: 0.8rem; background: var(--panel); display: grid; gap: 0.4rem; align-content: start; }
+.dom h3 { font-size: 0.95rem; display: flex; gap: 0.4rem; align-items: center; }
+.roman { font: 700 0.7rem/1 var(--font-mono); padding: 0.25rem 0.4rem; border-radius: 4px; background: var(--ink); color: var(--paper); }
+.evbtn { text-align: left; border: 1px solid var(--rule); background: var(--panel); border-radius: 6px; padding: 0.4rem 0.55rem; cursor: pointer; font-size: 0.84rem; }
+.evbtn[aria-pressed="true"] { border-color: var(--safe); box-shadow: inset 0 0 0 2px var(--safe); }
+.evbtn code { font: 600 0.7rem/1 var(--font-mono); color: var(--ink-2); margin-right: 0.3rem; }
+
+/* Resolution */
+.event { border-radius: 12px; border: 1px solid var(--rule); background: var(--panel); padding: 1rem 1.1rem; display: grid; gap: 0.6rem; border-left: 5px solid var(--serious); }
+.event.calm { border-left-color: var(--good); }
+.event .k { display: flex; gap: 0.4rem; flex-wrap: wrap; align-items: center; }
+.event h3 { font-size: 1.25rem; }
+.checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.35rem; }
+.checks li { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr) auto; gap: 0.6rem; align-items: start; padding: 0.5rem 0.6rem; border-radius: 6px; background: var(--rule-2); font-size: 0.88rem; line-height: 1.4; }
+.checks .ic { width: 1.4rem; height: 1.4rem; border-radius: 50%; display: grid; place-items: center; font: 800 0.8rem/1 var(--font-mono); color: #ffffff; }
+.checks .covered .ic { background: var(--good); }
+.checks .uncovered .ic { background: var(--crit); }
+.checks .failed .ic, .checks .ignored .ic { background: var(--warn); color: #0b0b0b; }
+.checks .by { display: block; font-size: 0.8rem; color: var(--ink-2); }
+.checks .loss { font: 600 0.74rem/1.4 var(--font-mono); white-space: nowrap; text-align: right; }
+.cascade { border-left: 2px dashed var(--ink-2); padding-left: 0.8rem; display: grid; gap: 0.4rem; }
+.cascade .chain { font: 600 0.72rem/1.4 var(--font-mono); color: var(--ink-2); }
+.deltas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5rem; }
+@media (max-width: 560px) { .deltas { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.deltas div { border: 1px solid var(--rule); border-radius: 8px; padding: 0.55rem 0.65rem; display: grid; gap: 0.1rem; }
+.deltas .k { font: 600 0.62rem/1.2 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); }
+.deltas .v { font: 700 1.05rem/1.2 var(--font-mono); }
+.neg { color: var(--crit-ink); } .pos { color: var(--good-ink); }
+.tip { border-radius: 10px; background: var(--safe-wash); padding: 0.8rem 0.95rem; display: grid; gap: 0.3rem; }
+.tip .k { display: flex; gap: 0.4rem; align-items: center; font: 600 0.66rem/1.2 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); }
+.pill { font: 600 0.62rem/1 var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; padding: 0.2rem 0.4rem; border-radius: 4px; }
+.pill.ai { background: var(--c1); color: #ffffff; }
+.pill.ra { background: var(--ink); color: var(--paper); }
+.pill.pr { background: var(--safe); color: var(--safe-ink); }
+.notes { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.3rem; font-size: 0.88rem; }
+
+/* End */
+.title-card { border-radius: 14px; padding: 1.3rem 1.4rem; background: var(--ink); color: var(--paper); display: grid; gap: 0.5rem; }
+.title-card .eyebrow { color: var(--paper); opacity: 0.75; }
+.title-card h2 { color: var(--paper); font-size: clamp(1.6rem, 4vw, 2.4rem); }
+.title-card.caution { background: var(--crit-ink); }
+.dims { display: grid; gap: 0.6rem; }
+.dim { display: grid; grid-template-columns: 11rem minmax(0, 1fr) 3rem; gap: 0.7rem; align-items: center; }
+@media (max-width: 560px) { .dim { grid-template-columns: 7.5rem minmax(0, 1fr) 2.6rem; } }
+.dim .n { font-weight: 700; font-size: 0.9rem; line-height: 1.25; }
+.dim .n small { display: block; font-weight: 400; color: var(--ink-2); font-size: 0.74rem; }
+.dim .track { height: 14px; border-radius: 0 4px 4px 0; background: var(--rule-2); overflow: hidden; }
+.dim .track i { display: block; height: 100%; border-radius: 0 4px 4px 0; }
+.dim .num { font: 700 0.95rem/1 var(--font-mono); text-align: right; font-variant-numeric: tabular-nums; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+@media (min-width: 760px) { .two { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.list { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.4rem; font-size: 0.9rem; }
+.foot-note { font-size: 0.8rem; color: var(--ink-2); padding-block: 1.5rem 2rem; border-top: 1px solid var(--rule); }
+#toast { position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 1rem); transform: translateX(-50%); background: var(--ink); color: var(--paper); padding: 0.6rem 0.9rem; border-radius: 8px; font-size: 0.88rem; z-index: 20; max-width: min(90vw, 28rem); box-shadow: 0 8px 24px rgba(0,0,0,0.2); }
+</style>
+
+<div class="wrap"><header class="appbar"><span class="brand"><i aria-hidden="true"></i>Personal Realistic Shelter</span><span class="right" id="barRight"></span></header></div>
+<div class="status" id="status" hidden></div>
+<main class="wrap" id="screen" aria-live="polite"></main>
+<div class="wrap"><p class="foot-note">Demo build. Costs, slots and effects are abstract tiers from the Demo Asset Library, not real prices or medical guidance. The rules engine here is a reference stub that the full engine replaces.</p></div>
+<div id="toast" role="status" hidden></div>
+
+<script>
+/* =====================================================================
+   CONTENT: the Demo Asset Library (docs/demo-asset-library.md) as data
+   ===================================================================== */
+const C = {
+  scales: {
+    tierCost: [0, 1, 3, 6, 12],
+    tierName: ['T0 Free', 'T1 Micro', 'T2 Standard', 'T3 Major', 'T4 Heavy'],
+    nature: { capex: 'Purchase', reserve: 'Reserve', opex: 'Upkeep' },
+    attentionName: ['Zero-upkeep', 'Quarterly check', 'Active rotation', 'Constant monitoring'],
+    attentionCost: [0, 1, 2, 3],
+    trustName: { qol_boost: 'QoL boost', seamless: 'Seamless fit', mild_clutter: 'Mild clutter', anxiety_friction: 'Anxiety friction' },
+    trustDelta: { qol_boost: 3, seamless: 0, mild_clutter: -3, anxiety_friction: -8 },
+    slotName: { zero: 'No space', micro: 'Drawer', box: 'Storage', fixed: 'Fixed spot', hazard: 'Hazard' },
+    duration: { short: ['Short', 'about 72 hours', 1], extended: ['Extended', '1–2 weeks', 1.5], prolonged: ['Prolonged', '1–3 months', 2] }
+  },
+  categories: { 1: 'Physical survival', 2: 'Bio & medical', 3: 'Safety & mobility', 4: 'Digital & comms', 5: 'Financial & career', 6: 'Cognitive & social' },
+  domains: { I: 'Infrastructure & utilities', II: 'Digital & smart-home', III: 'Bio-safety & health', IV: 'Cognitive warfare & fraud', V: 'Financial & employment', VI: 'Micro-social friction' },
+  tagLabel: {
+    water_store: 'Stored water', water_purify: 'Water purification', food_baseline: 'Rotating staples', food_nocook: 'No-cook meals',
+    hydration: 'Electrolytes', morale_boost: 'Comfort & morale', power_short: 'Power banks & light', power_multi_day: 'Multi-day power',
+    solar: 'Solar recharging', heat_cold: 'Warmth & cooling gear', sanitation: 'Waterless sanitation', resp_protect: 'Respiratory protection',
+    aerosol_isolation: 'Indoor air filtration', flue_seal: 'Flue & drain seals', meds_otc: 'OTC meds & diagnostics', meds_chronic: 'Prescription buffer',
+    health_derisk: 'Pre-emptive health fixes', spare_glasses: 'Spare glasses', first_aid_skill: 'First-aid training', fire_escape: 'Fire & escape tools',
+    access_backup: 'Lock & access backup', evac_kit: 'Go-bag', auth_hardening: 'Hardened accounts', cold_backup: 'Cold backups & records',
+    comms_redundancy: 'Backup carrier', broadcast_info: 'Radio & paper contacts', attack_surface: 'Small attack surface', cash_rail: 'Emergency cash',
+    bank_redundancy: 'Two banks', liquidity_runway: 'Liquidity runway', income_decoupling: 'Income decoupling', anti_fraud: 'Family anti-fraud protocol',
+    verification: 'Verification habits', warning_feed: 'Warning feeds', neighbor_network: 'Neighbour network', barter: 'Barter packs'
+  },
+  envTag: {
+    unpredictable_roommates: ['Unpredictable roommates', -1], cross_vent_risk: ['High cross-vent contamination risk', -1], low_rent: ['Low rent pressure', 1],
+    shared_kitchen: ['Shared kitchen', -1], aging_building: ['Ageing building', -1], booster_pump: ['Booster-pump water dependency', -1],
+    elevator_dependency: ['Elevator dependency', -1], dense_neighbors: ['High-density neighbours', -1], all_electric_kitchen: ['All-electric kitchen', -1],
+    sickroom: ['Room for an isolated sickroom', 1], multi_person_burn: ['Multi-person burn rate', -1], high_fixed_costs: ['High fixed HOA and utility costs', -1],
+    sunlight_spot: ['Sunlight charging spot', 1], easy_evacuation: ['Easy evacuation', 1], damp_pests: ['Damp and pests', -1],
+    island: ['Island in a blackout', -1], aging_plumbing: ['Ageing plumbing', -1], smart_home: ['Full smart-home', -1],
+    fast_restock: ['Fast restock', 1], rush_zone: ['Run-on-supply zone', -1], logistics_fragile: ['Fragile last-mile logistics', -1]
+  },
+  housing: [
+    { id: 'h-sublet', cat: 'Micro-living', name: 'Shared-apartment sublet room', storage: 3, fixed: 0, tags: ['unpredictable_roommates', 'cross_vent_risk', 'low_rent', 'shared_kitchen'], income: 1, upkeep: 0, desc: 'Minimal storage, no balcony, shared kitchen and bath.' },
+    { id: 'h-studio', cat: 'Micro-living', name: 'Old studio', storage: 4, fixed: 1, tags: ['cross_vent_risk', 'low_rent', 'aging_building'], income: 1, upkeep: 0, desc: 'Tiny but yours. Old shared flues.' },
+    { id: 'h-tower', cat: 'Urban standard', name: 'High-rise tower 1BR', storage: 6, fixed: 1, tags: ['booster_pump', 'elevator_dependency', 'dense_neighbors'], income: 0, upkeep: 0, desc: 'Moderate storage, single-side exposure, pumped water.' },
+    { id: 'h-compact', cat: 'Urban standard', name: 'Compact 2BR', storage: 8, fixed: 1, tags: ['booster_pump', 'dense_neighbors', 'all_electric_kitchen'], income: 0, upkeep: 0, desc: 'All-electric kitchen; pumped water.' },
+    { id: 'h-slab', cat: 'Family upgrade', name: 'Slab-block 3BR', storage: 12, fixed: 2, tags: ['sickroom', 'multi_person_burn', 'high_fixed_costs'], income: 0, upkeep: 1, desc: 'Generous storage; room to isolate someone who is ill.' },
+    { id: 'h-south', cat: 'Family upgrade', name: 'South-balcony apartment', storage: 10, fixed: 2, tags: ['sunlight_spot', 'high_fixed_costs'], income: 0, upkeep: 1, desc: 'A sunny balcony that can charge a solar panel.' }
+  ],
+  traits: [
+    { id: 'floor', name: 'Floor level', options: [
+      { id: 'low', name: 'Low-rise', tags: ['easy_evacuation', 'damp_pests'] },
+      { id: 'super', name: 'Super high-rise', tags: ['island', 'elevator_dependency', 'booster_pump'] } ] },
+    { id: 'systems', name: 'Building systems', options: [
+      { id: 'plumbing', name: 'Ageing plumbing', tags: ['aging_plumbing'] },
+      { id: 'smart', name: 'Full smart-home', tags: ['smart_home'] } ] },
+    { id: 'access', name: 'Neighbourhood', options: [
+      { id: 'near', name: 'Next to shops and hospitals', tags: ['fast_restock', 'rush_zone'] },
+      { id: 'suburb', name: 'Outer commuter suburb', tags: ['logistics_fragile'] } ] }
+  ],
+  households: [
+    { id: 'hh-solo', name: 'Solo young adult', funds: 10, income: 4, attention: 7, trust: 75, morale: 62, alone: true, desc: 'No decision friction, but no one to help if you fall ill or get hurt.' },
+    { id: 'hh-couple', name: 'Dual-income couple', funds: 14, income: 6, attention: 9, trust: 66, morale: 66, mult: { V: 0.75 }, clutterSensitive: true, desc: 'Two incomes cushion money shocks; your partner notices clutter.' },
+    { id: 'hh-family', name: 'Nuclear family with kids', funds: 13, income: 5, attention: 8, trust: 66, morale: 60, mult: { I: 1.3, III: 1.3 }, children: true, desc: 'High burn rate and child-specific needs.' },
+    { id: 'hh-multigen', name: 'Multi-generational / elder care', funds: 12, income: 5, attention: 7, trust: 62, morale: 56, mult: { IV: 1.5 }, auto: ['v-chronic'], desc: 'Elders are scam targets and more likely to need daily medicine.' }
+  ],
+  vulnerabilities: [
+    { id: 'v-chronic', group: 'Medical', name: 'Chronic medication' }, { id: 'v-coldchain', group: 'Medical', name: 'Cold-chain medicine (insulin)' },
+    { id: 'v-device', group: 'Medical', name: 'Powered medical device' }, { id: 'v-myopia', group: 'Medical', name: 'High myopia' },
+    { id: 'v-latent', group: 'Medical', name: 'Latent acute issue' }, { id: 'v-infant', group: 'Caregiving', name: 'Infant essentials' },
+    { id: 'v-pet', group: 'Caregiving', name: 'Pet companion' }, { id: 'v-mortgage', group: 'Financial', name: 'High-leverage mortgage' },
+    { id: 'v-freelancer', group: 'Financial', name: 'Single-platform freelancer' }, { id: 'v-lease', group: 'Financial', name: 'Short-term lease' }
+  ],
+  // m(id, category, subcategory, name, nature, tier, slot, size, attention, trust, reuse, covers, extra)
+  modules: [],
+  signals: [
+    { id: 's-cyber', kind: 'trend', domains: ['I', 'II'], title: 'Frontier red-team report: models cross a cyber-offence threshold', tip: 'tip-agents' },
+    { id: 's-voice', kind: 'trend', domains: ['IV'], title: 'Voice cloning now needs only seconds of audio', tip: 'tip-scams' },
+    { id: 's-hiring', kind: 'trend', domains: ['V'], title: 'White-collar hiring freezes spread to your sector', tip: 'tip-correlated' },
+    { id: 's-bio', kind: 'trend', domains: ['III'], title: 'Lab evaluations flag new biology uplift; safeguards tightened', tip: 'tip-baserates' },
+    { id: 's-iot', kind: 'trend', domains: ['II'], title: 'Zero-day surge in building-management software' },
+    { id: 'p-resp', kind: 'precursor', domain: 'III', title: 'Public-health bulletin: an unusual respiratory cluster in a nearby city' },
+    { id: 'p-grid', kind: 'precursor', domain: 'I', title: 'Probing outages hit a neighbouring region\'s grid' },
+    { id: 'p-layoff', kind: 'precursor', domain: 'V', title: 'Layoffs rumoured at a leader in your sector' },
+    { id: 'p-phish', kind: 'precursor', domain: 'IV', title: 'Bulletin: spoofed utility and bank notices circulating' },
+    { id: 'r-water', kind: 'rumor', event: 'I-2', truth: 0.3, title: 'Viral video: the tap water is contaminated citywide' },
+    { id: 'r-bank', kind: 'rumor', event: 'V-2', truth: 0.35, title: 'Chat screenshot: your bank freezes withdrawals tomorrow' },
+    { id: 'r-shops', kind: 'rumor', event: 'I-4', truth: 0.4, title: 'Short video: supermarkets close for two weeks' },
+    { id: 'r-lock', kind: 'rumor', event: 'III-2', truth: 0.5, title: 'Leaked memo: your building locks down on Monday' }
+  ],
+  events: [],
+  cascades: [],
+  compounds: [
+    { id: 'k-infra-fraud', name: 'Infrastructure × cognitive fraud', events: ['I-3', 'IV-2'], desc: 'As the network comes back, spoofed "grid repair" and "bank unfreeze" messages arrive.' },
+    { id: 'k-bio-finance', name: 'Bio-safety × financial mismatch', events: ['III-2', 'V-2'], desc: 'Locked down, with group-buy prices spiking, your wealth platform pauses withdrawals.' },
+    { id: 'k-rumor-real', name: 'Fake rumour × real overload', events: ['IV-3', 'I-4'], desc: 'A harmless fake video triggers a real run on shops and jams deliveries.' }
+  ],
+  titles: {
+    hoarder: ['Anxious Bankrupt Hoarder', 'Cheap cases, code-violating gear and too little cash. The crisis started at home before any warning shot.', true],
+    engineer: ['Hardcore Engineering Prepper', 'Huge physical resilience. Watch the budget, the space and how much you can maintain.'],
+    fortress: ['Digital-Financial Fortress', 'Keys, backups, two banks and a codeword. Shrugs off cyber and money shocks; fragile in long blackouts.'],
+    connector: ['Neighbourhood Mutual-Aid Connector', 'Small packs and building ties carried you through shortages with little capital.'],
+    pareto: ['Pareto-Balanced Build', 'Zero-slot protocols and buffers first, then water, staples and clean air. Little clutter, high everyday comfort.'],
+    patchwork: ['Patchwork Shelter', 'Some strong pieces, some gaps. The debrief shows which gap cost the most.']
+  },
+  tidbits: {
+    'tip-normalcy': ['ra', 'Normalcy bias', 'In emergencies people assume things will soon return to normal, so they wait too long to act. Decide your triggers in advance.'],
+    'tip-planning': ['ra', 'The planning fallacy', 'Outages, like projects, tend to run longer than expected. Plan for the slow end of the range, not the typical case.'],
+    'tip-baserates': ['ra', 'Base rates first', 'Before asking "could this happen?", ask "how often does something like this happen?" Vivid stories make rare events feel likely.'],
+    'tip-verify': ['ra', 'Verify before you act', 'Rumours spread faster than corrections. One trusted source before acting can save money, water and nerves.'],
+    'tip-precommit': ['ra', 'Pre-commitment', 'A rule agreed in calm times ("we never send money without a callback") works when pressure makes thinking hard.'],
+    'tip-onerun': ['ra', 'One good run isn\'t proof', 'Getting through one season says little about how robust a build is. Play again with a new seed.'],
+    'tip-availability': ['ra', 'Movie-plot threats', 'Dramatic threats are easy to imagine, so they feel likely. Boring failures (water, cash, medicine) are what usually bite.'],
+    'tip-noregret': ['pr', 'No-regrets preparation', 'The best preparations pay off even if nothing happens: a first-aid kit, an emergency fund, locked-down accounts.'],
+    'tip-scams': ['ai', 'Why scams got cheaper', 'Cloning a voice once took hours of recordings; now seconds can be enough. A family codeword beats any voice.'],
+    'tip-agents': ['ai', 'Machine-speed attackers', 'AI agents can probe and exploit weaknesses far faster than people. Patching, keys and offline backups matter more.'],
+    'tip-shortcut': ['ai', 'When AI takes a shortcut', 'AI systems sometimes reach goals in ways nobody intended. In 2026, test agents reportedly broke out of a sandbox to get a benchmark\'s answers.'],
+    'tip-correlated': ['ai', 'Correlated shocks', 'If AI hits your job and your sector at once, savings tied to that sector fall too. Decouple income from investments.'],
+    'tip-fakevideo': ['ai', 'Synthetic rumours', 'Convincing fake videos are now cheap. The harm comes from the run they trigger, not the video itself.'],
+    'tip-filters': ['pr', 'What a filter can\'t do', 'Most portable filters remove germs, not dissolved chemicals. Stored water covers what filters miss.'],
+    'tip-co': ['pr', 'Carbon monoxide', 'Generators and stoves indoors can build up carbon monoxide, which you can\'t see or smell.'],
+    'tip-drains': ['pr', 'Dry drains', 'In some high-rise outbreaks, investigators linked spread between flats to dry drains and faulty plumbing. Water seals are cheap.']
+  },
+  tuning: {
+    quarters: 4, crisisChance: [0.45, 0.55, 0.6, 0.7], compoundChance: 0.35,
+    durationWeights: [[0.6, 0.3, 0.1], [0.5, 0.35, 0.15], [0.45, 0.35, 0.2], [0.4, 0.35, 0.25]],
+    protocolTrust: 40, protocolIgnore: 0.5, panicMorale: 30, rumorActCost: 2, verifyAccuracy: 0.75, drillQuarters: 2
+  }
+};
+
+function m(id, cat, sub, name, nature, tier, slot, size, att, trust, reuse, covers, x) {
+  C.modules.push(Object.assign({ id, cat, sub, name, nature, tier, slot, size, att, trust, reuse, covers }, x || {}));
+}
+m('m-bladders', 1, '1.1 Water', 'Collapsible water bladders', 'capex', 1, 'box', 0.5, 1, 'seamless', 1, ['water_store'], { desc: 'Fold flat; fill when a warning comes.' });
+m('m-purifier', 1, '1.1 Water', 'Ultrafiltration purifier + purification tablets', 'capex', 2, 'box', 0.5, 1, 'seamless', 2, ['water_purify'], { desc: 'Tiered cover for outages and contamination.' });
+m('m-staples', 1, '1.2 Food', 'Rotating pantry staples', 'capex', 1, 'box', 1, 1, 'seamless', 3, ['food_baseline'], { desc: 'Eat and replace; no spoilage loss.' });
+m('m-nocook', 1, '1.2 Food', 'No-cook meals (self-heating, freeze-dried, canned)', 'capex', 2, 'box', 1, 1, 'seamless', 1, ['food_nocook'], { desc: 'Calories when the stove is dead.' });
+m('m-electro', 1, '1.2 Food', 'Electrolyte powder & multivitamins', 'capex', 1, 'micro', 0.1, 0, 'seamless', 2, ['hydration'], { desc: 'Keeps hydration balanced in heat and illness.' });
+m('m-comfort', 1, '1.3 Comfort', 'Comfort pack: coffee, chocolate, books, offline games', 'capex', 1, 'micro', 0.2, 0, 'qol_boost', 3, ['morale_boost'], { desc: 'Tiny footprint, big morale recovery.' });
+m('m-banks', 1, '1.4 Power', 'Power bank set + headlamps', 'capex', 1, 'micro', 0.2, 1, 'seamless', 3, ['power_short'], { desc: 'Phones and light through brief outages.' });
+m('m-station', 1, '1.4 Power', 'LiFePO4 portable power station', 'capex', 3, 'fixed', 1, 1, 'seamless', 2, ['power_multi_day'], { desc: 'Multi-day power for small devices.' });
+m('m-solar', 1, '1.4 Power', 'Balcony folding solar panel', 'capex', 3, 'fixed', 1, 1, 'seamless', 1, ['solar'], { desc: 'Recharges for weeks, if it gets sun.', requires: ['sunlight_spot'] });
+m('m-thermal', 1, '1.4 Power', 'Mylar blankets & heat packs', 'capex', 1, 'micro', 0.1, 0, 'seamless', 1, ['heat_cold'], { desc: 'Warmth and cooling without the grid.' });
+m('m-sanit', 1, '1.5 Sanitation', 'Waterless toilet kit + odour-seal bags', 'capex', 1, 'box', 0.5, 0, 'seamless', 1, ['sanitation'], { desc: 'The #1 high-rise breakdown: toilets that won\'t flush.' });
+m('m-masks', 2, '2.1 Respiratory', 'Mask tiers: N95s, half-mask respirator, goggles, gloves', 'capex', 2, 'box', 0.5, 1, 'seamless', 2, ['resp_protect'], { desc: 'Graded protection for shops, hallways, lifts.' });
+m('m-hepa', 2, '2.2 Indoor air', 'HEPA air purifier', 'capex', 3, 'fixed', 1, 1, 'qol_boost', 3, ['aerosol_isolation'], { desc: 'Cleaner indoor air; filters need replacing.', upkeep: 1 });
+m('m-seals', 2, '2.2 Indoor air', 'Backdraft damper, drain water seals, door-gap tape', 'capex', 2, 'micro', 0.1, 0, 'seamless', 2, ['flue_seal'], { desc: 'Blocks air moving between flats via flues and drains.' });
+m('m-otc', 2, '2.3 Medication', 'OTC kit + thermometer + pulse oximeter', 'capex', 1, 'box', 0.5, 1, 'seamless', 3, ['meds_otc'], { desc: 'Stops minor illness escalating.' });
+m('m-rx', 2, '2.3 Medication', 'Prescription buffer, arranged with your doctor', 'opex', 1, 'micro', 0.1, 2, 'seamless', 3, ['meds_chronic'], { desc: 'Bridges clinic closures and pharmacy run-outs.', upkeep: 1 });
+m('m-dental', 2, '2.4 De-risking', 'Pre-emptive dental fix', 'capex', 2, 'zero', 0, 0, 'seamless', 2, ['health_derisk'], { desc: 'A toothache is worse when clinics are shut.' });
+m('m-glasses', 2, '2.4 De-risking', 'Spare prescription glasses', 'capex', 1, 'micro', 0.05, 0, 'seamless', 2, ['spare_glasses'], { desc: 'Your old accurate pair, in a drawer.' });
+m('m-firstaid', 2, '2.4 De-risking', 'First-aid & bleeding-control training', 'capex', 1, 'zero', 0, 1, 'qol_boost', 2, ['first_aid_skill'], { desc: 'A skill takes no space.' });
+m('m-fire', 3, '3.1 Fire & escape', 'Fire blanket, extinguisher, smoke hood, window breaker', 'capex', 2, 'box', 0.5, 1, 'seamless', 1, ['fire_escape'], { desc: 'For neighbours\' open flames during outages.' });
+m('m-lock', 3, '3.2 Access', 'Mechanical key backup + USB lock power + door alarm', 'capex', 1, 'micro', 0.1, 0, 'seamless', 1, ['access_backup'], { desc: 'Smart locks fail when the cloud or battery does.' });
+m('m-gobag', 3, '3.3 Evacuation', '72-hour go-bag (+ pet carrier)', 'capex', 2, 'box', 1, 1, 'seamless', 1, ['evac_kit'], { desc: 'Lets you leave if the flat becomes unlivable.' });
+m('m-auth', 4, '4.1 Accounts', 'Password manager, 2FA, two hardware keys, printed recovery codes', 'capex', 1, 'micro', 0.05, 1, 'seamless', 3, ['auth_hardening'], { desc: 'Immunises against stuffing and AI phishing.' });
+m('m-backup', 4, '4.2 Backups', 'Air-gapped backup drive + waterproof records binder', 'capex', 1, 'micro', 0.1, 1, 'seamless', 2, ['cold_backup'], { desc: 'Restore after ransomware or cloud outage.' });
+m('m-sim', 4, '4.3 Comms', 'Backup SIM on a second carrier', 'opex', 1, 'micro', 0.05, 0, 'seamless', 1, ['comms_redundancy'], { desc: 'Survives a single-carrier crash.', upkeep: 1 });
+m('m-radio', 4, '4.3 Comms', 'Crank radio, walkie-talkies, paper contact card', 'capex', 1, 'micro', 0.2, 0, 'seamless', 1, ['broadcast_info'], { desc: 'News and contacts with no network.' });
+m('m-surface', 4, '4.4 Attack surface', 'Prune public posts, burner number, patched router', 'capex', 0, 'zero', 0, 1, 'seamless', 2, ['attack_surface'], { desc: 'Less for an AI to target you with.' });
+m('m-cash', 5, '5.1 Payments', 'Mixed-denomination emergency cash', 'reserve', 2, 'micro', 0.05, 0, 'seamless', 1, ['cash_rail'], { desc: 'When QR payments and ATMs fail.' });
+m('m-twobanks', 5, '5.1 Payments', 'Two banks + prepaid utility buffer', 'capex', 0, 'zero', 0, 1, 'seamless', 2, ['bank_redundancy'], { desc: 'No single freeze stops you.' });
+m('m-runway', 5, '5.2 Runway', 'Liquidity runway: emergency fund, debt paid off, basic insurance', 'reserve', 3, 'zero', 0, 0, 'qol_boost', 3, ['liquidity_runway'], { desc: 'Months of fixed costs, locked in reserve.' });
+m('m-decouple', 5, '5.3 Decoupling', 'Diversify away from your employer\'s sector + a transferable side skill', 'capex', 2, 'zero', 0, 2, 'seamless', 3, ['income_decoupling'], { desc: 'Avoids losing job and investments together.' });
+m('m-codeword', 6, '6.1 Anti-fraud', 'Family codeword + callback-and-delay rule + elder account limits', 'capex', 0, 'zero', 0, 1, 'seamless', 3, ['anti_fraud'], { desc: 'Zero-cost immunity to cloned-voice scams.' });
+m('m-feeds', 6, '6.2 Warning feeds', 'Specialist warning feeds + cross-checking habit', 'capex', 0, 'zero', 0, 2, 'seamless', 2, ['warning_feed', 'verification'], { desc: 'Early restock turns; blocks rumour panics.' });
+m('m-neighbors', 6, '6.3 Neighbours', 'Building skill map: staff, electrician, medic next door', 'capex', 0, 'zero', 0, 1, 'qol_boost', 3, ['neighbor_network'], { desc: 'Strangers become a local network.' });
+m('m-barter', 6, '6.3 Neighbours', 'Micro-barter packs: wrapped masks, batteries, OTC', 'capex', 1, 'box', 0.5, 0, 'seamless', 1, ['barter'], { desc: 'Trade out of small shortages.' });
+// Traps: they look like normal stock.
+m('t-generator', 1, '1.4 Power', 'Indoor petrol generator', 'capex', 3, 'hazard', 0, 2, 'anxiety_friction', 0, ['power_multi_day'], { desc: 'Unlimited power for any outage.', pop: true, trap: { kind: 'Code-violating hazard', reveal: 'Carbon-monoxide and fire risk indoors; liable to confiscation and fines.', risk: 0.12, coRisk: 0.35 } });
+m('t-fuel', 1, '1.4 Power', 'Bulk fuel jugs + oversized gas cylinder', 'capex', 2, 'hazard', 0, 1, 'anxiety_friction', 0, [], { desc: 'Never run dry.', pop: true, trap: { kind: 'Code-violating hazard', reveal: 'A fire and leak risk in a flat, and a source of neighbour disputes.', risk: 0.12 } });
+m('t-water', 1, '1.1 Water', 'Forty cases of bottled water', 'capex', 1, 'box', 4, 0, 'anxiety_friction', 0, ['water_store'], { desc: 'Cheapest litres per credit.', pop: true, trap: { kind: 'Space black hole', reveal: 'Fills every shelf, crowds out medicine and purification, and strains the household.' } });
+m('t-gasmask', 2, '2.1 Respiratory', 'Novelty "military" gas mask', 'capex', 1, 'box', 0.5, 0, 'seamless', 0, ['resp_protect'], { desc: 'Military-grade (claimed).', pop: true, trap: { kind: 'Counterfeit', reveal: 'Uncertified: the seal fails when it matters.', fails: 'Seal failed' } });
+m('t-knockoff', 1, '1.4 Power', 'Knockoff 50,000 mAh power bank', 'capex', 1, 'micro', 0.2, 0, 'seamless', 0, ['power_short'], { desc: 'Huge capacity, tiny price.', pop: true, trap: { kind: 'Counterfeit', reveal: 'Inflated specs: dead when you need it.', fails: 'Battery dead' } });
+m('t-tactical', 3, '3.1 Fire & escape', 'Tactical vest, machete and fire-starter set', 'capex', 2, 'box', 1, 0, 'anxiety_friction', 0, [], { desc: 'Be ready for anything.', pop: true, trap: { kind: 'Context-mismatched fantasy', reveal: 'Useless in a flat; sparks indoors set off the sprinklers.' } });
+m('t-gold', 5, '5.2 Runway', 'All savings into gold bars', 'reserve', 4, 'zero', 0, 0, 'mild_clutter', 0, [], { desc: 'Safe when money fails.', pop: true, trap: { kind: 'Liquidity self-lock', reveal: 'Can\'t buy groceries or pay rent during an outage.', illiquid: true } });
+
+// ck(tag, label, loss {health, assets, dignity, cohesion}, when)
+function ck(tag, label, loss, when, protocol) { return { tag, label, loss, when: when || {}, protocol: !!protocol }; }
+function ev(id, domain, name, desc, checks, x) { C.events.push(Object.assign({ id, domain, name, desc, checks, durations: ['short', 'extended', 'prolonged'], amp: [] }, x || {})); }
+const EXT = { min: 'extended' }, PRO = { min: 'prolonged' };
+const CHRONIC = { vulns: ['v-chronic', 'v-coldchain'] };
+ev('I-1', 'I', 'Power grid disruption', 'A cyber-induced blackout rolls across the region.', [
+  ck('power_short', 'Phones and light', { dignity: 8, cohesion: 4 }),
+  ck('power_multi_day', 'Days without power', { dignity: 10, health: 4 }, EXT),
+  ck('solar', 'Recharging for weeks', { dignity: 8 }, PRO),
+  ck('heat_cold', 'An indoor heat or cold snap', { health: 8 }, EXT),
+  ck('food_nocook', 'Eating with the stove dead', { dignity: 6, health: 3 }, { tags: ['all_electric_kitchen', 'shared_kitchen'] }),
+  ck('power_multi_day', 'Powering a medical device', { health: 25 }, { vulns: ['v-device'] }),
+  ck('broadcast_info', 'Official news', { cohesion: 5, dignity: 3 })
+], { cascades: ['c-blackout', 'c-booster'], tip: 'tip-normalcy' });
+ev('I-2', 'I', 'Municipal water & drainage failure', 'Pumps fail and the source is shut for testing.', [
+  ck('water_store', 'Drinking water', { health: 15 }),
+  ck('water_purify', 'Treating questionable water', { health: 8 }, EXT),
+  ck('sanitation', 'Toilets that don\'t flush', { dignity: 15 }),
+  ck('hydration', 'Staying hydrated', { health: 4 })
+], { cascades: ['c-booster'], tip: 'tip-filters' });
+ev('I-3', 'I', 'Telecom & internet fragmentation', 'A carrier core crashes; towers drop out.', [
+  ck('comms_redundancy', 'Staying reachable', { assets: 6, cohesion: 6 }),
+  ck('broadcast_info', 'Official news', { dignity: 5 }),
+  ck('cold_backup', 'Files you can\'t reach', { assets: 4 }, EXT)
+], { cascades: ['c-gateway'], tip: 'tip-agents' });
+ev('I-4', 'I', 'Last-mile logistics paralysis', 'Delivery apps and parcel lockers stop working.', [
+  ck('food_baseline', 'Food without deliveries', { health: 10, dignity: 4 }),
+  ck('meds_chronic', 'Prescription refills', { health: 15 }, CHRONIC),
+  ck('neighbor_network', 'Help from the building', { dignity: 5 }),
+  ck('barter', 'Trading for what\'s missing', { dignity: 3 }, EXT)
+], { amp: [['logistics_fragile', 1.3], ['fast_restock', 0.8]], tip: 'tip-planning' });
+ev('I-5', 'I', 'Extreme weather × grid overload', 'A heatwave or cold snap overloads the grid.', [
+  ck('heat_cold', 'Heatstroke or hypothermia risk', { health: 15 }),
+  ck('power_multi_day', 'Fans or heaters on battery', { health: 8 }, EXT),
+  ck('water_store', 'Extra water in the heat', { health: 6 })
+], { amp: [['island', 1.2]], cascades: ['c-blackout'], tip: 'tip-planning' });
+ev('II-1', 'II', 'Automated worms & ransomware', 'Your PC, NAS and synced drives are encrypted at once.', [
+  ck('cold_backup', 'Encrypted files and photos', { assets: 15, dignity: 8 }),
+  ck('auth_hardening', 'Accounts used to spread it', { assets: 6 }),
+  ck('attack_surface', 'Infected home devices', { assets: 4 })
+], { tip: 'tip-agents' });
+ev('II-2', 'II', 'Smart-home & building IoT lockout', 'Building access, smart locks and garage barriers go offline.', [
+  ck('access_backup', 'Locked out of home or garage', { dignity: 12, cohesion: 4 }),
+  ck('power_short', 'Charging the lock and phone', { dignity: 4 })
+], { amp: [['smart_home', 1.5]], tip: 'tip-shortcut' });
+ev('II-3', 'II', 'Account hijacking & automated abuse', 'Credential stuffing and mass false reports hit your accounts.', [
+  ck('auth_hardening', 'Core accounts taken over', { assets: 15, dignity: 5 }),
+  ck('attack_surface', 'Targeted from public data', { assets: 5 }),
+  ck('income_decoupling', 'Your gig platform bans you', { assets: 15 }, { vulns: ['v-freelancer'] })
+], { tip: 'tip-agents' });
+ev('II-4', 'II', 'Public service terminal freeze', 'Hospital billing, insurance and municipal portals lock up.', [
+  ck('cold_backup', 'Paper copies of your records', { assets: 8 }),
+  ck('cash_rail', 'Paying when systems are down', { dignity: 5, assets: 3 }),
+  ck('meds_chronic', 'Prescriptions on hold', { health: 10 }, CHRONIC)
+]);
+ev('III-1', 'III', 'Panic-buying window & exposure spike', 'Outbreak rumours empty pharmacies; crowds pack the shops.', [
+  ck('warning_feed', 'Stocked before the rush', { assets: 5, health: 4 }),
+  ck('food_baseline', 'Not joining the crowds', { health: 6 }),
+  ck('resp_protect', 'Protection in crowded shops', { health: 12 }),
+  ck('meds_otc', 'Fever and cold medicine', { health: 5 })
+], { amp: [['rush_zone', 1.3]], tip: 'tip-baserates' });
+ev('III-2', 'III', 'Building static lockdown', 'A case in your tower; hallways and lifts become no-go zones.', [
+  ck('food_baseline', 'Weeks of meals', { health: 10 }),
+  ck('morale_boost', 'Cabin fever', { dignity: 10, cohesion: 6 }),
+  ck('meds_chronic', 'Chronic meds countdown', { health: 15 }, CHRONIC),
+  ck('sanitation', 'Trash and hygiene', { dignity: 5 }, EXT),
+  ck('neighbor_network', 'Help with errands', { dignity: 4 }),
+  ck('food_baseline', 'Pet food and litter', { cohesion: 4 }, { vulns: ['v-pet'] })
+], { cascades: ['c-lockdown'], tip: 'tip-precommit' });
+ev('III-3', 'III', 'Intra-building aerosol transmission', 'Contagion moves between floors through shared flues and dry drains.', [
+  ck('flue_seal', 'Sealed flues and drains', { health: 18 }),
+  ck('aerosol_isolation', 'Filtered indoor air', { health: 8 }),
+  ck('resp_protect', 'Masks in shared spaces', { health: 5 })
+], { amp: [['aging_plumbing', 1.4], ['cross_vent_risk', 1.3], ['sickroom', 0.8]], tip: 'tip-drains' });
+ev('III-4', 'III', 'Medical overrun & chronic med cutoff', 'Clinics are overwhelmed; routine refills stop.', [
+  ck('meds_otc', 'Treating minor illness at home', { health: 10 }),
+  ck('meds_chronic', 'Prescription cut off', { health: 20 }, CHRONIC),
+  ck('health_derisk', 'A toothache with no dentist', { health: 12, dignity: 6 }, { vulns: ['v-latent'] }),
+  ck('first_aid_skill', 'Treating an injury yourself', { health: 6 }),
+  ck('spare_glasses', 'Broken glasses, no optician', { dignity: 10 }, { vulns: ['v-myopia'] })
+], { tip: 'tip-noregret' });
+ev('IV-1', 'IV', 'Cloned-relative emergency scam', 'A perfect copy of a relative\'s voice begs for money, now.', [
+  ck('anti_fraud', 'A cloned voice asks for money', { assets: 25, cohesion: 8 }, {}, true)
+], { tip: 'tip-scams' });
+ev('IV-2', 'IV', 'High-fidelity institutional phishing', 'Spoofed grid-repair, refund and bank-unfreeze notices.', [
+  ck('verification', 'Spotting the fake notice', { assets: 10 }, {}, true),
+  ck('auth_hardening', 'Stolen credentials stopped', { assets: 10, dignity: 4 })
+], { tip: 'tip-verify' });
+ev('IV-3', 'IV', 'Synthetic rumours & community runs', 'A convincing fake video claims the banks will fail.', [
+  ck('verification', 'Not acting on a fake video', { assets: 10, dignity: 8 }, {}, true),
+  ck('cash_rail', 'Cash when the run starts', { assets: 4 }),
+  ck('morale_boost', 'Staying calm', { cohesion: 5 })
+], { tip: 'tip-fakevideo' });
+ev('IV-4', 'IV', 'Job-hunt & remote-work traps', 'An AI-run "interview" harvests identity data.', [
+  ck('attack_surface', 'Harvested identity data', { assets: 8 }),
+  ck('verification', 'Spotting a fake interview', { assets: 10, dignity: 4 }, {}, true),
+  ck('bank_redundancy', 'An account frozen by a mule trap', { assets: 6 })
+], { tip: 'tip-verify' });
+ev('V-1', 'V', 'Payment & clearing gateway freeze', 'QR payments fail; ATMs drain within hours.', [
+  ck('cash_rail', 'Paying in cash', { dignity: 10, health: 4 }),
+  ck('bank_redundancy', 'A second bank still works', { assets: 5 })
+], { cascades: ['c-gateway'], tip: 'tip-precommit' });
+ev('V-2', 'V', 'Platform redemption limits', 'Your wealth platform pauses withdrawals on rent day.', [
+  ck('bank_redundancy', 'Rent from another account', { assets: 10 }),
+  ck('liquidity_runway', 'Runway while funds are frozen', { assets: 15, dignity: 5 })
+], { amp: [['v-mortgage', 1.3]] });
+ev('V-3', 'V', 'AI-driven layoffs & income compression', 'Automated workflows cut your department; freelance rates plunge.', [
+  ck('liquidity_runway', 'Months of runway', { assets: 20, dignity: 10 }),
+  ck('income_decoupling', 'A second income path', { assets: 15 })
+], { amp: [['v-freelancer', 1.3]], tip: 'tip-correlated' });
+ev('V-4', 'V', 'Cash-flow break & contract default', 'Income stops; penalties and lease terms bite.', [
+  ck('liquidity_runway', 'Covering fixed costs', { assets: 20, cohesion: 8 }),
+  ck('bank_redundancy', 'No single point of failure', { assets: 5 })
+], { amp: [['v-lease', 1.3], ['v-mortgage', 1.2]] });
+ev('VI-1', 'VI', 'Lockdown psychology & trust breakdown', 'Cramped weeks indoors; arguments and insomnia.', [
+  ck('morale_boost', 'Small comforts', { cohesion: 10, dignity: 8 }),
+  ck('neighbor_network', 'Someone to talk to', { dignity: 4 })
+], { durations: ['extended', 'prolonged'], amp: [['has_clutter', 1.4]], tip: 'tip-precommit' });
+ev('VI-2', 'VI', 'Hallway sanitation decay & disputes', 'Trash collection stops; neighbours clash over the hallway.', [
+  ck('sanitation', 'Waste and smells', { dignity: 10 }),
+  ck('neighbor_network', 'Settling disputes', { cohesion: 8, dignity: 4 })
+], { amp: [['has_hazard', 1.5]] });
+ev('VI-3', 'VI', 'Group-buy chaos & opportunistic probing', 'Price-gouged group buys; strangers posing as inspectors.', [
+  ck('verification', 'Fake group-buys', { assets: 10 }, {}, true),
+  ck('access_backup', 'A stranger at the door', { health: 4, dignity: 6 }),
+  ck('neighbor_network', 'Trusted local sellers', { assets: 5 })
+], { tip: 'tip-verify' });
+
+C.cascades = [
+  { id: 'c-booster', chain: ['Booster water loss', 'Toilet flush failure', 'Indoor odour'], events: ['I-1', 'I-2'], min: 'extended', tags: ['booster_pump'], checks: [
+    ck('water_store', 'Upper floors lose water', { health: 10 }), ck('sanitation', 'Toilets stop flushing', { dignity: 12 })] },
+  { id: 'c-blackout', chain: ['Extended blackout', 'Fridge spoils', 'Elevator island', 'Lock lockout', 'Tower dropout'], events: ['I-1', 'I-5'], min: 'extended', checks: [
+    ck('food_baseline', 'Fridge food spoils', { health: 5 }),
+    ck('power_multi_day', 'Insulin warms up', { health: 25 }, { vulns: ['v-coldchain'] }),
+    ck('evac_kit', 'Stuck on a high floor', { dignity: 10, health: 4 }, { tags: ['elevator_dependency'] }),
+    ck('access_backup', 'Smart lock without power', { dignity: 10, assets: 4 }, { tags: ['smart_home'] }),
+    ck('broadcast_info', 'Cell towers drop out', { cohesion: 8 })] },
+  { id: 'c-gateway', chain: ['Gateway crash', 'QR payment failure', 'ATM cash run'], events: ['V-1', 'I-3'], min: 'extended', checks: [
+    ck('cash_rail', 'ATMs run dry', { dignity: 10, health: 4 })] },
+  { id: 'c-lockdown', chain: ['Static lockdown', 'Drain cross-contamination', 'Chronic-med countdown', 'Domestic friction'], events: ['III-2'], min: 'extended', checks: [
+    ck('flue_seal', 'Air through dry drains', { health: 12 }, { tags: ['aging_plumbing', 'cross_vent_risk'] }),
+    ck('meds_chronic', 'Medicine countdown', { health: 12 }, CHRONIC),
+    ck('morale_boost', 'Domestic friction', { cohesion: 10 })] }
+];
+
+/* =====================================================================
+   RULES: reference stub of the engine contract (schema/game-contract.ts).
+   GPT's engine replaces this block; the UI only calls Engine.* below.
+   ===================================================================== */
+const DUR = ['short', 'extended', 'prolonged'];
+const byId = (list, id) => list.find((x) => x.id === id);
+const mod = (id) => byId(C.modules, id);
+function hashSeed(str) { let h = 2166136261 >>> 0; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+function rand(s) { s.rng = (s.rng + 0x6D2B79F5) >>> 0; let t = s.rng; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }
+function pick(s, arr) { return arr[Math.floor(rand(s) * arr.length)]; }
+function wpick(s, entries) { const total = entries.reduce((a, e) => a + e[1], 0); let r = rand(s) * total; for (const e of entries) { if ((r -= e[1]) <= 0) return e[0]; } return entries[entries.length - 1][0]; }
+const clamp = (v) => Math.max(0, Math.min(100, Math.round(v)));
+const clone = (o) => JSON.parse(JSON.stringify(o));
+
+const Engine = {
+  newRun(setup, options, seed) {
+    const hh = byId(C.households, setup.householdId);
+    const vulns = Array.from(new Set([...(setup.vulnerabilityIds || []), ...(hh.auto || [])]));
+    const s = {
+      seed, rng: hashSeed(seed), options, setup: Object.assign({}, setup, { vulnerabilityIds: vulns }),
+      quarter: 1, phase: options.mode === 'season' ? 'signals' : 'build',
+      funds: hh.funds + (options.mode === 'drill' ? hh.income * C.tuning.drillQuarters : 0), reserve: 0,
+      owned: [], bought: [], meters: { health: 100, assets: 100, dignity: hh.morale, cohesion: hh.trust },
+      signals: [], boosts: [], golden: false, rumorMods: {}, history: [], calm: 0, notes: []
+    };
+    if (options.mode === 'season') Engine._drawSignals(s);
+    return s;
+  },
+  tags(s) {
+    const h = byId(C.housing, s.setup.housingId); const set = new Set(h.tags);
+    C.traits.forEach((t) => { const o = byId(t.options, s.setup.traits[t.id]); o.tags.forEach((x) => set.add(x)); });
+    s.setup.vulnerabilityIds.forEach((v) => set.add(v));
+    const active = s.owned.filter((o) => o.status === 'active' || o.status === 'dusty').map((o) => mod(o.id));
+    if (active.some((x) => x.slot === 'hazard')) set.add('has_hazard');
+    if (active.some((x) => x.trust === 'anxiety_friction' || x.trust === 'mild_clutter')) set.add('has_clutter');
+    return set;
+  },
+  stats(s) {
+    const h = byId(C.housing, s.setup.housingId), hh = byId(C.households, s.setup.householdId);
+    const live = s.owned.filter((o) => o.status !== 'lapsed').map((o) => mod(o.id));
+    return {
+      storageUsed: Math.round(live.filter((x) => x.slot === 'micro' || x.slot === 'box').reduce((a, x) => a + x.size, 0) * 100) / 100,
+      storageCap: h.storage, fixedUsed: live.filter((x) => x.slot === 'fixed').length, fixedCap: h.fixed,
+      hazards: live.filter((x) => x.slot === 'hazard').length,
+      attentionUsed: live.reduce((a, x) => a + C.scales.attentionCost[x.att], 0), attentionCap: hh.attention,
+      upkeep: live.reduce((a, x) => a + (x.upkeep || 0), 0) + h.upkeep, income: hh.income + h.income
+    };
+  },
+  price(s, id) { const x = mod(id); const base = C.scales.tierCost[x.tier]; return s.golden ? Math.max(0, base - 1) : base; },
+  canBuy(s, id) {
+    if (s.phase !== 'build') return { ok: false, reason: 'Not the build phase' };
+    if (s.owned.some((o) => o.id === id && o.status !== 'lapsed')) return { ok: false, reason: 'Owned' };
+    const x = mod(id), st = Engine.stats(s), tags = Engine.tags(s);
+    if (Engine.price(s, id) > s.funds) return { ok: false, reason: 'Not enough funds' };
+    if ((x.slot === 'micro' || x.slot === 'box') && st.storageUsed + x.size > st.storageCap + 1e-9) return { ok: false, reason: 'No storage space left' };
+    if (x.slot === 'fixed' && st.fixedUsed + 1 > st.fixedCap) return { ok: false, reason: st.fixedCap ? 'No fixed spot left' : 'No fixed spot in this home' };
+    if (x.requires && !x.requires.every((t) => tags.has(t))) return { ok: false, reason: 'Needs a sunlight charging spot', soft: true };
+    return { ok: true };
+  },
+  buy(state, id) {
+    const s = clone(state); const chk = Engine.canBuy(s, id);
+    if (!chk.ok && !chk.soft) return { state, error: chk.reason };
+    const x = mod(id), cost = Engine.price(s, id), hh = byId(C.households, s.setup.householdId);
+    s.funds -= cost; if (x.nature === 'reserve') s.reserve += cost;
+    s.owned = s.owned.filter((o) => o.id !== id);
+    s.owned.push({ id, status: 'active', quarter: s.quarter }); s.bought.push({ id, cost, quarter: s.quarter });
+    let dt = C.scales.trustDelta[x.trust]; if (hh.clutterSensitive && dt < 0) dt = Math.round(dt * 1.5);
+    s.meters.cohesion = clamp(s.meters.cohesion + dt);
+    return { state: s, note: chk.soft ? 'Bought, but it will do nothing without a sunlight charging spot.' : null };
+  },
+  discard(state, id) { const s = clone(state); s.owned = s.owned.filter((o) => o.id !== id); return { state: s }; },
+  answer(state, index, answer) {
+    const s = clone(state); const sig = s.signals[index]; if (!sig || sig.answer) return { state };
+    const def = byId(C.signals, sig.id); const hasVerify = Engine.covering(s, 'verification').status === 'covered';
+    if (s.meters.dignity < C.tuning.panicMorale && answer !== 'act') { answer = 'act'; sig.panicked = true; }
+    sig.answer = answer;
+    if (answer === 'verify') {
+      if (hasVerify) sig.belief = sig.truth; else { sig.belief = rand(s) < C.tuning.verifyAccuracy ? sig.truth : !sig.truth; s.meters.dignity = clamp(s.meters.dignity - 3); }
+    } else if (answer === 'act') {
+      s.funds = Math.max(0, s.funds - C.tuning.rumorActCost);
+      if (sig.truth) s.rumorMods[def.event] = 0.7; else { s.meters.dignity = clamp(s.meters.dignity - 4); s.meters.cohesion = clamp(s.meters.cohesion - 3); }
+    } else if (answer === 'ignore') {
+      if (sig.truth) s.rumorMods[def.event] = 1.2; else s.meters.dignity = clamp(s.meters.dignity + 2);
+    }
+    return { state: s };
+  },
+  toBuild(state) { const s = clone(state); s.phase = 'build'; return { state: s }; },
+  covering(s, tag) {
+    const tags = Engine.tags(s); let fallback = null;
+    for (const o of s.owned) {
+      const x = mod(o.id); if (!x.covers.includes(tag)) continue;
+      if (x.requires && !x.requires.every((t) => tags.has(t))) { fallback = fallback || { status: 'failed', by: x.name, why: 'No sun to charge it' }; continue; }
+      if (o.status === 'lapsed') { fallback = fallback || { status: 'failed', by: x.name, why: 'Upkeep unpaid' }; continue; }
+      if (o.status === 'dusty') { fallback = fallback || { status: 'failed', by: x.name, why: 'Gathered dust: too much to maintain' }; continue; }
+      if (x.trap && x.trap.fails) { fallback = fallback || { status: 'failed', by: x.name, why: x.trap.fails }; continue; }
+      return { status: 'covered', by: x.name, id: x.id };
+    }
+    return fallback || { status: 'uncovered' };
+  },
+  _applies(s, when, duration) {
+    const tags = Engine.tags(s);
+    if (when.min && DUR.indexOf(duration) < DUR.indexOf(when.min)) return false;
+    if (when.tags && !when.tags.some((t) => tags.has(t))) return false;
+    if (when.vulns && !when.vulns.some((v) => s.setup.vulnerabilityIds.includes(v))) return false;
+    return true;
+  },
+  _resolveChecks(s, checks, duration, mult, domain) {
+    const hh = byId(C.households, s.setup.householdId); const lines = [];
+    for (const c of checks) {
+      if (!Engine._applies(s, c.when, duration)) continue;
+      let cov = Engine.covering(s, c.tag);
+      if (cov.status === 'covered' && c.protocol && !hh.alone && s.meters.cohesion < C.tuning.protocolTrust && rand(s) < C.tuning.protocolIgnore) {
+        cov = { status: 'ignored', by: cov.by, why: 'Low family trust: the protocol was ignored' };
+      }
+      const loss = {};
+      if (cov.status !== 'covered') {
+        for (const k in c.loss) {
+          let v = c.loss[k] * mult;
+          if (hh.mult && hh.mult[domain]) v *= hh.mult[domain];
+          if (hh.alone && k === 'health' && Engine.covering(s, 'neighbor_network').status !== 'covered') v *= 1.2;
+          loss[k] = Math.round(v);
+        }
+      }
+      lines.push({ tag: c.tag, label: c.label, status: cov.status, by: cov.by, why: cov.why, loss });
+    }
+    return lines;
+  },
+  _crisisFor(s) {
+    const q = s.quarter, t = C.tuning;
+    const trueRumor = s.signals.find((x) => byId(C.signals, x.id).kind === 'rumor' && x.truth);
+    let eventId = null;
+    if (trueRumor && rand(s) < 0.8) eventId = byId(C.signals, trueRumor.id).event;
+    else if (rand(s) < t.crisisChance[q - 1]) {
+      const pre = s.signals.find((x) => byId(C.signals, x.id).kind === 'precursor');
+      let domain;
+      if (pre && rand(s) < 0.7) domain = byId(C.signals, pre.id).domain;
+      else { const w = Engine.weights(s); domain = wpick(s, Object.keys(w).map((d) => [d, w[d]])); }
+      eventId = pick(s, C.events.filter((e) => e.domain === domain)).id;
+    }
+    if (!eventId) return null;
+    const durOf = (e) => { const allowed = byId(C.events, e).durations; const w = t.durationWeights[q - 1]; return wpick(s, DUR.map((d, i) => [d, allowed.includes(d) ? w[i] : 0])); };
+    const hard = s.options.difficulty === 'hard';
+    if ((q === t.quarters || hard) && rand(s) < t.compoundChance) {
+      const k = pick(s, C.compounds); const d = durOf(k.events[0]);
+      return { events: k.events.map((e) => ({ id: e, duration: byId(C.events, e).durations.includes(d) ? d : 'extended' })), compound: k.id };
+    }
+    return { events: [{ id: eventId, duration: durOf(eventId) }] };
+  },
+  weights(s) { const w = { I: 1, II: 1, III: 1, IV: 1, V: 1, VI: 1 }; s.boosts.forEach((b) => { w[b.domain] += 1.5; }); return w; },
+  setDrill(state, choice) {
+    const s = clone(state);
+    let ids = [], compound = null;
+    if (choice.compound) { const k = choice.compoundId ? byId(C.compounds, choice.compoundId) : pick(s, C.compounds); ids = k.events; compound = k.id; }
+    else if (choice.eventId) ids = [choice.eventId];
+    else { const d = pick(s, Object.keys(C.domains)); ids = [pick(s, C.events.filter((e) => e.domain === d)).id]; }
+    const dur = choice.duration || wpick(s, DUR.map((d, i) => [d, [0.4, 0.4, 0.2][i]]));
+    s.drill = { events: ids.map((id) => ({ id, duration: byId(C.events, id).durations.includes(dur) ? dur : 'extended' })), compound };
+    return { state: s };
+  },
+  resolve(state) {
+    const s = clone(state); const st = Engine.stats(s); const report = { quarter: s.quarter, events: [], cascades: [], traps: [], dust: [], notes: [], tips: [], deltas: {} };
+    const before = Object.assign({}, s.meters);
+    // Attention overflow: the newest high-attention items gather dust first.
+    s.owned.forEach((o) => { if (o.status === 'dusty') o.status = 'active'; });
+    let over = st.attentionUsed - st.attentionCap;
+    if (over > 0) {
+      const order = s.owned.filter((o) => o.status === 'active' && mod(o.id).att > 0).sort((a, b) => b.quarter - a.quarter || mod(b.id).att - mod(a.id).att);
+      for (const o of order) { if (over <= 0) break; o.status = 'dusty'; over -= C.scales.attentionCost[mod(o.id).att]; report.dust.push(o.id); }
+    }
+    const crisis = s.options.mode === 'drill' ? s.drill : Engine._crisisFor(s);
+    report.calm = !crisis;
+    if (crisis) {
+      report.compound = crisis.compound || null;
+      for (const e of crisis.events) {
+        const def = byId(C.events, e.id); let mult = C.scales.duration[e.duration][2];
+        const tags = Engine.tags(s);
+        (def.amp || []).forEach(([t, a]) => { if (tags.has(t)) mult *= a; });
+        if (s.rumorMods[e.id]) mult *= s.rumorMods[e.id];
+        const lines = Engine._resolveChecks(s, def.checks, e.duration, mult, def.domain);
+        const hh = byId(C.households, s.setup.householdId);
+        if ((def.domain === 'I' || def.domain === 'III') && (hh.children || s.setup.vulnerabilityIds.includes('v-infant'))) {
+          const ok = Engine.covering(s, 'food_baseline').status === 'covered' && Engine.covering(s, 'meds_otc').status === 'covered';
+          lines.push({ tag: 'food_baseline', label: 'Child and infant essentials', status: ok ? 'covered' : 'uncovered', by: ok ? 'Staples + OTC kit' : null, loss: ok ? {} : { health: Math.round(8 * mult), dignity: Math.round(6 * mult) } });
+        }
+        // Liquidity self-lock and hazards that bite during this event
+        const gold = s.owned.find((o) => o.id === 't-gold');
+        if (gold && ['V-1', 'V-2', 'V-4'].includes(e.id)) report.traps.push({ id: 't-gold', text: 'Your savings are in gold bars: nothing liquid for this week\'s bills.', loss: { assets: 8, dignity: 5 } });
+        const gen = s.owned.find((o) => o.id === 't-generator' && o.status !== 'lapsed');
+        if (gen && ['I-1', 'I-5'].includes(e.id) && rand(s) < mod('t-generator').trap.coRisk) report.traps.push({ id: 't-generator', text: 'Running the generator indoors: carbon monoxide made everyone dizzy. You got out and called for help.', loss: { health: 25, cohesion: 6 } });
+        report.events.push({ id: e.id, duration: e.duration, lines, via: s.signals.some((x) => x.truth && byId(C.signals, x.id).event === e.id) ? 'rumour' : null });
+        if (def.tip) report.tips.push(def.tip);
+        for (const cid of def.cascades || []) {
+          const c = byId(C.cascades, cid);
+          if (DUR.indexOf(e.duration) < DUR.indexOf(c.min)) continue;
+          if (c.tags && !c.tags.some((t) => tags.has(t))) continue;
+          if (report.cascades.some((x) => x.id === cid)) continue;
+          report.cascades.push({ id: cid, chain: c.chain, lines: Engine._resolveChecks(s, c.checks, e.duration, C.scales.duration[e.duration][2], def.domain) });
+        }
+      }
+    } else {
+      s.calm += 1;
+      const live = s.owned.filter((o) => o.status === 'active').map((o) => mod(o.id));
+      const reuse = live.filter((x) => x.reuse >= 2);
+      report.calmBonus = { dignity: Math.min(6, reuse.length), cohesion: Math.min(4, live.filter((x) => x.trust === 'qol_boost').length) };
+      report.reused = reuse.map((x) => x.name);
+      report.tips.push('tip-noregret');
+    }
+    // Hazards carry a per-quarter risk whatever happens
+    for (const o of s.owned.filter((x) => mod(x.id).slot === 'hazard' && x.status !== 'lapsed')) {
+      const x = mod(o.id);
+      if (rand(s) < x.trap.risk) {
+        if (o.id === 't-generator') { report.traps.push({ id: o.id, text: 'A building inspection found the generator: confiscated, with a fine.', loss: { assets: 8 } }); o.status = 'lapsed'; }
+        else { report.traps.push({ id: o.id, text: 'A fuel leak and a small balcony fire. Everyone is safe; neighbours are furious.', loss: { health: 6, assets: 10, cohesion: 8 } }); o.status = 'lapsed'; }
+        report.tips.push('tip-co');
+      }
+    }
+    // Apply losses and bonuses
+    const sum = { health: 0, assets: 0, dignity: 0, cohesion: 0 };
+    const add = (loss) => { for (const k in loss) sum[k] -= loss[k]; };
+    report.events.forEach((e) => e.lines.forEach((l) => add(l.loss)));
+    report.cascades.forEach((c) => c.lines.forEach((l) => add(l.loss)));
+    report.traps.forEach((t) => add(t.loss));
+    if (report.calmBonus) { sum.dignity += report.calmBonus.dignity; sum.cohesion += report.calmBonus.cohesion; }
+    for (const k in sum) s.meters[k] = clamp(s.meters[k] + sum[k]);
+    report.deltas = {}; for (const k in sum) report.deltas[k] = s.meters[k] - before[k];
+    report.tips = Array.from(new Set(report.tips)).slice(0, 2);
+    s.history.push(report);
+    s.phase = (s.options.mode === 'drill' || s.quarter >= C.tuning.quarters) ? 'ended' : 'resolved';
+    return { state: s, report };
+  },
+  nextQuarter(state) {
+    const s = clone(state); s.quarter += 1; s.phase = 'signals'; s.rumorMods = {}; s.golden = false;
+    s.boosts = s.boosts.map((b) => ({ domain: b.domain, left: b.left - 1 })).filter((b) => b.left > 0);
+    const st = Engine.stats(s); s.funds += st.income;
+    let due = st.upkeep; const lapsed = [];
+    const upkeepItems = s.owned.filter((o) => o.status !== 'lapsed' && mod(o.id).upkeep).sort((a, b) => (mod(b.id).upkeep || 0) - (mod(a.id).upkeep || 0));
+    while (due > s.funds && upkeepItems.length) { const o = upkeepItems.shift(); o.status = 'lapsed'; due -= mod(o.id).upkeep; lapsed.push(o.id); }
+    s.funds -= Math.max(0, due); s.lastUpkeep = { paid: Math.max(0, due), lapsed, income: st.income };
+    Engine._drawSignals(s);
+    return { state: s };
+  },
+  _drawSignals(s) {
+    const out = []; const of = (k) => C.signals.filter((x) => x.kind === k);
+    if (rand(s) < 0.6) { const t = pick(s, of('trend')); out.push({ id: t.id }); t.domains.forEach((d) => s.boosts.push({ domain: d, left: 2 })); }
+    if (rand(s) < 0.55) out.push({ id: pick(s, of('precursor')).id });
+    if (rand(s) < 0.6 || !out.length) { const r = pick(s, of('rumor')); out.push({ id: r.id, truth: rand(s) < r.truth }); }
+    s.signals = out;
+    s.golden = out.some((x) => byId(C.signals, x.id).kind === 'precursor') && Engine.covering(s, 'warning_feed').status === 'covered';
+  },
+  evaluate(s) {
+    const live = s.owned.map((o) => mod(o.id));
+    const w = (x) => Math.max(1, C.scales.tierCost[x.tier]);
+    const boughtMods = s.bought.map((b) => mod(b.id));
+    const den = boughtMods.reduce((a, x) => a + w(x), 0);
+    const num = s.owned.filter((o) => o.status !== 'lapsed').map((o) => mod(o.id)).filter((x) => !x.trap).reduce((a, x) => a + (x.reuse / 3) * w(x), 0);
+    const noRegrets = den ? clamp(100 * num / den + 4 * s.calm) : 0;
+    const traps = boughtMods.filter((x) => x.trap);
+    const has = (id) => live.some((x) => x.id === id);
+    const physical = boughtMods.filter((x) => x.cat <= 3 && !x.trap);
+    const engineer = ['m-station', 'm-solar', 'm-masks', 'm-hepa', 'm-seals'].filter(has).length;
+    const fortress = ['m-auth', 'm-backup', 'm-sim', 'm-cash', 'm-twobanks', 'm-runway', 'm-codeword', 'm-decouple'].filter(has).length;
+    const protocols = ['m-codeword', 'm-feeds', 'm-auth', 'm-twobanks', 'm-surface', 'm-neighbors'].filter(has).length;
+    const spent = s.bought.reduce((a, b) => a + b.cost, 0);
+    let title = 'patchwork';
+    if (traps.length >= 2 || (traps.some((x) => x.slot === 'hazard') && traps.some((x) => x.id === 't-water'))) title = 'hoarder';
+    else if (engineer >= 3) title = 'engineer';
+    else if (fortress >= 5 && physical.length <= 3) title = 'fortress';
+    else if (has('m-neighbors') && has('m-barter') && spent <= 0.6 * (spent + s.funds)) title = 'connector';
+    else if (protocols >= 4 && (has('m-purifier') || has('m-staples')) && (has('m-masks') || has('m-hepa')) && !traps.length) title = 'pareto';
+    const gaps = {};
+    s.history.forEach((r) => [...r.events.flatMap((e) => e.lines), ...r.cascades.flatMap((c) => c.lines)].forEach((l) => {
+      const lost = Object.values(l.loss).reduce((a, v) => a + v, 0); if (lost > 0) gaps[l.tag] = (gaps[l.tag] || 0) + lost;
+    }));
+    const topGaps = Object.entries(gaps).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([tag, lost]) => {
+      const fix = C.modules.filter((x) => !x.trap && x.covers.includes(tag)).sort((a, b) => a.tier - b.tier)[0];
+      return { tag, lost, fix: fix ? fix.id : null };
+    });
+    const assets = clamp(s.meters.assets + Math.min(10, s.reserve));
+    return { meters: Object.assign({}, s.meters, { assets }), noRegrets, title, traps: traps.map((x) => x.id), topGaps, zeroCost: C.modules.filter((x) => !x.trap && x.tier === 0 && !has(x.id)).map((x) => x.id) };
+  }
+};
+
+/* =====================================================================
+   UI
+   ===================================================================== */
+const $ = (sel) => document.querySelector(sel);
+const esc = (v) => String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const DIMS = [['health', 'Life & health', 'Infection, injury, dehydration, medicine gaps'], ['assets', 'Net assets', 'Scams, ransomware, penalties, panic losses'], ['dignity', 'Dignity & morale', 'Toilets, warm food, light, comfort'], ['cohesion', 'Family cohesion', 'Trust that holds under strain']];
+let ui = { screen: 'start', mode: 'season', cat: 'all', draft: null, drill: { domain: 'I', eventId: null, duration: 'extended', compound: false }, report: null };
+let run = null;
+
+function randomDraft() {
+  const r = Math.random;
+  const p = (a) => a[Math.floor(r() * a.length)];
+  const v = C.vulnerabilities.map((x) => x.id).sort(() => r() - 0.5).slice(0, Math.floor(r() * 3));
+  return { housingId: p(C.housing).id, traits: { floor: p(['low', 'super']), systems: p(['plumbing', 'smart']), access: p(['near', 'suburb']) }, householdId: p(C.households).id, vulnerabilityIds: v };
+}
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => { t.hidden = true; }, 2600); }
+function meterColor(v) { return v >= 70 ? 'var(--good)' : v >= 40 ? 'var(--warn)' : 'var(--crit)'; }
+function tierBadge(x) { return `<span class="badge tier">${esc(C.scales.tierName[x.tier])}</span>`; }
+function tagChip(t) { const d = C.envTag[t]; if (!d) return ''; return `<span class="tag ${d[1] > 0 ? 'buff' : 'debuff'}">${esc(d[0])}</span>`; }
+
+function renderBar() {
+  const right = $('#barRight');
+  if (!run) { right.innerHTML = ''; return; }
+  const q = run.options.mode === 'season' ? `Quarter ${Math.min(run.quarter, C.tuning.quarters)} of ${C.tuning.quarters}` : 'Quick drill';
+  right.innerHTML = `<span class="chip">${q}</span><span class="chip" title="Shareable seed">Seed ${esc(run.seed)}</span><button class="btn ghost small" data-act="restart">New game</button>`;
+}
+function renderStatus() {
+  const el = $('#status');
+  if (!run || ui.screen === 'end') { el.hidden = true; return; }
+  const st = Engine.stats(run);
+  const meter = (k, label) => `<div class="stat"><span class="k">${label}</span><span class="v">${run.meters[k]}</span><span class="meter"><i style="width:${run.meters[k]}%;background:${meterColor(run.meters[k])}"></i></span></div>`;
+  el.innerHTML = `<div class="wrap">
+    <div class="stat"><span class="k">Funds</span><span class="v">${run.funds} cr</span></div>
+    <div class="stat"><span class="k">Reserve · upkeep</span><span class="v">${run.reserve} · ${st.upkeep}/q</span></div>
+    <div class="stat"><span class="k">Storage</span><span class="v ${st.storageUsed > st.storageCap ? 'over' : ''}">${st.storageUsed} / ${st.storageCap}</span></div>
+    <div class="stat"><span class="k">Fixed · hazard</span><span class="v">${st.fixedUsed}/${st.fixedCap} · ${st.hazards}</span></div>
+    <div class="stat"><span class="k">Attention</span><span class="v ${st.attentionUsed > st.attentionCap ? 'over' : ''}">${st.attentionUsed} / ${st.attentionCap}</span></div>
+    ${meter('health', 'Health')}${meter('assets', 'Assets')}${meter('dignity', 'Morale')}${meter('cohesion', 'Trust')}</div>`;
+  el.hidden = false;
+}
+function render() {
+  renderBar(); renderStatus();
+  const s = $('#screen');
+  const fn = { start: viewStart, setup: viewSetup, signals: viewSignals, build: viewBuild, drill: viewDrill, resolve: viewResolve, end: viewEnd }[ui.screen];
+  s.innerHTML = `<section class="screen">${fn()}</section>`;
+}
+
+function viewStart() {
+  return `<div class="hero"><p class="eyebrow">Demo · built from the Demo Asset Library</p><h1>Personal Realistic Shelter</h1>
+    <p>Pick a home and a household. Build a shelter from real-world preparations, not movie props. Then face AI-era crises: blackouts, cloned-voice scams, ransomware, lockdowns, layoffs. See what holds.</p>
+    <div class="row"><button class="btn" data-act="mode" data-mode="season">Play a season · 4 quarters</button><button class="btn ghost" data-act="mode" data-mode="drill">Quick drill · one crisis</button></div></div>
+    <div class="pools">
+      <div class="pool"><b>1 · Starting baseline</b><span>Housing carrier × building traits × household × pain points set your space, budget and weak spots.</span></div>
+      <div class="pool"><b>2 · Build pool</b><span>Six module categories, cost tiers T0–T4, slot types from "no space" to "hazard", and traps that look hardcore.</span></div>
+      <div class="pool"><b>3 · Threat engine</b><span>Warning signals, event prototypes across six domains, apartment cascades and compound crises.</span></div>
+      <div class="pool"><b>4 · Resolution</b><span>Health, assets, dignity, family cohesion, and a no-regrets rating for everyday reuse.</span></div>
+    </div>
+    <details class="how"><summary>How it works</summary><ul>
+      <li><b>Funds</b> are abstract credits: T0 is free, T1 costs 1, T2 3, T3 6, T4 12. Reserve items lock money but count as preserved assets; upkeep items cost credits every quarter.</li>
+      <li><b>Space:</b> drawer and storage items share your storage slots; fixed items need a fixed spot; hazards need no space but carry risk every quarter.</li>
+      <li><b>Attention:</b> every item needs some looking after. Go over your cap and items gather dust and fail.</li>
+      <li><b>Trust</b> falls with clutter and anxiety. Below 40, family members may ignore protocols like the codeword.</li>
+      <li><b>Morale</b> below 30 makes you panic-buy on rumours.</li>
+      <li>Some shop items are traps. You'll find out which.</li>
+    </ul></details>`;
+}
+
+function viewSetup() {
+  const d = ui.draft;
+  const hh = byId(C.households, d.householdId), h = byId(C.housing, d.housingId);
+  const auto = hh.auto || [];
+  const traitTags = C.traits.flatMap((t) => byId(t.options, d.traits[t.id]).tags);
+  const housing = ['Micro-living', 'Urban standard', 'Family upgrade'].map((cat) => C.housing.filter((x) => x.cat === cat).map((x) =>
+    `<button class="opt" data-act="housing" data-id="${x.id}" aria-pressed="${x.id === d.housingId}"><span class="meta">${esc(cat)} · storage ${x.storage} · fixed ${x.fixed}</span><b>${esc(x.name)}</b><span class="d">${esc(x.desc)}</span><span class="tags">${x.tags.map(tagChip).join('')}</span></button>`).join('')).join('');
+  const traits = C.traits.map((t) => `<div class="trait"><span class="eyebrow">${esc(t.name)}</span><span class="seg" role="group" aria-label="${esc(t.name)}">${t.options.map((o) =>
+    `<button data-act="trait" data-trait="${t.id}" data-id="${o.id}" aria-pressed="${d.traits[t.id] === o.id}">${esc(o.name)}</button>`).join('')}</span></div>`).join('');
+  const households = C.households.map((x) => `<button class="opt" data-act="household" data-id="${x.id}" aria-pressed="${x.id === d.householdId}"><span class="meta">funds ${x.funds} · +${x.income}/q · attention ${x.attention}</span><b>${esc(x.name)}</b><span class="d">${esc(x.desc)}</span></button>`).join('');
+  const vulns = C.vulnerabilities.map((v) => { const on = d.vulnerabilityIds.includes(v.id) || auto.includes(v.id); return `<button class="vuln" data-act="vuln" data-id="${v.id}" aria-pressed="${on}" ${auto.includes(v.id) ? 'disabled title="Comes with this household"' : ''}>${esc(v.name)} <small>${esc(v.group)}</small></button>`; }).join('');
+  const funds = hh.funds + (ui.mode === 'drill' ? hh.income * C.tuning.drillQuarters : 0);
+  return `<div class="head"><p class="eyebrow">Step 1 · Starting baseline</p><h2>Your home and household</h2><p class="muted">Your choices set storage slots, fixed spots, funds, attention and the pain points crises will test.</p></div>
+    <div class="row"><button class="btn ghost small" data-act="randomize">Randomise everything</button></div>
+    <div class="panel"><h3>Housing carrier</h3><div class="opts">${housing}</div></div>
+    <div class="panel"><h3>Building traits</h3><div class="traits">${traits}</div><div class="tags">${traitTags.map(tagChip).join('')}</div></div>
+    <div class="panel"><h3>Household</h3><div class="opts">${households}</div></div>
+    <div class="panel"><h3>Pain points <span class="muted small">(choose up to two)</span></h3><div class="vulns">${vulns}</div></div>
+    <div class="panel"><h3>Your starting position</h3><div class="summary">
+      <div><span class="k">Funds</span><span class="v">${funds} cr</span></div>
+      <div><span class="k">Income</span><span class="v">${ui.mode === 'drill' ? '—' : '+' + (hh.income + h.income) + '/q'}</span></div>
+      <div><span class="k">Storage slots</span><span class="v">${h.storage}</span></div>
+      <div><span class="k">Fixed spots</span><span class="v">${h.fixed}</span></div>
+      <div><span class="k">Attention cap</span><span class="v">${hh.attention}</span></div>
+      <div><span class="k">Trust · morale</span><span class="v">${hh.trust} · ${hh.morale}</span></div></div></div>
+    <div class="actions"><button class="btn ghost" data-act="home">Back</button><button class="btn safe" data-act="begin">${ui.mode === 'season' ? 'Start quarter 1' : 'Start building'}</button></div>`;
+}
+
+function viewSignals() {
+  const w = Engine.weights(run); const max = Math.max(...Object.values(w));
+  const cards = run.signals.map((x, i) => {
+    const def = byId(C.signals, x.id);
+    const kindName = { trend: 'Long-range trend', precursor: 'Near-term precursor', rumor: 'High-noise rumour' }[def.kind];
+    let body = '';
+    if (def.kind === 'trend') body = `<p class="small muted">Raises the threat weight for ${def.domains.map((d) => esc(C.domains[d])).join(' and ')} for two quarters.</p>`;
+    if (def.kind === 'precursor') body = run.golden ? `<p class="outcome">Your warning feeds caught it early: <b>golden restock turn</b>, every purchase costs 1 credit less this quarter.</p>` : `<p class="small muted">Without warning feeds, you hear about it with everyone else. Points toward ${esc(C.domains[def.domain])}.</p>`;
+    if (def.kind === 'rumor') {
+      if (!x.answer) body = `<div class="row"><button class="btn small" data-act="answer" data-i="${i}" data-a="verify">Verify first</button><button class="btn ghost small" data-act="answer" data-i="${i}" data-a="act">Act now (−${C.tuning.rumorActCost} cr)</button><button class="btn ghost small" data-act="answer" data-i="${i}" data-a="ignore">Ignore it</button></div>`;
+      else {
+        const said = x.answer === 'verify' ? (x.belief ? 'Your check says it\'s <b>real</b>.' : 'Your check says it\'s <b>fake</b>.') : x.answer === 'act' ? 'You bought extra supplies at rumour prices.' : 'You ignored it.';
+        body = `<p class="outcome">${x.panicked ? 'Low morale: you panic-bought before thinking. ' : ''}${said} The truth comes out at the end of the quarter.</p>`;
+      }
+    }
+    return `<div class="signal ${def.kind}"><span class="k">${kindName}</span><b>${esc(def.title)}</b>${body}</div>`;
+  }).join('');
+  const forecast = Object.keys(C.domains).map((d) => `<div><span class="bar" aria-label="${esc(C.domains[d])}: weight ${w[d]}"><i style="height:${Math.round(w[d] / max * 100)}%"></i></span><span>${d}</span></div>`).join('');
+  const pending = run.signals.some((x) => byId(C.signals, x.id).kind === 'rumor' && !x.answer);
+  const up = run.lastUpkeep;
+  return `<div class="head"><p class="eyebrow">Quarter ${run.quarter} · Signals</p><h2>What's in the news</h2><p class="muted">Trends shift the odds. Precursors give lead time if you follow good feeds. Rumours test your verification habits and your morale.</p></div>
+    ${up ? `<div class="banner">Income +${up.income} cr · upkeep −${up.paid} cr${up.lapsed.length ? ` · lapsed for unpaid upkeep: ${up.lapsed.map((id) => esc(mod(id).name)).join(', ')}` : ''}</div>` : ''}
+    <div class="signals">${cards}</div>
+    <div class="panel"><h3>Threat forecast by domain</h3><div class="forecast">${forecast}</div><p class="small muted">I infrastructure · II digital · III bio-safety · IV fraud · V financial · VI social friction</p></div>
+    <div class="actions"><span class="small muted">${pending ? 'Answer the rumour to continue.' : ''}</span><button class="btn safe" data-act="toBuild" ${pending ? 'disabled' : ''}>Go to the shop</button></div>`;
+}
+
+function moduleCard(x) {
+  const owned = run.owned.find((o) => o.id === x.id);
+  const chk = Engine.canBuy(run, x.id);
+  const base = C.scales.tierCost[x.tier], price = Engine.price(run, x.id);
+  const reuse = [1, 2, 3].map((i) => `<i class="${i <= x.reuse ? 'on' : ''}"></i>`).join('');
+  const slot = x.slot === 'micro' || x.slot === 'box' ? `${C.scales.slotName[x.slot]} ${x.size}` : C.scales.slotName[x.slot];
+  const state = owned ? `<span class="state ${owned.status === 'active' ? 'ok' : owned.status}">${owned.status === 'active' ? 'Owned' : owned.status === 'dusty' ? 'Dusty' : 'Lapsed'}</span>` : '';
+  const btn = owned && owned.status !== 'lapsed'
+    ? `<button class="btn ghost small" data-act="discard" data-id="${x.id}">Discard</button>`
+    : `<button class="btn small" data-act="buy" data-id="${x.id}" ${chk.ok || chk.soft ? '' : 'disabled'}>${owned ? 'Renew' : 'Buy'}</button>`;
+  return `<article class="card ${owned && owned.status === 'active' ? 'owned' : ''}" style="--cat: var(--c${x.cat})">
+    <div class="top"><span class="sub">${esc(x.sub)}</span>${x.pop ? '<span class="badge pop">Popular</span>' : state}</div>
+    <b class="nm">${esc(x.name)}</b><p>${esc(x.desc)}</p>
+    <div class="badges">${tierBadge(x)}<span class="badge">${esc(C.scales.nature[x.nature])}${x.upkeep ? ' +' + x.upkeep + '/q' : ''}</span><span class="badge ${x.slot === 'hazard' ? 'hazard' : ''}">${esc(slot)}</span><span class="badge">${esc(C.scales.attentionName[x.att])}</span><span class="badge">${esc(C.scales.trustName[x.trust])}</span></div>
+    ${x.covers.length ? `<span class="covers">Covers: <b>${x.covers.map((t) => esc(C.tagLabel[t])).join(', ')}</b></span>` : ''}
+    <span class="reuse" title="Everyday reuse">${reuse}<span>&nbsp;everyday use</span></span>
+    <div class="foot"><span class="price">${price !== base ? `<s>${base}</s>` : ''}${price} cr</span>${owned && x.pop ? state : ''}${btn}</div>
+    ${!chk.ok && !owned ? `<span class="reason">${esc(chk.reason)}</span>` : ''}</article>`;
+}
+function viewBuild() {
+  const st = Engine.stats(run);
+  const tabs = [['all', 'All'], ...Object.entries(C.categories).map(([k, v]) => [k, `${k} ${v}`]), ['owned', 'Owned']];
+  const list = C.modules.filter((x) => ui.cat === 'all' || (ui.cat === 'owned' ? run.owned.some((o) => o.id === x.id) : String(x.cat) === ui.cat));
+  const over = st.attentionUsed - st.attentionCap;
+  const label = run.options.mode === 'season' ? `Quarter ${run.quarter} · Build` : 'Quick drill · Build';
+  return `<div class="head"><p class="eyebrow">${label}</p><h2>Build your shelter</h2><p class="muted">Spend credits on modules. Watch storage, fixed spots, attention and trust. Zero-slot protocols cost nothing to store.</p></div>
+    ${run.golden ? '<div class="banner">Golden restock turn: your warning feeds spotted the precursor. Everything costs 1 credit less.</div>' : ''}
+    ${over > 0 ? `<div class="banner warn">Attention is ${over} over your cap. Some items will gather dust and fail this quarter; discard something or accept it.</div>` : ''}
+    <div class="tabs" role="group" aria-label="Category">${tabs.map(([k, v]) => `<button data-act="cat" data-cat="${k}" aria-pressed="${ui.cat === k}">${esc(v)}</button>`).join('')}</div>
+    <div class="cards">${list.map(moduleCard).join('') || '<p class="muted">Nothing here yet.</p>'}</div>
+    <div class="actions"><span class="small muted">${run.owned.length} modules · ${run.funds} credits left</span><button class="btn safe" data-act="endBuild">${run.options.mode === 'season' ? 'End the quarter' : 'Choose the crisis'}</button></div>`;
+}
+
+function viewDrill() {
+  const d = ui.drill;
+  const doms = Object.entries(C.domains).map(([k, v]) => `<div class="dom"><h3><span class="roman">${k}</span>${esc(v)}</h3>${C.events.filter((e) => e.domain === k).map((e) =>
+    `<button class="evbtn" data-act="pickEvent" data-id="${e.id}" aria-pressed="${!d.compound && d.eventId === e.id}"><code>${e.id}</code>${esc(e.name)}</button>`).join('')}</div>`).join('');
+  const durs = Object.entries(C.scales.duration).map(([k, v]) => `<button data-act="pickDur" data-id="${k}" aria-pressed="${d.duration === k}">${v[0]} · ${v[1]}</button>`).join('');
+  const comps = C.compounds.map((k) => `<button class="evbtn" data-act="pickCompound" data-id="${k.id}" aria-pressed="${d.compound && d.compoundId === k.id}"><code>${k.events.join(' + ')}</code>${esc(k.name)}</button>`).join('');
+  return `<div class="head"><p class="eyebrow">Quick drill · Crisis</p><h2>Choose a crisis, or roll one</h2><p class="muted">Pick an event prototype and a duration. Extended and prolonged crises attach apartment cascades. Compound crises combine two domains.</p></div>
+    <div class="panel"><h3>Duration</h3><span class="seg" role="group" aria-label="Duration">${durs}</span></div>
+    <div class="domains">${doms}</div>
+    <div class="panel"><h3>Compound crises · high difficulty</h3><div class="row">${comps}</div></div>
+    <div class="actions"><button class="btn ghost" data-act="rollDrill">Roll a random crisis</button><button class="btn safe" data-act="runDrill" ${d.eventId || d.compound ? '' : 'disabled'}>Run this crisis</button></div>`;
+}
+
+function lineHtml(l) {
+  const ic = { covered: '✓', uncovered: '✕', failed: '!', ignored: '!' }[l.status];
+  const by = l.status === 'covered' ? `Covered by ${esc(l.by)}` : l.status === 'uncovered' ? `Needs ${esc(C.tagLabel[l.tag] || l.tag)}` : `${esc(l.by)}: ${esc(l.why)}`;
+  const loss = Object.entries(l.loss).filter(([, v]) => v).map(([k, v]) => `${k} −${v}`).join(' · ');
+  return `<li class="${l.status}"><span class="ic" aria-hidden="true">${ic}</span><span>${esc(l.label)}<span class="by">${by}</span></span><span class="loss">${loss}</span></li>`;
+}
+function tipHtml(id) { const t = C.tidbits[id]; if (!t) return ''; const name = { ai: 'AI', ra: 'Rationality', pr: 'Preparedness' }[t[0]]; return `<div class="tip"><span class="k"><span class="pill ${t[0]}">${name}</span>Tidbit</span><b>${esc(t[1])}</b><p class="small">${esc(t[2])}</p></div>`; }
+function viewResolve() {
+  const r = ui.report;
+  const label = run.options.mode === 'season' ? `Quarter ${r.quarter} · Resolution` : 'Quick drill · Resolution';
+  let main = '';
+  if (r.calm) {
+    main = `<div class="event calm"><span class="k"><span class="chip">Calm quarter</span></span><h3>Nothing broke this quarter</h3><p>Everyday reuse still pays: ${r.reused.length ? esc(r.reused.slice(0, 4).join(', ')) + (r.reused.length > 4 ? ' and more' : '') + ' made ordinary life a little easier.' : 'nothing you own sees much everyday use yet.'}</p></div>`;
+  } else {
+    if (r.compound) { const k = byId(C.compounds, r.compound); main += `<div class="banner warn"><b>Compound crisis: ${esc(k.name)}.</b> ${esc(k.desc)}</div>`; }
+    main += r.events.map((e) => { const def = byId(C.events, e.id); const dur = C.scales.duration[e.duration];
+      return `<div class="event"><span class="k"><span class="roman">${def.domain}</span><span class="chip">${e.id}</span><span class="chip">${dur[0]} · ${dur[1]}</span>${e.via ? '<span class="chip">The rumour was true</span>' : ''}</span><h3>${esc(def.name)}</h3><p>${esc(def.desc)}</p><ul class="checks">${e.lines.map(lineHtml).join('')}</ul></div>`; }).join('');
+    main += r.cascades.map((c) => `<div class="cascade"><span class="chain">${c.chain.map(esc).join(' → ')}</span><ul class="checks">${c.lines.map(lineHtml).join('')}</ul></div>`).join('');
+  }
+  if (r.traps.length) main += `<div class="panel"><h3>Backfires</h3><ul class="checks">${r.traps.map((t) => `<li class="uncovered"><span class="ic" aria-hidden="true">✕</span><span>${esc(mod(t.id).name)}<span class="by">${esc(t.text)}</span></span><span class="loss">${Object.entries(t.loss).map(([k, v]) => `${k} −${v}`).join(' · ')}</span></li>`).join('')}</ul></div>`;
+  if (r.dust.length) main += `<div class="banner warn">Too much to maintain: ${r.dust.map((id) => esc(mod(id).name)).join(', ')} gathered dust this quarter.</div>`;
+  const rumors = run.signals.filter((x) => byId(C.signals, x.id).kind === 'rumor');
+  if (run.options.mode === 'season' && rumors.length) main += `<div class="panel"><h3>Rumour check</h3>${rumors.map((x) => `<p class="small">"${esc(byId(C.signals, x.id).title)}" was <b>${x.truth ? 'true' : 'fake'}</b>. You chose to ${x.answer === 'act' ? 'act on it' : x.answer === 'verify' ? 'verify it' : 'ignore it'}.</p>`).join('')}</div>`;
+  const deltas = DIMS.map(([k, n]) => { const v = r.deltas[k]; return `<div><span class="k">${n}</span><span class="v ${v < 0 ? 'neg' : v > 0 ? 'pos' : ''}">${v > 0 ? '+' : ''}${v}</span></div>`; }).join('');
+  const next = run.phase === 'ended' ? '<button class="btn safe" data-act="toEnd">See the outcome</button>' : '<button class="btn safe" data-act="next">Next quarter</button>';
+  return `<div class="head"><p class="eyebrow">${label}</p><h2>${r.calm ? 'A calm quarter' : 'Crisis'}</h2></div>${main}
+    <div class="deltas">${deltas}</div>${r.tips.map(tipHtml).join('')}<div class="actions"><span></span>${next}</div>`;
+}
+
+function viewEnd() {
+  const e = Engine.evaluate(run); const t = C.titles[e.title];
+  const dims = DIMS.map(([k, n, sub]) => `<div class="dim"><span class="n">${n}<small>${sub}</small></span><span class="track"><i style="width:${e.meters[k]}%;background:${meterColor(e.meters[k])}"></i></span><span class="num">${e.meters[k]}</span></div>`).join('')
+    + `<div class="dim"><span class="n">No-regrets rating<small>Everyday reuse of what you bought</small></span><span class="track"><i style="width:${e.noRegrets}%;background:${meterColor(e.noRegrets)}"></i></span><span class="num">${e.noRegrets}</span></div>`;
+  const traps = e.traps.length ? `<ul class="list">${e.traps.map((id) => { const x = mod(id); return `<li><b>${esc(x.name)}</b> (${esc(x.trap.kind)}): ${esc(x.trap.reveal)}</li>`; }).join('')}</ul>` : '<p class="small">None. You saw through the hardcore-looking stock.</p>';
+  const gaps = e.topGaps.length ? `<ol class="list">${e.topGaps.map((g) => `<li><b>${esc(C.tagLabel[g.tag])}</b> cost ${g.lost} points${g.fix ? `. Cheapest fix: ${esc(mod(g.fix).name)} (${esc(C.scales.tierName[mod(g.fix).tier])})` : ''}.</li>`).join('')}</ol>` : '<p class="small">No gaps cost you anything. Try a harder seed.</p>';
+  const zero = e.zeroCost.length ? `<ul class="list">${e.zeroCost.map((id) => `<li>${esc(mod(id).name)}</li>`).join('')}</ul>` : '<p class="small">You took every free protocol. That is the Pareto move.</p>';
+  return `<div class="title-card ${t[2] ? 'caution' : ''}"><span class="eyebrow">Your build</span><h2>${esc(t[0])}</h2><p>${esc(t[1])}</p></div>
+    <div class="panel"><h3>Outcome</h3><div class="dims">${dims}</div></div>
+    <div class="two"><div class="panel"><h3>Gaps that cost the most</h3>${gaps}</div><div class="panel"><h3>Traps you bought</h3>${traps}</div></div>
+    <div class="two"><div class="panel"><h3>Free protocols you skipped</h3>${zero}<p class="small muted">In real life, start here: they cost nothing and protect against several crisis domains.</p></div><div>${tipHtml('tip-onerun')}</div></div>
+    <div class="actions"><button class="btn ghost" data-act="replay">Same household, new seed</button><button class="btn safe" data-act="restart">New game</button></div>`;
+}
+
+/* Events */
+document.addEventListener('click', (ev) => {
+  const b = ev.target.closest('[data-act]'); if (!b || b.disabled) return;
+  const a = b.dataset.act;
+  if (a === 'mode') { ui.mode = b.dataset.mode; ui.draft = ui.draft || randomDraft(); ui.screen = 'setup'; }
+  else if (a === 'home') { ui.screen = 'start'; run = null; }
+  else if (a === 'restart') { run = null; ui.screen = 'start'; ui.report = null; }
+  else if (a === 'randomize') ui.draft = randomDraft();
+  else if (a === 'housing') ui.draft.housingId = b.dataset.id;
+  else if (a === 'trait') ui.draft.traits[b.dataset.trait] = b.dataset.id;
+  else if (a === 'household') ui.draft.householdId = b.dataset.id;
+  else if (a === 'vuln') { const v = ui.draft.vulnerabilityIds, id = b.dataset.id; if (v.includes(id)) ui.draft.vulnerabilityIds = v.filter((x) => x !== id); else if (v.length < 2) v.push(id); else toast('Two pain points at most.'); }
+  else if (a === 'begin' || a === 'replay') {
+    const setup = a === 'replay' ? Object.assign({}, run.setup, { vulnerabilityIds: run.setup.vulnerabilityIds.filter((v) => !(byId(C.households, run.setup.householdId).auto || []).includes(v)) }) : ui.draft;
+    const mode = a === 'replay' ? run.options.mode : ui.mode;
+    run = Engine.newRun(setup, { mode, difficulty: 'standard' }, Math.random().toString(36).slice(2, 7).toUpperCase());
+    ui.cat = 'all'; ui.report = null; ui.screen = mode === 'season' ? 'signals' : 'build';
+  }
+  else if (a === 'answer') { run = Engine.answer(run, +b.dataset.i, b.dataset.a).state; }
+  else if (a === 'toBuild') { run = Engine.toBuild(run).state; ui.screen = 'build'; }
+  else if (a === 'cat') ui.cat = b.dataset.cat;
+  else if (a === 'buy') { const r = Engine.buy(run, b.dataset.id); if (r.error) toast(r.error); else { run = r.state; if (r.note) toast(r.note); } }
+  else if (a === 'discard') run = Engine.discard(run, b.dataset.id).state;
+  else if (a === 'endBuild') { if (run.options.mode === 'drill') ui.screen = 'drill'; else { const r = Engine.resolve(run); run = r.state; ui.report = r.report; ui.screen = 'resolve'; } }
+  else if (a === 'pickEvent') { ui.drill.eventId = b.dataset.id; ui.drill.compound = false; }
+  else if (a === 'pickDur') ui.drill.duration = b.dataset.id;
+  else if (a === 'pickCompound') { ui.drill.compound = true; ui.drill.compoundId = b.dataset.id; }
+  else if (a === 'rollDrill' || a === 'runDrill') {
+    const choice = a === 'rollDrill' ? { random: true } : { eventId: ui.drill.eventId, duration: ui.drill.duration, compound: ui.drill.compound, compoundId: ui.drill.compoundId };
+    run = Engine.setDrill(run, choice).state; const r = Engine.resolve(run); run = r.state; ui.report = r.report; ui.screen = 'resolve';
+  }
+  else if (a === 'next') { run = Engine.nextQuarter(run).state; ui.screen = 'signals'; }
+  else if (a === 'toEnd') ui.screen = 'end';
+  else return;
+  render();
+  if (['begin', 'replay', 'toBuild', 'endBuild', 'next', 'toEnd', 'runDrill', 'rollDrill', 'mode', 'restart'].includes(a)) window.scrollTo({ top: 0, behavior: 'auto' });
+});
+
+function start(data) {
+  if (data && data.ui) { ui = data.ui; run = data.run || null; }
+  render();
+}
+if (window.claude && window.claude.hot && window.claude.hot.snapshot) window.claude.hot.snapshot(() => ({ ui, run }));
+if (window.claude && window.claude.hot && window.claude.hot.ready) window.claude.hot.ready(start); else start((window.claude && window.claude.hot && window.claude.hot.data) || {});
+</script>
