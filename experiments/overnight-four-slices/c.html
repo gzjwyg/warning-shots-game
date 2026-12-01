@@ -114,7 +114,7 @@
 @media(max-width:350px){.loanNav span{font-size:.61rem}.loanStatus{padding-inline:8px;font-size:.73rem}.loanPiece b{font-size:.64rem}.loanCell{font-size:.58rem}.loanKicker{font-size:.66rem}}
 </style></head><body>
 <main class="wrap"><div class="mast"><a class="mark" href="index.html" style="text-decoration:none">← 试玩大厅 / WS 03</a><span class="series">城市公寓物件调度局 · CASE 14</span></div>
-<header class="editorial"><div><span class="en">THE FRONT ROW &nbsp; / &nbsp; A SHELF SHIFT PUZZLE</span><h1>最前一排<span style="color:var(--lime)">.</span></h1><p class="intro">房租已经扣完，今夜两个人共用一层矮柜。你买下的东西，和你伸手拿得到的东西，可能不是同一批。</p></div><span class="edition">C / 04</span></header>
+<header class="editorial"><div><span class="en">THE FRONT ROW &nbsp; / &nbsp; A SHELF SHIFT PUZZLE</span><h1 id="mainTitle" tabindex="-1">最前一排<span style="color:var(--lime)">.</span></h1><p class="intro">房租已经扣完，今夜两个人共用一层矮柜。你买下的东西，和你伸手拿得到的东西，可能不是同一批。</p></div><span class="edition">C / 04</span></header>
 <div id="regularRun"><section class="strip" id="hud" aria-label="家庭资源"></section><nav class="phaseNav" id="phaseNav" aria-label="时间线"></nav>
 <div class="main"><section class="left"><div id="benchEnd" aria-label="并排柜口测量"></div><div class="console" id="cabinet"><div class="head"><h2 id="boardTitle">01 · 玄关矮柜</h2><span class="micro" id="boardSize">60 × 40 × 27 cm</span></div><div id="briefStrip"></div><div class="wall"><div class="ruler" aria-hidden="true"><span>0</span><span>20</span><span>40</span><span>60 cm</span></div><div id="floor" class="floor" role="group" aria-label="六列四排的矮柜；柜门在下方"></div><div class="front"><span>▼ 柜门在这一边 · 从下往上取 ▼</span></div></div><div id="hint" class="feedback" role="status" aria-live="polite"></div><div class="handling" id="handling"></div><div id="benchArea" class="benchArea"></div><div class="station" id="station"></div></div>
 <details class="notes"><summary>操作与模型边界</summary><p>备货时点货架或柜里的物件拿起，再点目标区域的左上格；也可用鼠标拖入。只想看物件信息就点“只查看”，拿起后仍可转向、放上层或退回。键盘可用方向键选格、Enter 放置、R 旋转、Esc 取消。</p><p>每格 10 × 10 cm；尺寸按外包装向上取整。单层高 27 cm，不上下叠放。柜下有挡板，本局只能沿直线拉出；“动作拍”是交班前的操作机会，不是现实秒表。价格、停电、限时反馈和供水量都是某一晚的情景假设，不是采购报价、防灾储备标准或对网攻成因的判断。</p><p>原型启发：《Unpacking》用摆放讲家事，《Into the Breach》把下一步后果公开。本作把难度留给取用顺序，而不是隐藏灾情骰子。图形和文字为本作原创。游戏可断网运行，不读取真实钱包或联络人。双柜对照留在当前标签页；刷新会从备货台重新开始。</p></details></section>
@@ -344,6 +344,21 @@ by('floor').addEventListener('dragover',e=>{if(!drag)return;e.preventDefault();h
 by('floor').addEventListener('drop',e=>{if(!drag)return;e.preventDefault();const i=screenToCell(e.clientX,e.clientY);drag=null;if(i!==null)place(i%W,Math.floor(i/W))});
 document.addEventListener('dragend',()=>{if(drag){drag=null;sel=null;hover=null;say('已放下，不更改布置。')}});
 document.addEventListener('keydown',e=>{if(T||L||e.altKey||e.ctrlKey||e.metaKey||e.target.matches('input,textarea,select'))return;const key=e.key.toLowerCase();if(key==='r'&&S.mode==='prep'&&sel){e.preventDefault();turn();return}if(key==='escape'&&sel){clearSelection('已取消选择，位置没变。');return}if(S.mode==='end')return;let x=keycell%W,y=Math.floor(keycell/W);if(['arrowleft','arrowright','arrowup','arrowdown'].includes(key)&&(busy()||e.target.closest('#floor'))){e.preventDefault();if(key==='arrowleft')x=Math.max(0,x-1);if(key==='arrowright')x=Math.min(W-1,x+1);if(key==='arrowup')y=Math.max(0,y-1);if(key==='arrowdown')y=Math.min(H-1,y+1);hover=keycell=y*W+x;paintGhost();focusTile()}else if((key==='enter'||key===' ')&&e.target.classList.contains('tile')){e.preventDefault();const i=+e.target.dataset.cell;selectCell(i%W,Math.floor(i/W))}});
+// Only these two optional episodes bypass the first night's debrief. A standalone
+// visit is not a completed simulation and cannot unlock its replay tools.
+const entryParam=new URLSearchParams(location.search).get('case');
+let directCase=entryParam==='side'||entryParam==='relay'?entryParam:null;
+function shortExitLabel(inReceipt=false){
+ return directCase?(inReceipt?'去主夜班，从备货开始':'← 去主夜班'):(inReceipt?'回到原夜班小票':'← 回原夜班')
+}
+function closeDirectCase(){
+ directCase=null;trial=null;lastPlan=null;lastRun=null;basis=null;init();
+ const mainUrl=new URL(location.href);
+ mainUrl.searchParams.delete('case');
+ try{history.replaceState(history.state,'',mainUrl.href)}catch{location.replace(mainUrl.href);return}
+ window.scrollTo(0,0);by('mainTitle')?.focus({preventScroll:true})
+}
+
 /* An optional two-hand-off transfer challenge. It borrows the item geometry
    catalog but never writes to the regular night, money ledger, or sealed A/B. */
 const xBase=Object.freeze([
@@ -365,12 +380,13 @@ function xAt(items,x,y,skip){return items.find(o=>{if(o.id===skip||o.loc!=='shel
 function xFits(o,x,y,r){const [w,h]=shape(o.k,r);if(x<0||y<0||x+w>W||y+h>H)return false;for(let j=y;j<y+h;j++)for(let i=x;i<x+w;i++)if(xAt(T.items,i,j,o.id))return false;return true}
 function goX(el='xTitle'){const n=by(el);n?.scrollIntoView({block:'start'});n?.focus({preventScroll:true})}
 function xOpen(){
- if(S.mode!=='end'||T)return;
+ if((S.mode!=='end'&&directCase!=='side')||T||L)return;
  T={mode:'plan',items:cp(xBase),plan:null,rows:[],oldRun:null,stage:0,ap:2,id:0,r:false,placing:false,ghost:false,hover:null,cur:18,actions:[],initial:null,done:false,msg:'可先直接试旧摆法；也可先换位置。认准右侧的开口。'};
  by('regularRun').hidden=true;by('transfer').hidden=false;xRender();goX()
 }
 function xClose(){
  T=null;by('transfer').hidden=true;by('regularRun').hidden=false;
+ if(directCase==='side'){closeDirectCase();return}
  document.querySelector('[data-a=transfer]')?.focus({preventScroll:true});
  document.querySelector('[data-a=transfer]')?.scrollIntoView({block:'center'});
 }
@@ -485,12 +501,12 @@ function xBrief(){
   return '<div class="xReceipt"><span class="xKicker">'+m.t+' / 第 '+(T.stage+1)+' 幕，共两幕</span><h3>'+m.name+'</h3><p>'+m.line+'</p>'+(T.done?'<p class="xMinor">'+r.path.join(' → ')+'。已用 '+r.beats+' 拍。</p><div class="xControl">'+xButton('next',T.stage===0?'下一幕 →':'看交接记录 →','xPrimary')+'</div>':'<p class="xMinor">先点目标可看右侧阻挡。暂移物件留在凳台，下一幕也占位；不能把东西放到走道。</p><div class="xControl">'+xButton('skip','本幕没取到，记保底','xWarn')+'</div>')+'</div>'
  }
  const n=T.rows.reduce((a,r)=>a+Number(r.ok),0),oldN=T.oldRun?.reduce((a,r)=>a+Number(r.ok),0),result=n===2?'同一张小票，换一个方向。':n===1?'只交了一件。':'这次两次都没递上。';
- return '<div class="xReceipt"><span class="xKicker">TWO HANDOFFS / CASE XV</span><h3>'+result+'</h3><p><b>'+n+' / 2</b> 成功交接 · '+changed+' 件挪位'+(T.oldRun&&changed?' · 旧位实战 '+oldN+' / 2':'')+'。</p><ol class="xResults">'+T.rows.map(r=>'<li><b>'+(r.ok?'✓':'×')+' '+r.name+'</b><span>'+r.path.join(' → ')+'。用了 '+r.beats+' 拍。'+(!r.ok&&r.present.length?' 右边尚有 '+r.present.join('、')+'。':'')+(!r.ok&&r.tray?' 凳台已有 '+r.tray+'。':'')+'</span></li>').join('')+'</ol><p class="xMinor">“前排”不是固定的屏幕下边，它是物件通向唯一开口的这条路径。选一个先需要的目标，试着只腾一个位置，再打一遍。</p><div class="xControl">'+xButton('remin','保留摆法，再练一次','xPrimary')+xButton('reset','回到旧摆法')+xButton('leave','回到原夜班小票')+'</div></div>'
+ return '<div class="xReceipt"><span class="xKicker">TWO HANDOFFS / CASE XV</span><h3>'+result+'</h3><p><b>'+n+' / 2</b> 成功交接 · '+changed+' 件挪位'+(T.oldRun&&changed?' · 旧位实战 '+oldN+' / 2':'')+'。</p><ol class="xResults">'+T.rows.map(r=>'<li><b>'+(r.ok?'✓':'×')+' '+r.name+'</b><span>'+r.path.join(' → ')+'。用了 '+r.beats+' 拍。'+(!r.ok&&r.present.length?' 右边尚有 '+r.present.join('、')+'。':'')+(!r.ok&&r.tray?' 凳台已有 '+r.tray+'。':'')+'</span></li>').join('')+'</ol><p class="xMinor">“前排”不是固定的屏幕下边，它是物件通向唯一开口的这条路径。选一个先需要的目标，试着只腾一个位置，再打一遍。</p><div class="xControl">'+xButton('remin','保留摆法，再练一次','xPrimary')+xButton('reset','回到旧摆法')+xButton('leave',shortExitLabel(true))+'</div></div>'
 }
 function xRender(){
  const z=by('transfer');if(!T||!z)return;
  const lab=T.mode==='plan'?'准备｜布局可改':T.mode==='run'?(T.done?'本幕已入账':'剩 '+T.ap+' 拍'):'两次交班已记录';
- z.innerHTML='<div class="xHeader"><span class="xKicker">CASE XV / 迁移短试 · 一至两分钟</span>'+xButton('leave','← 回原夜班')+'</div><h2 id="xTitle" tabindex="-1">侧口交班</h2><p class="xIntro">家具换了，清单没换。两次短接力，检验你到底是在看路径，还是记住了哪一排往前摆。</p><div class="xShell"><section class="xDesk"><div id="xSignal" tabindex="-1" class="xSignal"><b>60 × 40 cm ／ 右侧开口</b><span>'+lab+'</span></div>'+xGrid()+xHandle()+'</section><aside class="xSide">'+xBrief()+'</aside></div><p class="xFine">情景实验：两拍不是现实秒表。这里只模拟柜内取放与柜侧的一格周转面；不占公共通道，也不能代替现实供水计划。</p>';
+ z.innerHTML='<div class="xHeader"><span class="xKicker">CASE XV / 迁移短试 · 一至两分钟</span>'+xButton('leave',shortExitLabel())+'</div><h2 id="xTitle" tabindex="-1">侧口交班</h2><p class="xIntro">家具换了，清单没换。两次短接力，检验你到底是在看路径，还是记住了哪一排往前摆。</p><div class="xShell"><section class="xDesk"><div id="xSignal" tabindex="-1" class="xSignal"><b>60 × 40 cm ／ 右侧开口</b><span>'+lab+'</span></div>'+xGrid()+xHandle()+'</section><aside class="xSide">'+xBrief()+'</aside></div><p class="xFine">情景实验：两拍不是现实秒表。这里只模拟柜内取放与柜侧的一格周转面；不占公共通道，也不能代替现实供水计划。</p>';
  xPaint()
 }
 function xAct(name){
@@ -544,12 +560,13 @@ const lButton=(a,label,cls='',rest='')=>'<button type="button" data-la="'+a+'" c
 const lTitle=()=>({invite:'19:10 · 敲门之前',visit:'19:14 · 上门取灯',home:'19:18 · 你家的柜子',end:'19:26 · 交接小票'}[L.step]);
 function lGo(id='lStatus'){const x=by(id);x?.scrollIntoView({block:'start'});x?.focus({preventScroll:true})}
 function lOpen(previous=null){
- if(S.mode!=='end'||T)return;
+ if((S.mode!=='end'&&directCase!=='relay')||T)return;
  L={step:'invite',items:cp(lKit),choice:null,loan:false,returned:false,lit:false,water:false,phone:1,reserve:1,ap:0,id:0,log:[],previous,msg:'先看看手电和水各放在哪。对门的阿闻也需要自己的办法。'};
  by('regularRun').hidden=true;by('lendArc').hidden=false;lRender();lGo('lTitle')
 }
 function lClose(){
  L=null;by('lendArc').hidden=true;by('regularRun').hidden=false;
+ if(directCase==='relay'){closeDirectCase();return}
  const n=document.querySelector('[data-a=lendArc]');n?.scrollIntoView({block:'center'});n?.focus({preventScroll:true})
 }
 function lSay(text){L.msg=text;lRender()}
@@ -651,12 +668,12 @@ function lBrief(){
  if(L.step==='home')return '<span class="loanKicker">家内 / 19:18</span><h3>这次轮到你家。</h3><p>小岑需要取那组 <b>2 L 瓶装水</b>。先照一下标签；四瓶水可以从柜子或室内凳台拿。</p>'+(L.loan?'<p>手电还没还，选择你家的备用电或手机。两份电量是分开的。</p>':'<p>手电没有出门。守住家里的照明和联络可以是一套合理的安排。</p>')+'<div class="loanButtons">'+(!L.lit?lButton('phone','用手机最后一格 · 1 拍','',!L.ap?'disabled':''):'')+lButton('later','今天这轮没拿到，改等送水')+'</div>';
  const neighbor=L.loan?'实际借到并按时归还。':L.choice==='keep'?'提前说了留用，阿闻没有空等。':'阿闻到门没拿到灯，白跑一次。';
  const compare=L.previous?'<p class="loanDiff">上一次：'+(L.previous.loan?'灯借到':'灯未借')+' · 储备电 '+L.previous.reserve+' 格 · 手机 '+L.previous.phone+' 格 · 自家 '+(L.previous.water?'取到水':'改等送水')+'。</p>':'';
- return '<span class="loanKicker">两家联络票 / 19:26</span><h3>'+(L.loan?'手电回家，账也对上了。':L.choice==='keep'?'没出借，安排也说清了。':'答应了，但柜门没配合。')+'</h3><p><b>阿闻：</b>'+neighbor+'</p><p><b>你家：</b>'+(L.water?'四瓶水到桌。':'等下一轮送水。')+' 手机 '+L.phone+' 格 · 备用电 '+L.reserve+' 格。</p>'+compare+'<ol class="loanLog">'+L.log.map(x=>'<li>'+x+'</li>').join('')+'</ol><div class="loanButtons">'+lButton('retry','同一柜，再试一遍 →','loanPrimary')+lButton('leave','回到原夜班小票')+'</div>';
+ return '<span class="loanKicker">两家联络票 / 19:26</span><h3>'+(L.loan?'手电回家，账也对上了。':L.choice==='keep'?'没出借，安排也说清了。':'答应了，但柜门没配合。')+'</h3><p><b>阿闻：</b>'+neighbor+'</p><p><b>你家：</b>'+(L.water?'四瓶水到桌。':'等下一轮送水。')+' 手机 '+L.phone+' 格 · 备用电 '+L.reserve+' 格。</p>'+compare+'<ol class="loanLog">'+L.log.map(x=>'<li>'+x+'</li>').join('')+'</ol><div class="loanButtons">'+lButton('retry','同一柜，再试一遍 →','loanPrimary')+lButton('leave',shortExitLabel(true))+'</div>';
 }
 function lRender(){
  const n=by('lendArc');if(!n||!L)return;
  const steps=[['invite','01 回应'],['visit','02 门内交接'],['home','03 自家使用'],['end','04 对账']];
- n.innerHTML='<div class="loanHeader"><span class="loanKicker">CASE XVI / 邻里短接力</span>'+lButton('leave','← 回原夜班')+'</div><h2 id="lTitle" tabindex="-1">借灯到几点</h2><p class="loanIntro">手电离开你的柜子，不代表你还多了一盏。把两家需要用它的时刻排开。</p><nav class="loanNav" aria-label="借灯时间线">'+steps.map(([key,name])=>'<span '+(key===L.step?'aria-current="step"':'')+'>'+name+'</span>').join('')+'</nav><div class="loanShell"><section class="loanDesk"><div class="loanStatus" id="lStatus" tabindex="-1"><b>'+lTitle()+'</b><span>手机 '+L.phone+' · 备用 '+L.reserve+(L.step==='visit'||L.step==='home'?' · 剩 '+L.ap+' 拍':'')+'</span></div>'+lMark()+'<p class="loanHint" role="status">'+L.msg+'</p>'+lActions()+lSpaces()+'</section><aside class="loanSlip">'+lBrief()+'</aside></div><p class="loanFine">固定情景练习：借取与挪放都在私人室内，约好当面交接；走道不作存放处。两升和电量格数只是本局给定值，不是补给标准。</p>'
+ n.innerHTML='<div class="loanHeader"><span class="loanKicker">CASE XVI / 邻里短接力</span>'+lButton('leave',shortExitLabel())+'</div><h2 id="lTitle" tabindex="-1">借灯到几点</h2><p class="loanIntro">手电离开你的柜子，不代表你还多了一盏。把两家需要用它的时刻排开。</p><nav class="loanNav" aria-label="借灯时间线">'+steps.map(([key,name])=>'<span '+(key===L.step?'aria-current="step"':'')+'>'+name+'</span>').join('')+'</nav><div class="loanShell"><section class="loanDesk"><div class="loanStatus" id="lStatus" tabindex="-1"><b>'+lTitle()+'</b><span>手机 '+L.phone+' · 备用 '+L.reserve+(L.step==='visit'||L.step==='home'?' · 剩 '+L.ap+' 拍':'')+'</span></div>'+lMark()+'<p class="loanHint" role="status">'+L.msg+'</p>'+lActions()+lSpaces()+'</section><aside class="loanSlip">'+lBrief()+'</aside></div><p class="loanFine">固定情景练习：借取与挪放都在私人室内，约好当面交接；走道不作存放处。两升和电量格数只是本局给定值，不是补给标准。</p>'
 }
 function lAct(a){
  if(a==='leave')lClose();
@@ -678,4 +695,5 @@ by('lendArc').addEventListener('click',ev=>{
 });
 
 init();
+if(directCase==='side')xOpen();else if(directCase==='relay')lOpen();
 })();</script></body></html>
