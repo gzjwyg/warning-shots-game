@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="dark"><title>窗台留一格光｜公寓 A</title>
+<style>
+*{box-sizing:border-box} :root{--bg:#191c1f;--paper:#f3e6d1;--ink:#252a2b;--muted:#adad9f;--accent:#edb16f;--line:#49504e;--mint:#96c8b2;--wall:#ab8f72;--wallHi:#cfb996;--floor:#685449;--wood:#7f5443;--woodHi:#ad805e;--sky1:#6f8a9e;--sky2:#e8b68c;--building:#566474;--room:#443c3b;--glass:#d4b89d;--sun:#ffc987;--lamp:#f9ba6e;--out:#242630}
+body{margin:0;background:var(--bg);color:#f6eddf;font:15px/1.55 system-ui,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif} button,input{font:inherit}button,a{-webkit-tap-highlight-color:transparent}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #ffe7a4;outline-offset:4px}button:disabled{cursor:default} h1,h2,h3,p{margin:0} button{color:inherit}.shell{width:min(1400px,100%);margin:auto;padding:clamp(16px,2.7vw,40px)}header{display:flex;align-items:center;justify-content:space-between;color:#cecec0;border-bottom:1px solid var(--line);padding:0 0 12px;gap:8px}.kicker,.eyebrow,.station,.num,.label,.lcd,.phase,.mono{font:600 .72rem/1.45 ui-monospace,Consolas,monospace;letter-spacing:.065em;font-variant-numeric:tabular-nums}.logo{display:inline-grid;place-items:center;background:var(--accent);color:#2a2724;width:23px;height:23px;margin-right:6px}.top-tools{display:flex;gap:8px}.chip,.ghost{border:1px solid var(--line);border-radius:5px;background:transparent;font-size:13px;padding:6px 10px}.chip[aria-pressed=true]{border-color:var(--mint);color:var(--mint)}.mast{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin:clamp(15px,2.5vw,34px) 0 15px}.mast h1{font-family:Georgia,"Songti SC","SimSun",serif;letter-spacing:.06em;line-height:1.12;font-size:clamp(30px,4.1vw,62px);font-weight:700}.mast h1 em{font-style:normal;color:var(--accent)}.mast p{margin-top:8px;color:#b7b7ab;font-size:clamp(13px,1.1vw,17px)}.phasebar{display:flex;gap:3px;align-items:center}.phase{padding:7px 11px;white-space:nowrap;color:#959b91;border-bottom:2px solid #47504f}.phase.on{color:#ffe4ad;border-color:var(--accent)}.phase.done{color:#9bbcab;border-color:#719b87}.grid{display:grid;grid-template-columns:minmax(0,1.95fr) minmax(280px,.85fr);align-items:start;gap:clamp(12px,1.5vw,22px)}.left{min-width:0}.scene-frame{background:#282d30;border:1px solid #62605b;border-radius:9px;overflow:hidden}.scene-meta,.scene-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;line-height:1.35;padding:9px 12px}.scene-meta{color:#e7d7bc;background:#333635}.scene-foot{background:#242a2b;color:#c5c4b8;min-height:36px}.scene-meta .live{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);margin-right:6px}.scene{position:relative;isolation:isolate;aspect-ratio:860 / 450;overflow:hidden;background:var(--wall)}.scene svg{width:100%;height:100%;display:block}.scene .hot{position:absolute;transform:translate(-50%,-50%);border:1px solid #f9deba;color:#fff2dd;background:#252725ee;border-radius:22px;min-width:32px;min-height:30px;line-height:1.05;padding:5px 8px;box-shadow:0 2px 6px #14181877;font-weight:700;font-size:clamp(10px,.92vw,14px);white-space:nowrap}.hot:before{content:"";display:inline-block;width:5px;height:5px;margin-right:4px;vertical-align:middle;border-radius:1px;background:var(--accent)}.hot:hover,.hot:focus-visible{background:#5b4435;z-index:2}.hot.selected{border:2px solid #ffd7a0;box-shadow:0 0 0 3px #fff1;z-index:1}.quote{margin-top:10px;border-left:3px solid var(--accent);background:#252a2a;padding:12px 15px;min-height:76px}.quote strong{display:block;color:var(--accent);font-size:12px;font-weight:700}.quote p{font-size:clamp(14px,1.25vw,18px);margin-top:3px}.side{min-width:0;background:#272d2e;border:1px solid #494e4c;border-radius:9px;padding:clamp(14px,1.5vw,22px)}.eyebrow{color:var(--accent);margin-bottom:6px}.side h2{font:700 clamp(20px,1.65vw,29px)/1.22 Georgia,"Songti SC",serif;letter-spacing:.025em}.desc,.fine{font-size:13px;color:#c0c3b6;margin:8px 0 11px}.fine{font-size:12px}.money,.readout{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;background:#171f20;border:1px solid #454d47;border-radius:5px;font-size:12px;color:#c8cec0}.money b,.readout strong{font:700 17px/1.2 ui-monospace,Consolas,monospace;color:#ffdc9b}.item{width:100%;display:flex;align-items:center;gap:9px;text-align:left;border:1px solid #4f5550;background:#313735;border-radius:6px;padding:8px 9px;margin:6px 0}.item:hover,.btn:hover,.key:hover{background:#414840}.item.active,.key.active{border-color:#eeb26f;background:#4d4434}.item .icon{touch-action:none;cursor:grab;user-select:none;font:700 14px monospace;padding:5px 6px;border:1px solid #666b5e;color:#f1c897;min-width:38px;text-align:center}.item small,.btn small{display:block;color:#bdc0b3;font-size:11px;line-height:1.4;margin-top:2px}.item b{font-size:14px}.item .tail{margin-left:auto;white-space:nowrap;color:#eed5a3;font:600 12px ui-monospace,monospace}.actions,.keys{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}.btn,.key{border:1px solid #697364;border-radius:5px;background:#35413c;padding:8px 11px;font-weight:650;line-height:1.35;font-size:13px;min-height:37px}.key{font-weight:500;font-size:12px}.btn.major{background:#efb470;border-color:#edb16f;color:#282720}.btn.major:hover{background:#ffd298}.btn.full{width:100%;text-align:left;display:flex;justify-content:space-between;align-items:center}.btn:disabled,.key:disabled{opacity:.5}.hint{color:#d5c5a4;font-size:12px;margin-top:9px}.line{height:1px;background:#444b47;margin:13px 0}.legend{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px;color:#a9b1a5;font:11px ui-monospace,monospace}.legend span{padding:4px 7px;border:1px solid #424b47;border-radius:3px}.foot{margin-top:17px;font-size:12px;color:#aeb4a8}.foot summary{cursor:pointer;width:max-content}.foot a{color:#eec48c}.foot p{margin:6px 0;max-width:85ch}.sr{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.radio{background:linear-gradient(105deg,#baaa87,#8b846e);color:#182021;border:3px solid #38423e;border-radius:10px;padding:11px;margin:9px 0;box-shadow:inset 0 0 0 1px #d3c3a7}.scale{position:relative;direction:ltr;height:36px;background:repeating-linear-gradient(90deg,#39504c 0 1px,transparent 1px 5%) 0 100% / 100% 10px no-repeat,#dbe1bd;border:2px solid #3d4741;border-radius:3px;padding:3px 6px;font:600 11px monospace;display:flex;justify-content:space-between}.needle{position:absolute;top:0;bottom:0;width:3px;background:#c35031;transform:translateX(-50%)}.rrow{display:flex;align-items:center;gap:7px;margin:8px 0 2px}.wheel{flex-shrink:0;width:56px;height:56px;border-radius:50%;border:4px solid #4c554a;box-shadow:inset 0 0 0 1px #bbb79c,2px 3px 2px #494a3d;background:repeating-conic-gradient(#414b43 0 4deg,#687061 4deg 9deg);position:relative;touch-action:none;cursor:ew-resize}.wheel:after{content:"";position:absolute;top:4px;left:calc(50% - 2px);width:4px;height:13px;background:#f6b86c;border-radius:2px}.lcd{font-size:20px;letter-spacing:.015em;font-weight:750;line-height:1.1}.device{margin-top:9px;padding:10px;border:1px solid #5a6252;background:#202b29;border-radius:5px}.device label,.radio label{display:block;font-size:12px;font-weight:650}.slider{width:100%;accent-color:var(--accent);cursor:ew-resize;min-height:30px}.radio .slider{accent-color:#634b31}.signal{font-size:12px;min-height:18px;color:#2c3c2d}.meterbar{height:7px;border-radius:3px;background:#45524a;overflow:hidden;margin-top:5px}.meterbar i{display:block;height:100%;background:#a7d5a3}.results{color:#d3d4c6;font-size:13px}.results p{padding:6px 0;border-bottom:1px solid #465047}.results b{color:#ffcd8a;display:inline-block;min-width:4.4em}.nextlead{margin:12px 0 3px;font-weight:700;font-size:14px}.coop{color:#bcdbd0}.note{color:#eccc9e}.doorpost{font:600 12px monospace;color:#f9cf9e}
+body[data-phase="night"]{--wall:#55565c;--wallHi:#73777f;--floor:#414450;--wood:#49444a;--woodHi:#69615f;--sky1:#132338;--sky2:#4f6a7f;--building:#27364b;--room:#343741;--glass:#8496a1;--sun:#9ec9dc;--lamp:#9cbfb1}body[data-phase="dawn"],body[data-phase="end"]{--wall:#b9ac93;--wallHi:#e3cfad;--floor:#766d5c;--wood:#806957;--woodHi:#bfa07b;--sky1:#80b4c5;--sky2:#ffdeb0;--building:#7f958f;--room:#605a50;--glass:#c8d7c5;--sun:#ffe7a1;--lamp:#e3ca9d}
+@media(max-width:850px){.grid{grid-template-columns:minmax(0,1.45fr) minmax(250px,1fr)}.phase{padding:5px}.shell{padding:16px}.hot:before{display:none}.scene .hot{min-height:28px}}
+@media(max-width:685px){.shell{padding:10px 11px 18px}.grid{display:flex;flex-direction:column;gap:9px}.left,.side{width:100%}.scene .hot{min-height:31px;padding:4px 7px}.mast{align-items:flex-start;gap:5px;position:relative;margin:14px 0 9px}.mast h1{font-size:30px}.mast p{font-size:12px;max-width:74vw;margin-top:5px}.phasebar{flex-wrap:wrap;justify-content:flex-end;width:80px;gap:1px}.phase{font-size:10px;padding:2px 3px}.side{padding:12px 14px}.quote{padding:8px 10px;margin-top:6px;min-height:55px}.quote p{font-size:14px}.scene-meta,.scene-foot{font-size:10px;padding:6px 8px;min-height:0}.scene .hot{font-size:10px}.phase .long{display:none}.item{padding:6px 9px}.foot{margin-top:12px}.top-tools .chip{padding:4px 7px}.mast{justify-content:space-between}}
+@media(max-width:360px){.kicker{font-size:10px}.scene .hot{font-size:9px;min-width:27px;min-height:25px;padding:3px 5px}.mast h1{font-size:26px}}
+@media(prefers-reduced-motion:no-preference){.hot.selected{animation:ring 2s infinite}.sunwash{animation:breathe 6s ease-in-out infinite alternate}@keyframes ring{50%{box-shadow:0 0 0 4px #ecd2a02c}}@keyframes breathe{to{opacity:.65}}}
+.held-ghost{position:fixed;z-index:50;pointer-events:none;padding:7px 10px;border:2px solid #eebb76;border-radius:5px;background:#272d2f;color:#ffe3ac;font-weight:700;font-size:13px;transform:translate(-50%,-130%)} #scene .hot.drop{background:#56735c;border:2px solid #f2dea0}.item.held-hand{border-color:var(--accent)} </style></head><body data-phase="prep"><main class="shell">
+<header><div class="kicker"><span class="logo">A</span>灯灭之后 <span aria-hidden="true">/</span> 公寓切片</div><div class="top-tools"><a class="chip" style="color:inherit;text-decoration:none" href="index.html">试玩大厅</a><button class="chip" id="audioBtn" aria-pressed="false">音景：关</button></div></header>
+<div class="mast"><div><h1>窗台留<em>一格光</em></h1><p>十二楼，一张要吃晚饭的桌子，一扇明早才有太阳的窗。</p></div><div class="phasebar" aria-label="进度" id="phases"></div></div>
+<div class="grid"><section class="left" aria-label="公寓剖面"><div class="scene-frame"><div class="scene-meta"><span><i class="live"></i><span id="address">柳桥里 · 12F / 1203</span></span><span id="clock" class="num"></span></div><div class="scene" id="scene"></div><div class="scene-foot"><span id="under"></span><span class="num">1203 / EAST</span></div></div><div class="quote"><strong id="voice"></strong><p id="say" role="status"></p></div><div class="legend" id="legend"></div></section><aside class="side" id="side" aria-label="物件操作"></aside></div>
+<details class="foot"><summary>制作手记 · 假设与阅读</summary><p>互动灵感：《Unpacking》的摆放即叙事；《Florence》的物件动作与关系；《This War of Mine》的公寓剖面。场景、音色、文字、器物插画均为本作创作。无需联网、无需耳机，声音线索都有文字。</p><p>这是虚构的一夜。价格是本局杂货铺的情景价；外形尺寸是本局物件的包络。停电、楼顶二次供水短时中断、联系人、广播频率和供水点均为剧情设定；不能据此认定停电是由 AI 或网攻引起。游戏的用水结算只计算这一顿，不是家庭储水标准。</p><p>小板始终放在窗内固定台面，经兼容的 USB 缓冲电源充手机。角度、遮光、玻璃和转换损耗均会改变读数。游戏中的小板、天气、接收条件和开机门槛是模型参数，不是设备说明。不要探出窗外架板、动市电或连接家用线路。</p><p>延伸阅读：<a href="https://www.ready.gov/sites/default/files/2024-08/ready.gov_power-outage_info-sheet.pdf" target="_blank" rel="noopener">Ready.gov：Power Outages</a>；<a href="https://www.energy.gov/eere/solar/solar-photovoltaic-system-design-basics" target="_blank" rel="noopener">美国能源部：光伏系统设计基础</a>。仅外链需联网。</p></details>
+</main>
+<script>
+'use strict';
+// The phase/state model owns outcomes; DOM, illustration, sound and copy are separate adapters.
+// Logical time advances on committed actions, never while the reader is reading.
+const $=id=>document.getElementById(id);
+const GOODS={
+ water:{name:'两瓶 1 升水',icon:'2 L',cost:8,size:[18,9,26],blurb:'立放；给今晚的汤和热饮留余量。'},
+ cells:{name:'两节备用 AA',icon:'AA',cost:10,size:[6,2,5],blurb:'老电池快空了；新电池足够听完整场。'},
+ lamp:{name:'已充电的夹灯',icon:'LED',cost:24,size:[14,7,5],blurb:'自己的电池，停电后能照清桌面和纸条。'}
+};
+const BAY={table:{name:'餐桌',size:[35,25,35],xy:[25,75]},drawer:{name:'抽屉',size:[21,14,7],xy:[64,57]},cab:{name:'地柜',size:[25,18,31],xy:[65,76]}};
+const STAGES=['prep','night','dawn','end'], STEPS=['黄昏','入夜','日出','回信'];
+const copy={
+ start:'“碗先别收。我回来吃晚饭，19:10 还要出门上夜班。今晚，给我留个桌角吧。” 阿岚把便条压在收音机下。',
+ startNight:'咔哒。冰箱的嗡声消失了。水龙头只咳了一声。隔壁说，明早楼下会有临时供水点。',
+ startDawn:'清晨，玻璃把第一束日光切成三段。刚下夜班的阿岚 07:05 到换乘站；要是提前收到地点，就能在近的那一站下车。你的手机昨晚已关机。',
+ endPhone:'屏幕亮了。你终于能告诉阿岚，该往哪个方向走。',
+ endPaper:'手机还是黑的。门缝里那张手写纸条，成了今晚留下的另一条路。'
+};
+const cases=[
+ {freq:934,alt:984,place:'东庭雨棚',time:'07:35',best:55,shade:[.38,1,.69],sun:'略低云隙',weather:.86},
+ {freq:976,alt:912,place:'北侧门厅',time:'07:40',best:43,shade:[1,.49,.68],sun:'清晨薄云',weather:.75},
+ {freq:1012,alt:957,place:'一层阅览角',time:'07:30',best:66,shade:[.55,.66,1],sun:'短时晴空',weather:.93}
+];
+const blank=(seed=0,prev=null)=>({p:'prep',seed:((seed%cases.length)+cases.length)%cases.length,prev,money:32,slots:{table:null,drawer:null,cab:null},held:null,selected:null,voice:'阿岚的便条 · 18:20',msg:copy.start,nightMin:0,radioLeft:1,radioOn:false,freq:900,verified:'',rumor:false,lamp:false,served:false,meal:false,misses:0,pos:0,angle:15,rounds:0,wh:0,phone:false,paper:false,ledger:[],focus:'',ending:null});
+let S=blank(),audio=false,ctx=null; const C=()=>cases[S.seed], MAX_WH=.72;
+function tell(t,by='你在房间里'){S.msg=t;S.voice=by}
+function fit(item,slot){return GOODS[item].size.every((v,i)=>v<=BAY[slot].size[i])}
+function loc(key){return Object.keys(S.slots).find(k=>S.slots[k]===key)}
+function at(id){return !!loc(id)}
+function place(slot){
+ if(S.p!=='prep')return;
+ if(!S.held){if(S.slots[slot]){S.held=S.slots[slot];tell('拿起'+GOODS[S.held].name+'。点另一处重新摆放，或在右边退订。')}else tell('这里的净空是 '+BAY[slot].size.join(' × ')+' 厘米。先从手边的试订篮拿一件。');return}
+ const id=S.held,from=loc(id),occup=S.slots[slot];
+ if(from===slot){S.held=null;tell('原样放好。');return}
+ if(occup){tell(BAY[slot].name+'已经有'+GOODS[occup].name+'。先拿走它；这里不叠放。');return}
+ if(!fit(id,slot)){tell('塞不进。'+GOODS[id].name+'的摆放包络 '+GOODS[id].size.join('×')+' 厘米，'+BAY[slot].name+'只有 '+BAY[slot].size.join('×')+' 厘米。');return}
+ if(!from&&S.money<GOODS[id].cost){tell('零钱不够。可以退回别的物件，或干脆把钱留在手里。');return}
+ if(from)S.slots[from]=null;else S.money-=GOODS[id].cost;
+ S.slots[slot]=id;S.held=null;S.selected=slot;
+ tell(id==='water'?'瓶底碰了一下木板。'+BAY[slot].name+'现在多了两升水。':GOODS[id].name+'放进了'+BAY[slot].name+'。');
+}
+function giveBack(){const id=S.held,k=loc(id);if(k){S.money+=GOODS[id].cost;S.slots[k]=null}S.held=null;tell(k?'放回试订篮，零钱已退。':'放下了，没花钱。')}
+function finishPrep(){S.held=null;S.selected=null;S.meal=!S.slots.table;S.agreed=S.meal;S.p='night';S.focus='';tell(copy.startNight+(S.agreed?' 好在刚才吃饭时，你们约过：手机断联，就看门口留言夹。':' 餐桌没摆开，你们还没有约好断联时去哪儿看纸条。'),'18:55 · 走廊的最后一盏灯熄了');S.ledger.push(S.meal?'留出了餐桌，两人吃完了热饭。':'餐桌被备品占了，阿岚把饭碗挪到膝上。')}
+function nightSlot(k){const item=S.slots[k];S.focus=k;
+ if(!item){tell(BAY[k].name+'空着。摸到熟悉的木头，不用开灯。');return}
+ if(item==='cells'){if(S.cellsUsed){tell('备用电池已经装进收音机。');return}S.cellsUsed=true;S.nightMin+=2;tell('两节新电池入槽。电量足够听完整场；19:25 前还有转播。');return}
+ if(item==='lamp'){S.lamp=!S.lamp;S.nightMin+=1;tell(S.lamp?'夹灯亮了。桌沿和门边的便条重新显出颜色。':'你关上夹灯，让房间安静下来。');return}
+ if(item==='water'){if(S.served){tell('汤罐已经分好了，这一顿没再用水。');return}S.served=true;S.nightMin+=2;tell('水瓶拧开，倒出一升。阿岚把两碗汤推到一起，柜里还剩一升。');return}
+}
+const sign=()=> '“明早 '+C().time+'，'+C().place+'。”';
+function canRadio(){return (S.cellsUsed||S.radioLeft>0)&&S.nightMin+3<=30}
+function listen(){if(S.nightMin+3>30){tell('墙上的时刻表写到 19:25。完整听完下一段已来不及，门口还有另一条核实途径。');return}if(!S.cellsUsed&&!S.radioLeft){tell('只剩电流声。可以等物业值班员的纸条，或者装上买来的备用电池。');return}
+ if(!S.cellsUsed)S.radioLeft--;S.nightMin+=3;
+ if(Math.abs(S.freq-C().freq)<=2){S.verified='radio';tell('叮、叮。'+sign()+' 你把正式播报抄在了门边。','电池收音机 · 已核实');}
+ else if(Math.abs(S.freq-C().alt)<=3){S.rumor=true;tell('“我听说是西门……”后半句淹在沙声里。不是墙上便签标的应急广播。','未经核实 · 邻区转述');}
+ else{S.misses++;tell('只截下半句歌，后面是沙声。比一下墙上便签的频点；旧电池的余量不是无限的。','电池收音机 · 失谐');}}
+function door(){S.focus='door';if(!S.verified){S.nightMin+=S.lamp?8:12;S.verified='door';tell('物业值班员陪邻居走到你门口。你看清盖章和日期：'+sign()+' 纸条留在门边。','门口 · 现场通知')}else tell('你把已经核实的时间和地点抄清楚：'+sign(),'门口 · 纸条')}
+function dawn(){S.p='dawn';S.focus='panel';S.nightRadio=S.verified;tell(copy.startDawn,'06:50 · 东窗见光');S.ledger.push(S.verified?(S.verified==='radio'?'广播':'门口纸条')+'核实了供水点。':'睡前并没核实供水点。')}
+function watts(){return Math.round(10*C().weather*.70*C().shade[S.pos]*Math.max(0,Math.cos((S.angle-C().best)*Math.PI/180))*10)/10}
+function charge(){if(S.rounds>=2)return;const w=watts(),gain=w/6*.82;S.wh+=gain;S.rounds++;S.lastW=w;S.ledger.push('第'+S.rounds+'段充电：'+w.toFixed(1)+' W，存入 '+gain.toFixed(2)+' Wh。');tell('十分钟过去。功率计读 '+w.toFixed(1)+' W，缓冲电源向手机实际送入约 '+gain.toFixed(2)+' Wh。'+(S.wh+1e-7>=MAX_WH?'开机指示亮了。':'开机指示仍然暗着。'),'窗台 · '+C().sun)}
+function summary(path){
+ const phone=path==='phone'&&S.wh+1e-7>=MAX_WH,paper=path==='paper',known=!!S.verified,timely=phone&&S.rounds<=1;
+ let title,text;
+ if(phone&&known){title=timely?'正好赶上那一站':'两个人，同一扇门';text='你发出「'+C().time+'，'+C().place+'」。'+(timely?'07:00。阿岚在换乘站看见了消息，从靠近供水点的出口下车。':'07:10。阿岚已经坐过一站，但地点是准的，你们最终在标牌下碰了头。')}
+ else if(phone){title='有声音，没地址';text='手机亮了。你没拿转述当准信，只说“还不知道在哪”。阿岚回了一个好。'}
+ else if(paper&&known&&S.agreed){title='一张纸也能抵达';text='回家取杯子时，阿岚按昨晚的约定翻开门夹。纸上有确切地点。虽然多走一程，却没错过。'}
+ else if(paper&&known){title='写对了，没送到';text='地点、时间都抄对了。你把纸条放进门夹，却没和阿岚约过这个地方。到结算时，还不知道她是否看到了。'}
+ else{title='走廊里错过的脚步';text='你没有留下核实过的地点。阿岚决定先在家门口等；楼下的消息晚一些才能对上。'}
+ return {title,text,phone,paper,known,timely,agreed:!!S.agreed,route:path,money:S.money,meal:S.meal,served:S.served,wh:S.wh,night:S.nightMin,verified:S.verified}
+}
+function finish(path){if(path==='phone'&&S.wh+1e-7<MAX_WH)return;S.ending=summary(path);S.p='end';tell(S.ending.text,'07:15 · 回信');}
+function sceneArt(){
+ const isNight=S.p==='night',isDawn=S.p==='dawn'||S.p==='end',pre=S.p==='prep';
+ let city='';
+ const towers=[[0,103,30],[25,78,32],[53,119,39],[87,90,34],[113,114,24],[132,72,27],[155,99,38],[188,121,32],[211,84,31],[235,111,34],[265,68,28],[293,88,30]];
+ for(const [x,y,w] of towers){city+='<path d="M'+x+' 165V'+y+'h'+w+'V165z" fill="var(--building)"/>';for(let yy=y+6;yy<160;yy+=10)for(let xx=x+4;xx<x+w-3;xx+=8){const lit=(xx*3+yy*5)%17<4;city+='<rect x="'+xx+'" y="'+yy+'" width="3.2" height="4" fill="'+(isNight?(lit?'#d6ab76':'#33485a'):(lit?'#d6b29a':'#718793'))+'" opacity=".87"/>'}}
+ const shape=(id,x,y,scale=1)=>'<use href="#art-'+id+'" transform="translate('+x+' '+y+') scale('+scale+')"/>';
+ const prop=(slot,x,y,k)=>S.slots[slot]?shape(S.slots[slot],x,y,k||1):'';
+ const beam=isDawn?'<path class="sunwash" d="M79 183L129 178 459 345 387 345z M171 184l68 -11 328 171 -92 0z" fill="#ffdd9a" opacity=".27"/>':pre?'<path d="M74 183l148 0 159 154 -205 0z" fill="#fbc28b" opacity=".12"/>':'';
+ const glow=isNight&&S.lamp?'<ellipse cx="425" cy="274" rx="212" ry="116" fill="url(#glow)"/>':'';
+ const streetlight=pre?'<circle cx="260" cy="75" r="12" fill="#ffe3aa" opacity=".9"/>':isDawn?'<circle cx="94" cy="78" r="12" fill="#fff1ba"/>':'<path d="M220 37a10 10 0 1 0 12 13 11 11 0 0 1-12-13z" fill="#d9dbca"/>';
+ let panelX=72+S.pos*70, py=238, ang=isDawn?-S.angle:-11;
+ return '<svg viewBox="0 0 860 450" role="img" aria-label="东向公寓剖面；窗、餐桌、收音机、抽屉、地柜、家门在各自的位置。">'+
+ '<defs><linearGradient id="wall" x2=".15" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="var(--wallHi)"/><stop offset="1" stop-color="var(--wall)"/></linearGradient><linearGradient id="sky" x2="0" y2="1"><stop stop-color="var(--sky1)"/><stop offset="1" stop-color="var(--sky2)"/></linearGradient><linearGradient id="grain" x2="0" y2="1"><stop stop-color="var(--woodHi)"/><stop offset="1" stop-color="var(--wood)"/></linearGradient><radialGradient id="glow"><stop stop-color="#fff1b8" stop-opacity=".62"/><stop offset="1" stop-color="#f3c169" stop-opacity="0"/></radialGradient><pattern id="floorlines" width="56" height="21" patternUnits="userSpaceOnUse" patternTransform="skewX(-35)"><path d="M0 0h56m-27 0v21" stroke="#332d2a" opacity=".44" fill="none" stroke-width="2"/></pattern><pattern id="weave" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 1h7M1 0v7" stroke="#e1bd96" opacity=".22"/></pattern><pattern id="mesh" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 0l8 8M8 0L0 8" stroke="#55595a" opacity=".33" fill="none"/></pattern><clipPath id="pane"><rect x="0" y="0" width="306" height="166"/></clipPath>'+
+ '<g id="art-water" stroke="#42585b" stroke-width="1.3"><g fill="#accac3"><path d="M1-1v-16q0-4 4-6v-4h6v4q4 2 4 6v16z"/><path d="M17-1v-16q0-4 4-6v-4h6v4q4 2 4 6v16z"/></g><g fill="#5c8887"><rect x="1" y="-14" width="14" height="7"/><rect x="17" y="-14" width="14" height="7"/></g><path d="M5-29h6m10 0h6" stroke="#ece3c5" stroke-width="4"/></g>'+
+ '<g id="art-cells"><rect x="0" y="-14" width="27" height="14" rx="2" fill="#dab868" stroke="#5e5445"/><path d="M3-11h21v3H3z" fill="#816847"/><path d="M5-6h7m3 0h7" stroke="#e6d5a4"/></g>'+
+ '<g id="art-lamp" stroke="#484644" stroke-width="2"><path d="M0-2h16l4-3H4z" fill="#667365"/><path d="M6-4l7-10m0 0l10 1" fill="none"/><path d="M20-16l11 2-3 5-12-2z" fill="#e7c99a"/></g></defs>'+
+ '<rect width="860" height="450" fill="var(--room)"/><path d="M10 8H850v340H10z" fill="url(#wall)"/><path d="M10 335h840v108H10z" fill="var(--floor)"/><path d="M10 335h840v108H10z" fill="url(#floorlines)"/><path d="M10 332h840v8H10z" fill="#584d47"/>'+
+ '<path d="M12 9h837v11H12zM12 9h10v323H12zM835 9h11v324h-11z" fill="var(--room)" opacity=".86"/><path d="M26 23h801M26 27h801" stroke="#dfc7a7" opacity=".34"/>'+
+ '<g transform="translate(38 51)"><rect x="-6" y="-6" width="319" height="178" fill="#655a52"/><g clip-path="url(#pane)"><rect width="306" height="166" fill="url(#sky)"/>'+streetlight+
+ '<path d="M-10 120Q20 110 47 116T104 107t60 4 72-10 90 9v62H-10" fill="var(--building)" opacity=".55"/>'+city+
+ '<path d="M0 145q70-2 125-13 108-16 186-39m-311 59q85-3 133-14 90-8 176-40" stroke="#465563" stroke-width=".8" fill="none"/>'+
+ '<path d="M3 0l28 0-31 58zM215 0h18l-88 166h-18z" fill="#ffecc6" opacity=".12"/><rect x="248" width="58" height="166" fill="url(#mesh)"/></g><path d="M153 0v166M0 119h306" stroke="var(--glass)" stroke-width="5"/><path d="M153 0v166M0 119h306" stroke="#504e4f" stroke-width="1"/>'+
+ '<path d="M-8-14h321" stroke="#564b44" stroke-width="4"/><g fill="var(--woodHi)" stroke="#65554e" stroke-width="1.2"><path d="M-3-10h33L16 61l6 112h-28z"/><path d="M282-10h26v184h-12l-8-100z"/></g><path d="M2-3l3 59m8-60-2 55m287-55-2 62" stroke="#c4a27f" opacity=".7"/><path d="M-8 169h322v8H-8z" fill="url(#grain)" stroke="#4f4946" stroke-width="2"/></g>'+
+ beam+'<g transform="translate(358 96)"><path d="M0 0l18-8 18 8" stroke="#696258" fill="none"/><rect width="57" height="66" fill="var(--room)"/><rect x="4" y="4" width="49" height="57" fill="#c6b498"/><rect x="8" y="9" width="41" height="41" fill="#98aaa3"/><path d="M8 45l13-15 8 7 10-18 10 23v8H8z" fill="#687a71"/><circle cx="18" cy="20" r="4" fill="#ddc8a1"/></g>'+
+ '<g transform="translate(477 18)"><path d="M0 0v58" stroke="#514b42" stroke-width="2.3"/><path d="M-5 55h10v5h-10zM-25 77q5-18 25-20 21 2 25 20z" fill="var(--wood)" stroke="#534f47"/><ellipse cy="77" rx="24" ry="3" fill="var(--lamp)"/></g>'+
+ '<g transform="translate(615 117) rotate(-3)"><rect x="-3" y="-4" width="52" height="62" fill="#8e765f"/><rect width="46" height="54" fill="'+(isNight&&!S.lamp?'#b4a68c':'#efdbad')+'"/><path d="M8 22h28m-28 7h22m-22 16h26" stroke="#88755c" stroke-width="2"/><text x="6" y="14" font-size="9" fill="#594b3a" font-family="monospace">FM '+(C().freq/10).toFixed(1)+'</text><circle cx="22" cy="2" r="3" fill="#a15546"/></g>'+
+ '<g transform="translate(700 78)"><path d="M-6-6h123v268H-6z" fill="#6b6056"/><rect width="111" height="257" fill="url(#grain)"/><rect x="7" y="8" width="97" height="237" fill="none" stroke="var(--room)" stroke-width="2"/><path d="M55 3v248" stroke="var(--wood)" opacity=".65"/><text x="55" y="41" text-anchor="middle" fill="#e0c8aa" font-size="14" font-family="monospace">1203</text><circle cx="55" cy="65" r="3" fill="#514a43"/><rect x="80" y="130" width="11" height="28" rx="2" fill="#52605b"/><path d="M85 136h-15" stroke="#c7ad88" stroke-width="4"/><path d="M17 190h29v20H17z" fill="#d4bc92" stroke="#7d6a56"/><path d="M17 191l14 9 15-9" fill="none" stroke="#957957"/></g>'+
+ '<g transform="translate(403 228)"><rect x="4" y="4" width="207" height="112" rx="2" fill="url(#grain)" stroke="var(--room)" stroke-width="3"/><path d="M0 0h215v9H0z" fill="var(--woodHi)" stroke="var(--room)" stroke-width="2"/><rect x="14" y="16" width="188" height="31" rx="2" fill="#645c53" stroke="var(--room)" stroke-width="2"/><path d="M14 39h188v8H14z" fill="var(--woodHi)"/><rect x="14" y="54" width="188" height="53" fill="#534d45" stroke="var(--room)" stroke-width="2"/><rect x="18" y="56" width="64" height="48" fill="var(--wood)" stroke="#5a4e43"/><path d="M71 68v18" stroke="#c5ad87" stroke-width="3"/><path d="M113 81l22-4 6 25h-26z" fill="#7a8274" opacity=".7"/><path d="M115 100h21" stroke="#605e56"/>'+prop('drawer',39,40,.83)+prop('cab',143,102,1.35)+'<path d="M10 117v9m188-9v9" stroke="var(--room)" stroke-width="6"/></g>'+
+ '<g transform="translate(430 196)"><path d="M76 3l38-43" stroke="#b1ab9b" stroke-width="2"/><rect width="83" height="32" rx="3" fill="#63756b" stroke="#384842" stroke-width="2"/><path d="M6 5h39v22H6z" fill="#495851"/><path d="M8 9h34m-34 4h34m-34 4h34m-34 4h34" stroke="#7e8a78"/><rect x="50" y="6" width="26" height="7" fill="#d0c39e"/><circle cx="57" cy="23" r="6" fill="#343d38" stroke="#9e9a84"/><circle cx="72" cy="23" r="4" fill="#414a40" stroke="#a6a18d"/></g>'+
+ '<g transform="translate(569 212)"><path d="M0-7l2 20h15l3-20z" fill="'+(isNight?'#8b7461':'#b7775c')+'"/><g fill="#647c68"><path d="M9-6q-19-17-11-22 13 2 13 21-2-22 7-27 8 8-6 28 14-16 20-10-5 10-20 11z"/></g></g>'+
+ '<g transform="translate(45 371)"><path d="M24 0h310l54 30H0z" fill="#98795e" stroke="#514c45" stroke-width="2"/><path d="M24 0h310l54 30H0z" fill="url(#weave)"/><path d="M22 6h306l22 15H11" fill="none" stroke="#ceb191" stroke-width="1.5"/></g>'+
+ '<g transform="translate(65 252)"><path d="M0 12l10 1 11 86h-7z M41 63h9l-2 42h-6z M-3 61h50v10H-1z" fill="var(--wood)" stroke="var(--room)" stroke-width="2"/><path d="M0 10l41-5 2 42-40 6z" fill="url(#grain)" stroke="var(--room)" stroke-width="2"/></g>'+
+ '<g transform="translate(99 282)"><path d="M2 0h212l28 17-235 3z" fill="var(--woodHi)" stroke="var(--room)" stroke-width="2.5"/><path d="M7 20l235-3v7L9 28z" fill="var(--wood)"/><path d="M13 24v81h8l6-82m186 0 4 75h8V20" fill="var(--wood)" stroke="var(--room)" stroke-width="2"/><path d="M43 1l94-1 21 9-94 4z" fill="#d0b899" opacity=".65"/><ellipse cx="61" cy="3" rx="15" ry="4" fill="#6e6f62"/><path d="M47 2q4 12 14 12 12 0 15-12z" fill="#b4b7a1" stroke="#686c5f"/><path d="M52 2l17-9" stroke="#725948" stroke-width="1.8"/>'+prop('table',145,3,1.24)+(S.p!=='prep'&&S.meal?'<ellipse cx="162" cy="6" rx="15" ry="4" fill="#71817c"/><path d="M148 5q5 11 14 11 9 0 14-11z" fill="#a3b7ac" stroke="#626b61"/>':'')+'</g>'+
+ '<g transform="translate(323 307)"><path d="M0 0l33-3 8 13-36 5zM4 13v43m31-48 2 44" fill="var(--woodHi)" stroke="var(--room)" stroke-width="4"/><path d="M32-5v-41l8-1v56" fill="var(--wood)" stroke="var(--room)" stroke-width="2"/></g>'+
+ '<g transform="translate(37 219)"><path d="M2 5l3 12h16l3-12z" fill="#b38b64" stroke="#65574d"/><path d="M14 5q-13-2-8-16 8 6 9 14-1-15 5-21 5 10-4 23" fill="#658568"/></g>'+
+ '<path d="M48 238h278v5H48zM55 243l12 10v-10m230 0 11 9v-9" fill="var(--woodHi)" stroke="var(--room)"/><g transform="translate('+panelX+' '+py+')"><path d="M-5 0h81" stroke="#554f44" stroke-width="4"/><g id="svgPanel" transform="rotate('+ang+')"><rect y="-9" width="68" height="11" fill="#516c78" stroke="#3d4a4b" stroke-width="2"/><path d="M11-9v11M23-9v11M35-9v11M47-9v11M59-9v11" stroke="#c5c9ab" stroke-width="1"/></g><path d="M0 0q-4 10 28 9h27" fill="none" stroke="#535b54"/><rect x="53" y="4" width="19" height="8" rx="2" fill="#5e655a"/></g>'+
+ '<path d="M639 331q17-17 27-9l4-9 5 9 5-6 1 11 5 3q-3 12-20 9-12 5-24 0-12-1-18-6 5 1 15-2z" fill="'+(isNight?'#33393d':'#595349')+'"/>'+
+ glow+'<path d="M4 4h852v442H4z" fill="none" stroke="var(--room)" stroke-width="8"/>'+
+ (isNight?'<rect x="9" y="8" width="842" height="432" pointer-events="none" fill="#112435" opacity="'+(S.lamp?'.10':'.23')+'"/>':'')+
+ '</svg>';
+}
+const btn=(label,id,extra='',attrs='')=>'<button type="button" data-act="'+id+'" class="btn '+extra+'" '+attrs+'>'+label+'</button>';
+const key=(label,id,active=false)=>'<button type="button" data-act="'+id+'" class="key'+(active?' active':'')+'">'+label+'</button>';
+const head=(tag,title,desc)=>'<div class="eyebrow">'+tag+'</div><h2>'+title+'</h2><p class="desc">'+desc+'</p>';
+const hotspot=(name,id,x,y,sel=false)=>'<button type="button" class="hot'+(sel?' selected':'')+'" style="left:'+x+'%;top:'+y+'%" data-act="'+id+'">'+name+'</button>';
+function hm(base,min){const a=base+min;return Math.floor(a/60).toString().padStart(2,'0')+':'+(a%60).toString().padStart(2,'0')}
+function prepPanel(){
+ let html=head('01 / 便利店的试订篮','把东西放进家里','先拿起一件，再点图里的家具，或把物件左端的标签拖过去。放好才付钱。一个净空位放一件；入夜前可以退订。');
+ html+='<div class="money"><span>这晚可用的零钱</span><b>¥'+S.money+' / 32</b></div>';
+ for(const [id,g] of Object.entries(GOODS)){const l=loc(id);html+='<button class="item'+(S.held===id?' active':'')+'" data-act="pick:'+id+'" aria-pressed="'+(S.held===id)+'"><span class="icon">'+g.icon+'</span><span><b>'+g.name+'</b><small>'+g.blurb+'</small></span><span class="tail">'+(S.held===id?'手中':l?BAY[l].name:'¥'+g.cost)+'</span></button>'}
+ if(S.held){let g=GOODS[S.held];html+='<div class="device"><b>'+g.name+' · '+g.size.join('×')+' cm</b><div class="hint">立放／原包装。点击图中位置；也可用下面三个位置键。</div><div class="keys">'+Object.keys(BAY).map(k=>key(BAY[k].name,'bay:'+k)).join('')+'</div><div class="actions">'+key(loc(S.held)?'放回试订篮':'暂不拿','back')+'</div></div>'}
+ else html+='<div class="hint">明早的早点摊预计只收现金，两份 ¥8。餐桌留空，吃饭时能顺便约好无电时的联络点。</div>';
+ return html+'<div class="line"></div>'+btn('收起试订篮，吃晚饭 <span>→</span>','black','major full');
+}
+function rquality(){let official=Math.abs(S.freq-C().freq),other=Math.abs(S.freq-C().alt);return official<=2?'双音清晰 · 有固定台呼':other<=3?'听见人声 · 台呼不清':Math.min(official,other)<11?'断续的人声': '……沙沙……'}
+function radioPanel(){
+ return '<div class="radio"><label for="tuner">FM / 调频窗</label><div class="scale" aria-hidden="true"><span>88</span><span>93</span><span>98</span><span>103</span><span>108</span><i class="needle" id="needle"></i></div><div class="rrow"><div class="wheel" id="wheel" aria-hidden="true"></div><div><div class="lcd"><span id="freqval"></span> <small>MHz</small></div><div class="signal" id="rquality"></div></div></div><input class="slider" type="range" id="tuner" min="880" max="1080" value="'+S.freq+'" step="1" aria-label="收音机频率，单位兆赫"><div style="font-size:11px">左右拖旋钮、滑动刻度，或用方向键微调。</div></div><div class="actions">'+btn(canRadio()?'听完这一段（3 分钟）':S.nightMin+3>30?'本场转播已收尾':'旧电池没电了','listen','major',canRadio()?'':'disabled')+'</div><div class="hint">墙上便签写着：社区应急转播 FM '+(C().freq/10).toFixed(1)+'。本场转播 19:25 结束；'+(S.cellsUsed?'新电池够整场。':S.radioLeft?'老电池约够听一段。':'老电池已空。')+' 频点为虚构。</div>';
+}
+function nightPanel(){
+ let h=head('02 / 住户的夜班',S.focus==='radio'?'旋钮后面是谁？':'同一间屋，灯灭了','先尝试核实明早供水点；去门口收物业纸条也是一条路。再决定要不要翻出买的东西。');
+ h+='<div class="money"><span>门边的已核实便条</span><b style="font-size:13px">'+(S.verified?C().time+' '+C().place:'还空着')+'</b></div>';
+ if(S.focus==='radio')h+=radioPanel();else h+='<div class="actions">'+btn('伸手拿旧收音机','radio','major')+btn(S.verified?'看看门边纸条':'等物业值班员送纸条','door')+'</div>';
+ if(S.focus==='radio'&&!S.verified)h+='<div class="actions">'+key('不用无线电，等纸条','door')+'</div>';
+ if(Object.values(S.slots).some(Boolean)){h+='<p class="hint">点屋里的家具取用物件：'+Object.keys(S.slots).filter(k=>S.slots[k]).map(k=>BAY[k].name+'有'+GOODS[S.slots[k]].name).join('；')+'。</p>'}
+ h+='<div class="device"><b>阿岚 · 19:10 出门</b><div class="hint">'+(S.agreed?'已经约好：断联就看家门的留言夹。':S.nightMin<=10?'你们还没约好无电时的联络点。可以花 5 分钟演示门夹。':'她已要出门，没来得及一起试留言夹。')+'</div>'+(!S.agreed&&S.nightMin<=10?'<div class="actions">'+key('一起试一次门夹（5 分钟）','meet')+'</div>':'')+'</div>';
+ h+='<div class="line"></div>'+btn('合上夜班簿，等日出 <span>→</span>','sunrise','full');
+ return h;
+}
+function dawnPanel(){
+ const names=['靠框','中间','窗右侧'];let h=head('03 / 两个十分钟','跟着影子挪一格','阿岚 07:05 到换乘站。小板接着缓冲电源；挪位置、转倾角，先看功率，再押上十分钟。');
+ h+='<div class="money"><span>手机已收到 / 本机开机余量</span><b>'+S.wh.toFixed(2)+' / '+MAX_WH.toFixed(2)+' Wh</b></div><div class="device"><b>窗内固定台面</b><div class="keys">'+names.map((v,i)=>key(v,'pos:'+i,S.pos===i)).join('')+'</div><label for="tilt" style="margin-top:8px">板面离水平面 <b id="deg"></b></label><input class="slider" id="tilt" type="range" min="0" max="85" step="1" value="'+S.angle+'"><div class="readout"><span>面板 USB 端实测</span><strong id="watt"></strong></div><div class="meterbar"><i id="bar"></i></div><div class="actions">'+btn(S.rounds<2?'按这个姿势充 10 分钟':'两个时段已过','charge','major',S.rounds<2?'':'disabled')+'</div></div><div class="hint">还剩 '+(2-S.rounds)+' 段。板留在窗内，不用探身。Wh 是送入电池的能量，W 是这一刻的功率。</div><div class="line"></div><div class="actions">'+btn('开机给阿岚发消息','phone',S.wh>=MAX_WH?'major':'',S.wh+1e-7<MAX_WH?'disabled':'')+btn(S.agreed?'改用约好的门夹留言':'手机之外：在门夹留言','paper')+'</div>';
+ return h;
+}
+function endPanel(){const e=S.ending,p=S.prev;let h=head('04 / 今晨结算',e.title,'一户人的清晨，不是一个生存分数。看看究竟是哪件事改变了这封回信。');h+='<div class="results"><p><b>相约</b>'+(e.known?(e.verified==='radio'?'调频广播':'值班员纸条')+'核实时间和地点。':'没有核实地点，转述没被当作事实。')+'</p><p><b>联系</b>'+(e.phone?'手机送达。':'门夹留下了手写便条。')+' 手机实际收到 '+e.wh.toFixed(2)+' Wh。</p><p><b>餐桌</b>'+(e.meal?'桌面空着，两人坐下吃饭。':'桌面让给物资，阿岚挪到椅边吃。')+'</p><p><b>一顿热汤</b>'+(e.served?'用掉 1 L，余下 1 L。':at('water')?'水买了但没取用；两瓶仍在原处。':'没有另取瓶装水，晚饭没能再添汤。')+'</p><p><b>零钱</b>留下 ¥'+e.money+'。'+(e.money>=8?'若早点摊仍只收现，够买两份。':'不到两份早点钱，可回家吃。')+'夜里核实／找物用了 '+e.night+' 个情景分钟。</p></div>';
+ if(p)h+='<p class="hint">同一个夜晚，上次是「'+p.title+'」；这次'+(p.title===e.title?'走回了同一封信':'改写了回信')+'。手机能量差 '+(e.wh-p.wh>=0?'+':'')+(e.wh-p.wh).toFixed(2)+' Wh。</p>';
+ h+='<p class="nextlead">再赌一次？</p><p class="hint">保留同一片云，只改一次摆放或挪板位置，看后果有没有变。</p><div class="actions">'+btn('同一夜，重新摆','replay','major')+btn('换一个早晨','new')+'</div>';
+ return h;
+}
+function tune(sync=true){const el=$('tuner');if(!el)return;el.value=S.freq;$('freqval').textContent=(S.freq/10).toFixed(1);$('needle').style.left=(S.freq-880)/2+'%';$('wheel').style.transform='rotate('+((S.freq-880)*1.5-145)+'deg)';$('rquality').textContent=rquality();el.setAttribute('aria-valuetext',(S.freq/10).toFixed(1)+' 兆赫，'+rquality());if(sync)beep('tick')}
+function panelUpdate(){if(!$('tilt'))return;$('deg').textContent=S.angle+'°';$('watt').textContent=watts().toFixed(1)+' W';$('bar').style.width=Math.min(100,watts()*12)+'%';$('svgPanel').setAttribute('transform','rotate('+(-S.angle)+')');$('tilt').setAttribute('aria-valuetext',S.angle+' 度，'+watts()+' 瓦')}
+function render(){
+ document.body.dataset.phase=S.p;const i=STAGES.indexOf(S.p);$('phases').innerHTML=STEPS.map((s,n)=>'<span class="phase '+(n===i?'on':n<i?'done':'')+'" '+(n===i?'aria-current="step"':'')+'><span class="long">0'+(n+1)+' </span>'+s+'</span>').join('');
+ $('voice').textContent=S.voice;$('say').textContent=S.msg;
+ $('clock').textContent=S.p==='prep'?'18:20 · 供电中':S.p==='night'?hm(18*60+55,S.nightMin)+' · 停电':S.p==='dawn'?hm(6*60+50,S.rounds*10)+' · 日出':'07:15 · 留言夹';
+ $('under').textContent=S.p==='prep'?(S.held?'手里：'+GOODS[S.held].name+'，点家具试放。':'东向窗 · 点带标记的物件'):(S.p==='night'?(S.lamp?'夹灯下能看清器物。':'应急天光 · 家具还在原处'):(S.p==='dawn'?C().sun+' · 同一扇窗，三条不一样的影子':'天亮了，房间还在。'));
+ let art=sceneArt(),hot='';
+ if(S.p==='prep'||S.p==='night'){
+ for(const [k,s] of Object.entries(BAY)){let label=s.name;if(S.p==='prep'&&S.held&&fit(S.held,k)&&!S.slots[k])label='＋'+label;hot+=hotspot(label,'bay:'+k,s.xy[0],s.xy[1],S.selected===k||S.focus===k)}
+ if(S.p==='night')hot+=hotspot('收音机','radio',53,44,S.focus==='radio')+hotspot('家门','door',89,47,S.focus==='door');
+ }else if(S.p==='dawn')hot=hotspot('靠框','pos:0',11,49,S.pos===0)+hotspot('中间','pos:1',20,46,S.pos===1)+hotspot('窗右侧','pos:2',30,48,S.pos===2);
+ $('scene').innerHTML=art+hot;
+ $('side').innerHTML=({prep:prepPanel,night:nightPanel,dawn:dawnPanel,end:endPanel})[S.p]();
+ $('legend').innerHTML=(S.p==='prep'?['2 位住户','单格不堆叠','晴雨本局固定']:S.p==='night'?[S.verified?'地点已核实':'地点待核实',S.cellsUsed?'电池已换':'老电池',S.lamp?'夹灯已开':'窗外余光']:[C().sun,'10 W 标称板','窗内 / 非市电']).map(s=>'<span>'+s+'</span>').join('');
+ if(S.focus==='radio'&&S.p==='night')tune(false);if(S.p==='dawn')panelUpdate()
+}
+function beep(which){
+ try{if(!audio||!ctx)return;if(ctx.state==='suspended')ctx.resume().catch(()=>{});const t=ctx.currentTime,o=ctx.createOscillator(),g=ctx.createGain();const f=which==='radio'?523:which==='light'?196:which==='tick'?206:350,d=which==='tick'?.035:.14;o.type=which==='tick'?'triangle':'sine';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*1.12,t+d);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(which==='tick'?.012:.038,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+d+.02);o.connect(g).connect(ctx.destination);o.start();o.stop(t+d+.04)}catch{}
+}
+let bed=null;
+function soundBed(){
+ if(!audio||!ctx)return;
+ try{if(bed){bed.stop();bed=null}const master=ctx.createGain();master.gain.value=.008;master.connect(ctx.destination);
+ // Almost inaudible city/refrigerator hum; at blackout it really cuts out.
+ if(S.p==='prep'){const o=ctx.createOscillator();o.type='sine';o.frequency.value=71;o.connect(master);o.start();bed={stop(){o.stop();master.disconnect()}}}
+ else if(S.p==='dawn'){const o=ctx.createOscillator(),l=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=604;l.frequency.value=.18;g.gain.value=.003;l.connect(g);g.connect(master.gain);o.connect(master);o.start();l.start();bed={stop(){o.stop();l.stop();master.disconnect()}}}else master.disconnect();
+ }catch{}
+}
+let carry=null,suppressClick=false;
+function nearBay(x,y){
+ const r=$('scene').getBoundingClientRect();if(x<r.left||x>r.right||y<r.top||y>r.bottom)return null;
+ const px=100*(x-r.left)/r.width,py=100*(y-r.top)/r.height;
+ if(px>6&&px<41&&py>=60&&py<93)return 'table';
+ if(px>46&&px<74&&py>=48&&py<64)return 'drawer';
+ if(px>46&&px<75&&py>=64&&py<86)return 'cab';
+ return null;
+}
+document.addEventListener('pointerdown',ev=>{const hit=ev.target.closest('[data-act^="pick:"] .icon');if(!hit||S.p!=='prep')return;
+ const card=hit.closest('[data-act]');carry={id:card.dataset.act.split(':')[1],x:ev.clientX,y:ev.clientY,ptr:ev.pointerId,el:hit,active:false,ghost:null};
+ hit.setPointerCapture(ev.pointerId);
+});
+document.addEventListener('pointermove',ev=>{if(!carry||ev.pointerId!==carry.ptr)return;
+ const dx=ev.clientX-carry.x,dy=ev.clientY-carry.y;
+ if(!carry.active&&Math.hypot(dx,dy)>5){carry.active=true;carry.ghost=document.createElement('span');carry.ghost.className='held-ghost';carry.ghost.textContent=GOODS[carry.id].name;document.body.appendChild(carry.ghost)}
+ if(carry.active){carry.ghost.style.left=ev.clientX+'px';carry.ghost.style.top=ev.clientY+'px';
+ const k=nearBay(ev.clientX,ev.clientY);document.querySelectorAll('#scene .hot').forEach(h=>h.classList.toggle('drop',h.dataset.act==='bay:'+k))}
+});
+function endCarry(ev){if(!carry||ev.pointerId!==carry.ptr)return;const c=carry;carry=null;
+ if(!c.active)return;c.ghost.remove();suppressClick=true;setTimeout(()=>suppressClick=false,0);
+ if(ev.type==='pointercancel'){render();return}const target=nearBay(ev.clientX,ev.clientY);S.held=c.id;
+ if(target){place(target);beep('act')}else tell('还在手里。点图里的餐桌、抽屉或地柜试放。');render();
+}
+document.addEventListener('pointerup',endCarry);document.addEventListener('pointercancel',endCarry);
+let drag=null;
+document.addEventListener('pointerdown',e=>{if(e.target.id==='wheel'){e.preventDefault();e.target.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY,v:S.freq}}});
+document.addEventListener('pointermove',e=>{if(drag){S.freq=Math.max(880,Math.min(1080,Math.round(drag.v+((e.clientX-drag.x)-(e.clientY-drag.y))*.9)));tune()}});
+document.addEventListener('pointerup',()=>drag=null);document.addEventListener('pointercancel',()=>drag=null);
+document.addEventListener('input',e=>{if(e.target.id==='tuner'){S.freq=Number(e.target.value);tune()}if(e.target.id==='tilt'){S.angle=Number(e.target.value);panelUpdate()}});
+function act(a){
+ const [cmd,id]=a.split(':');const p=S.p;
+ if(cmd==='pick'&&p==='prep'){S.held=S.held===id?null:id;tell(S.held?'拿起'+GOODS[id].name+'。把它试着放到屋里的家具上。':'暂时放回手边。')}
+ if(cmd==='back'&&p==='prep')giveBack();
+ if(cmd==='bay'){if(p==='prep')place(id);if(p==='night')nightSlot(id)}
+ if(cmd==='black'&&p==='prep')finishPrep();
+ if(cmd==='radio'&&p==='night'){S.focus='radio';tell('你捧起旧收音机。沿刻度找墙上便签的数字，固定台呼比似曾相识的人声有用。','窗边的收音机')}
+ if(cmd==='meet'&&p==='night'&&!S.agreed&&S.nightMin<=10){S.nightMin+=5;S.agreed=true;tell('你叫住要出门的阿岚，把纸条夹进家门。她当着你的面抽出来一次：“知道了，没电就看这里。”','家门 · 五分钟的约定')}
+ if(cmd==='listen'&&p==='night')listen();if(cmd==='door'&&p==='night')door();
+ if(cmd==='sunrise'&&p==='night')dawn();if(cmd==='pos'&&p==='dawn'){S.pos=Number(id);tell('把板挪到第 '+(S.pos+1)+' 段玻璃后。看功率计，不靠猜。','东窗 · 测量')}
+ if(cmd==='charge'&&p==='dawn')charge();if((cmd==='phone'||cmd==='paper')&&p==='dawn')finish(cmd);
+ if(cmd==='replay'&&p==='end'){const old=S.ending;S=blank(S.seed,old);tell('同一片云，同一座楼。你可以只改一件事。','再来一次')}
+ if(cmd==='new'&&p==='end'){S=blank(S.seed+1);tell('换了天色，广播频点也会变。阿岚依旧想把饭吃完。','另一个早晨')}
+ render();if(p!==S.p){soundBed();beep('light')}else beep(cmd==='listen'?'radio':'act')
+}
+document.addEventListener('click',e=>{if(suppressClick){e.preventDefault();return}const a=e.target.closest('[data-act]');if(!a||a.disabled)return;const fromRoom=a.closest('#scene'),fromSide=a.closest('#side'),action=a.dataset.act,was=S.p;act(action);
+ if(was!==S.p&&window.matchMedia('(max-width:685px)').matches){$('scene').scrollIntoView({block:'start',behavior:'instant'})}
+ else if(fromRoom&&S.p==='night'&&action==='radio'&&window.matchMedia('(max-width:685px)').matches){$('side').scrollIntoView({block:'start',behavior:'instant'})}
+ if(e.detail===0){const candidates=Array.from(document.querySelectorAll('[data-act]'));let nxt=candidates.find(n=>n.dataset.act===action&&((fromRoom&&n.closest('#scene'))||(fromSide&&n.closest('#side'))));if(!nxt)nxt=document.querySelector('#side button:not(:disabled),#side input');if(nxt)nxt.focus({preventScroll:true})}
+});
+$('audioBtn').addEventListener('click',()=>{try{if(!ctx)ctx=new(window.AudioContext||window.webkitAudioContext)();audio=!audio;if(audio){ctx.resume().catch(()=>{});soundBed();beep('light')}else{if(bed){bed.stop();bed=null}ctx.suspend().catch(()=>{})}$('audioBtn').textContent=audio?'音景：开':'音景：关';$('audioBtn').setAttribute('aria-pressed',audio)}catch{$('audioBtn').textContent='无音频 · 文字可玩'}});
+render();
+</script></body></html>
