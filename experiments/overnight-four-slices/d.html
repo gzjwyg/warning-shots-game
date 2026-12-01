@@ -50,11 +50,19 @@
  #app[data-phase="cover"] .casebox .coverStart{order:1;margin:.4rem 0 .26rem}
  #app[data-phase="cover"] .reels{max-height:75px}
 }
+ .mixTop{display:flex;justify-content:space-between;align-items:center;gap:.3rem;flex-wrap:wrap}
+ .voiceCtl{display:flex;align-items:center;gap:.32rem;flex-wrap:wrap;margin:.45rem 0 .58rem;padding:.33rem 0;border-block:1px dashed #a5ab8e}
+ .voiceCtl>span{font-size:.76rem;color:#4f6249;margin-right:.25rem}
+ .voiceCtl button,.mixTop>.mixSound{padding:.4rem .6rem;font-size:.81rem;min-height:38px}
+ .voiceCtl button[aria-pressed="true"],.mixTop>.mixSound[aria-pressed="true"]{background:#344c3b;color:#fff3ca;border-color:#344c3b}
+ .mixrow[data-audible="false"] svg{opacity:.65}
+ .soundCues{padding:.28rem .42rem;background:#d7dec4;border-left:2px solid #859679;min-height:1.85em;font-size:.77rem;color:#3a503b}
+ @media(max-width:760px){.voiceCtl button,.mixTop>.mixSound{min-height:44px}}
 </style></head>
 <body>
 <nav class="top" aria-label="样例导航"><a href="index.html">‹ 返回四个样例</a><span class="sig">NIGHT SHIFT · SOUND EDITION</span><button type="button" id="sound" aria-pressed="false">声音：关</button></nav>
 <main class="book"><header class="mast"><span class="stamp">城市声场档案</span><small>DOMESTIC FIELD RECORDINGS<br>REEL D / TWO SIDES</small></header><div id="app" class="main"></div>
-<footer class="bottom"><details><summary>封套内页 · 规则、灵感与虚构边界</summary><p>这是用声音剪接做的家庭演习，而不是灾情预测。借鉴《星际拓荒》保留知识、重走同一时段的结构，以及《奥伯拉丁的回归》用零碎痕迹还原一件小事的手法。声音、文字、图形均为本样例原创；播放不联网，不录音，不调用麦克风。</p><p>本卷假设：片区支付服务进行安全维护，公交的在线票暂时不能核验；同日晚间局部停电，移动通信拥塞。没有证据表明本故事里的维护由密码算法被破解引起。纸票接受范围、车费、两条路、营业时间、关廊安排、等待时长和家人行程都是虚构设定，不是通用的现实数值或动作指引。</p><p>本地演算只跟踪两个可辨认的门廊和一个值班厅；两条进出动线不同，只计算在这些地点开放时相遇。关廊卷里，一楼值班厅有单独的楼外入口，北廊不是住宅疏散出口。没有危险结局、真实交易或商业推荐。关声音也能读到全部线索。</p></details></footer></main>
+<footer class="bottom"><details><summary>封套内页 · 规则、灵感与虚构边界</summary><p>这是用声音剪接做的家庭演习，而不是灾情预测。借鉴《星际拓荒》保留知识、重走同一时段的结构，以及《奥伯拉丁的回归》用零碎痕迹还原一件小事的手法。声音、文字、图形均为本样例原创；播放不联网，不录音，不调用麦克风。结算后的双轨是按模拟行程配的拟音，不是写实定位或现场录音。</p><p>本卷假设：片区支付服务进行安全维护，公交的在线票暂时不能核验；同日晚间局部停电，移动通信拥塞。没有证据表明本故事里的维护由密码算法被破解引起。纸票接受范围、车费、两条路、营业时间、关廊安排、等待时长和家人行程都是虚构设定，不是通用的现实数值或动作指引。</p><p>本地演算只跟踪两个可辨认的门廊和一个值班厅；两条进出动线不同，只计算在这些地点开放时相遇。关廊卷里，一楼值班厅有单独的楼外入口，北廊不是住宅疏散出口。没有危险结局、真实交易或商业推荐。关声音也能读到全部线索。</p></details></footer></main>
 <div id="status" class="visually-hidden" role="status" aria-live="polite"></div>
 <script>
 'use strict';
@@ -132,8 +140,8 @@ const app=document.querySelector('#app'),st=document.querySelector('#status');
 const c=()=>CASES[s.ci],el=(x)=>document.getElementById(x);
 let audioCtx=null,audioOn=false,spinTimer=null;
 function announce(m){st.textContent='';requestAnimationFrame(()=>{st.textContent=m})}
-function tone(now,f,len,vol,type='sine',end=null){const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=type;o.frequency.setValueAtTime(f,now);if(end)o.frequency.exponentialRampToValueAtTime(end,now+len);g.gain.setValueAtTime(.0001,now);g.gain.exponentialRampToValueAtTime(vol,now+.012);g.gain.exponentialRampToValueAtTime(.0001,now+len);o.connect(g).connect(audioCtx.destination);o.start(now);o.stop(now+len+.01)}
-function rustle(now,len,vol,hz){const n=Math.ceil(audioCtx.sampleRate*len),b=audioCtx.createBuffer(1,n,audioCtx.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++){d[i]=(Math.random()*2-1)*(1-i/n)}const z=audioCtx.createBufferSource(),f=audioCtx.createBiquadFilter(),g=audioCtx.createGain();z.buffer=b;f.type='lowpass';f.frequency.value=hz;g.gain.value=vol;z.connect(f).connect(g).connect(audioCtx.destination);z.start(now)}
+function tone(now,f,len,vol,type='sine',end=null,target=audioCtx.destination){const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=type;o.frequency.setValueAtTime(f,now);if(end)o.frequency.exponentialRampToValueAtTime(end,now+len);g.gain.setValueAtTime(.0001,now);g.gain.exponentialRampToValueAtTime(vol,now+.012);g.gain.exponentialRampToValueAtTime(.0001,now+len);o.connect(g).connect(target);o.start(now);o.stop(now+len+.01)}
+function rustle(now,len,vol,hz,target=audioCtx.destination){const n=Math.ceil(audioCtx.sampleRate*len),b=audioCtx.createBuffer(1,n,audioCtx.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++){d[i]=(Math.random()*2-1)*(1-i/n)}const z=audioCtx.createBufferSource(),f=audioCtx.createBiquadFilter(),g=audioCtx.createGain();z.buffer=b;f.type='lowpass';f.frequency.value=hz;g.gain.value=vol;z.connect(f).connect(g).connect(target);z.start(now)}
 function sound(kind){const tp=app.querySelector('.tape');if(tp){tp.classList.remove('running');void tp.offsetWidth;tp.classList.add('running');clearTimeout(spinTimer);spinTimer=setTimeout(()=>tp.classList.remove('running'),900)}
  if(!audioOn||!audioCtx||audioCtx.state!=='running')return;const t=audioCtx.currentTime+.015;
  if(kind==='keys'){tone(t,1100,.22,.035,'triangle',830);tone(t+.12,1520,.31,.026,'sine',1250);rustle(t,.12,.023,3600)}
@@ -202,7 +210,7 @@ function mealText(r){return r.meal==='warm'?'两份饼还烫手。':r.meal==='co
 function why(r){if(r.how==='first')return '你到时，她还在同一个门廊。';if(r.how==='wait')return '你没有马上折回，她在这八分钟里到了。';if(r.how==='cross')return '那一次折返恰好和她的等待重叠。';return s.cuts.fallback?'两人错过第一处，但第二集合点不是事后猜出来的。':'两人先后回到值班厅。先到的人只能继续等，直到另一人到了。'}
 function compareText(delta){return delta>0?'早了 '+delta+' 分钟':delta<0?'晚了 '+(-delta)+' 分钟':'还是同一分钟'}
 const MIXC={road:'#aeb49c',ride:'#879d83',search:'#ab9978',N:'#48715d',S:'#886b3b',H:'#6f6981',closed:'#973f2c',join:'#d99544'};
-let mixClock=0,mixSide='B',mixTimer=null,mixStamp='';
+let mixClock=0,mixSide='B',mixTimer=null,mixVoice='both',mixBus=null;
 function atMinute(C,ed,r,t,who){
  if(t>=r.met)return {k:'join',label:'已在'+G[r.where]+'碰面'};
  if(who==='m'){
@@ -214,7 +222,7 @@ function atMinute(C,ed,r,t,who){
    if(t<r.mLobby)return {k:ed.fallback?'road':'search',label:ed.fallback?'按约从第一处走回值班厅':'绕出去找人，尚未回厅'};
    return {k:'H',label:'在一楼值班厅等你'};
  }
- if(t<r.us)return {k:ed.ticket?'ride':'road',label:ed.ticket?'走有纸票的返程路线':'沿人行道赶往第一处'};
+ if(t<r.us){const riding=ed.ticket&&t<C.bus;return {k:riding?'ride':'road',label:riding?'乘有纸票的返程车':ed.ticket?'下车后沿人行道赶往第一处':'沿人行道赶往第一处'}}
  if(t===r.us&&r.firstClosed)return {k:'closed',label:'到'+G[r.gate]+'外，卷闸已落'};
  if(t===r.us||(r.move==='wait'&&t<=waitEnds(C,r.gate,r.us,8)&&accepts(C,r.gate,t)))return {k:r.gate,label:'在'+G[r.gate]+'等她'};
  if(r.move==='wait'&&t===closeAt(C,r.gate)&&r.us<t&&r.leftForLobby===t)return {k:'closed',label:'按告示离开已关闭的'+G[r.gate]};
@@ -231,21 +239,161 @@ function atMinute(C,ed,r,t,who){
 function mxData(){const C=c(),b=baseline(C),r=mixSide==='A'?b:s.last;return {C,r,ed:mixSide==='A'?{}:s.cuts,max:Math.max(b.met,s.last.met)}}
 function lane(d,who){let runs=[],prev=null;for(let t=0;t<=d.max;t++){const k=atMinute(d.C,d.ed,d.r,t,who).k;if(k!==prev){runs.push({start:t,n:1,k});prev=k}else runs[runs.length-1].n++}
  let w=300/(d.max+1);return '<svg aria-hidden="true" viewBox="0 0 300 18" preserveAspectRatio="none"><rect width="300" height="16" fill="#d2d9c0"/>'+runs.map(x=>'<rect x="'+(x.start*w)+'" y="2" width="'+Math.max(.1,x.n*w-.5)+'" height="12" rx="1" fill="'+MIXC[x.k]+'"/>').join('')+'<path class="mxcursor" stroke="#20291f" stroke-width="2" vector-effect="non-scaling-stroke" d="M0 0v17"/></svg>'}
-function mixHtml(){const d=mxData();return '<section class="mixlab" aria-label="双声轨对照台"><span class="op">STEREO WITNESS / 双声部回放</span><h3>同一分钟，你们各在哪儿？</h3><div class="mixmodes"><button data-a="mxside" data-v="A" aria-pressed="'+(mixSide==='A')+'">A · 原来</button><button data-a="mxside" data-v="B" aria-pressed="'+(mixSide==='B')+'">B · 这次</button></div><div id="lanes"><div class="mixrow"><span>妈妈</span>'+lane(d,'m')+'</div><div class="mixrow"><span>你</span>'+lane(d,'u')+'</div></div><label class="mixreadout" for="mxhead">回放读头 · <output id="mxtime">19:00</output></label><input id="mxhead" type="range" min="0" max="'+d.max+'" value="'+mixClock+'" aria-label="双轨回放的分钟"><p class="breadcrumbs" id="mxwhere"></p>'+(d.C.access?'<p class="gatebadge mxgate" id="mxgate"></p>':'')+'<div class="mixactions">'+btn('mxplay','▷ 播放两声部')+btn('mxnext','跳到下一处变化')+'</div><div class="breadcrumbs">颜色只帮你定位；两条声轨怎样走，读头下方都有文字。</div></section>'}
-function stopMix(){if(mixTimer!==null){clearInterval(mixTimer);mixTimer=null}const b=app.querySelector('[data-a="mxplay"]');if(b)b.textContent='▷ 播放两声部'}
-function softTap(m,u){if(!audioOn||!audioCtx||audioCtx.state!=='running')return;const t=audioCtx.currentTime+.012;if(m.k==='join'){tone(t,523,.22,.035);tone(t+.035,659,.27,.028);return}
- const pitches={N:440,S:392,H:293,road:170,search:210,ride:250,closed:102};tone(t,pitches[m.k]||215,.10,.019,'sine');tone(t+.115,(pitches[u.k]||220)*.79,.12,.023,'triangle')}
-function mxUpdate(play=false){const a=el('mxhead');if(!a)return;const d=mxData();mixClock=Math.min(d.max,Math.max(0,mixClock));a.value=String(mixClock);const m=atMinute(d.C,d.ed,d.r,mixClock,'m'),u=atMinute(d.C,d.ed,d.r,mixClock,'u');const caption='妈妈：'+m.label+'。你：'+u.label+'。';a.setAttribute('aria-valuetext',CLOCK(mixClock)+'。'+caption);el('mxtime').textContent=CLOCK(mixClock);el('mxwhere').textContent=caption;const badge=el('mxgate');if(badge){const open=accepts(d.C,d.C.access.gate,mixClock);badge.textContent='北门状态：'+(open?'开放，'+CLOCK(d.C.access.close)+' 关廊':'已关廊；南门和值班厅开放');badge.classList.toggle('closed',!open)}const x=(mixClock+.5)*300/(d.max+1);app.querySelectorAll('.mxcursor').forEach(p=>p.setAttribute('d','M'+x+' 0v17'));const stamp=m.k+'/'+u.k;if(play&&stamp!==mixStamp)softTap(m,u);mixStamp=stamp}
-function mixAction(a,v){const d=mxData();if(a==='mxside'){mixSide=v;stopMix();mixStamp='';const node=app.querySelector('.mixlab');node.outerHTML=mixHtml();mxUpdate(true);app.querySelector('[data-a="mxside"][data-v="'+v+'"]').focus({preventScroll:true});return}
- if(a==='mxnext'){stopMix();const from=mixClock;if(mixClock>=d.max){mixClock=0}else{const sign=t=>d.C.access?String(accepts(d.C,d.C.access.gate,t)):'';
- const key=t=>['m','u'].map(w=>atMinute(d.C,d.ed,d.r,t,w).k).join('/')+sign(t);
- const prev=key(from);do{mixClock++}while(mixClock<d.max&&key(mixClock)===prev)}mxUpdate(true);announce(CLOCK(mixClock)+'。'+el('mxwhere').textContent);return}
- if(a==='mxplay'){if(mixTimer!==null){stopMix();return}if(mixClock>=d.max)mixClock=0;mxUpdate(true);app.querySelector('[data-a="mxplay"]').textContent='Ⅱ 暂停';mixTimer=setInterval(()=>{if(s.phase!=='end'||!el('mxhead')){stopMix();return}mixClock++;mxUpdate(true);if(mixClock>=mxData().max)stopMix()},230)}}
+// Audio is downstream of the already-resolved simulation, never an input to it.
+const voiceNames={both:'两人',m:'妈妈',u:'你'};
+const oneOn=(v,who)=>v==='both'||v===who;
+const eventLabels={step:'脚步',bus:'车身低鸣',stop:'停步等人',glass:'厅门轻响',knock:'敲到卷闸',shutter:'北门落闸',keys:'相见时的钥匙声'};
+function replayEvents(d,t,v,preview=false){
+ const out=[];
+ if(d.C.access?.close===t&&v==='both')out.push(['site','shutter']);
+ for(const who of ['m','u']){
+   if(!oneOn(v,who))continue;
+   const now=atMinute(d.C,d.ed,d.r,t,who),last=t>0?atMinute(d.C,d.ed,d.r,t-1,who):null;
+   if(now.k==='join'){
+     if(t===d.r.met){
+       const arrives=(who==='m'?d.r.mLobby:d.r.lobbyArr)===t;
+       const tied=d.r.mLobby===d.r.lobbyArr&&v==='both';
+       if(d.r.where==='H'&&arrives&&(!tied||who==='m'))out.push([who,'glass']);
+       out.push([who,'keys']);
+     }
+   }else if(now.k!==last?.k&&now.k==='closed'){
+     out.push([who,'knock']);
+   }else if(now.k!==last?.k&&now.k==='H'){
+     out.push([who,'glass']);
+   }else if(now.k!==last?.k&&(now.k==='N'||now.k==='S')){
+     out.push([who,'stop']);
+   }else if(now.k==='road'||now.k==='search'||now.k==='ride'){
+     const pulse=who==='m'?t%3===0:t%3===1;
+     if(now.label!==last?.label||pulse||preview)out.push([who,now.k==='ride'?'bus':'step']);
+   }
+ }
+ return out;
+}
+function routeSound(ctx,v){
+ const master=ctx.createGain(),actor={};
+ master.gain.value=v==='both'?.86:1;
+ master.connect(ctx.destination);
+ for(const [who,pan] of [['m',-.65],['u',.65]]){
+   if(!oneOn(v,who))continue;
+   const bus=ctx.createGain();bus.gain.value=.9;actor[who]=bus;
+   if(v==='both'&&typeof ctx.createStereoPanner==='function'){
+     const p=ctx.createStereoPanner();p.pan.value=pan;bus.connect(p).connect(master);
+   }else bus.connect(master);
+ }
+ return {ctx,master,actor};
+}
+function quietReplay(){
+ if(!mixBus)return;
+ const old=mixBus;mixBus=null;
+ old.master.gain.setTargetAtTime(0,old.ctx.currentTime,.006);
+ setTimeout(()=>old.master.disconnect(),520);
+}
+function playFoley(route,events,t){
+ for(const [who,how] of events){
+   const m=who==='m',to=who==='site'?route.master:route.actor[who];
+   if(!to)continue;
+   const a=t+(who==='u'?.048:0), n=(dt,len,level,hz)=>rustle(a+dt,len,level,hz,to),
+       hit=(dt,f,decay,len,level,type='sine')=>tone(a+dt,f,len,level,type,decay,to);
+   if(how==='step'){
+     // Soft two-step brush versus a sharp three-step heel: distinguishable in mono.
+     (m?[0,.134]:[0,.081,.191]).forEach((x,i)=>{
+       n(x,m?.105:.049,m?.081:.103,m?1080:2650);
+       hit(x,m?101-i*7:154-i*10,m?56:74,m?.089:.06,m?.10:.072,m?'sine':'triangle');
+       hit(x+.007,m?432-i*19:1142-i*31,m?295:762,.036,m?.023:.026,'triangle');
+     });
+   }else if(how==='bus'){
+     n(0,.27,.12,460);hit(.025,108,67,.236,.045,'triangle');n(.168,.107,.054,2700);
+   }else if(how==='stop'){
+     n(0,.103,m?.065:.058,m?1380:2900);
+     hit(m?.082:.025,m?960:481,m?715:330,.052,.022,'triangle');
+   }else if(how==='glass'){
+     n(0,.057,.047,3100);hit(.025,557,425,.063,.042,'triangle');hit(.091,1270,1160,.125,.040,'sine');
+   }else if(how==='knock'){
+     hit(0,312,207,.113,.085,'triangle');hit(.019,987,666,.107,.045,'triangle');n(.018,.072,.083,2330);
+   }else if(how==='shutter'){
+     [0,.06,.119].forEach(x=>n(x,.101,.071,1250));
+     hit(.203,119,52,.156,.095,'triangle');n(.221,.102,.066,640);
+   }else if(how==='keys'){
+     const delay=.117;
+     hit(delay,m?1080:1680,m?760:1320,m?.179:.111,m?.08:.069,'triangle');
+     hit(delay+(m?.066:.03),m?1467:2070,m?1220:1580,m?.12:.132,m?.046:.052,'sine');
+     n(delay,.083,.064,m?2600:4200);
+   }
+ }
+}
+function mixHtml(){
+ const d=mxData(),row=who=>'<div class="mixrow" data-who="'+who+'"><span>'+voiceNames[who]+'</span>'+lane(d,who)+'</div>';
+ const sides=['A','B'].map(v=>btn('mxside',v==='A'?'A · 原来':'B · 这次','','data-v="'+v+'" aria-pressed="'+(mixSide===v)+'"')).join('');
+ const tracks=['both','m','u'].map(v=>btn('mxvoice',voiceNames[v],'','data-v="'+v+'" aria-pressed="'+(mixVoice===v)+'"')).join('');
+ return '<section class="mixlab" aria-label="双声轨对照台"><span class="op">STEREO WITNESS / 双声部回放</span><h3>同一分钟，你们各在哪儿？</h3><div class="mixTop"><div class="mixmodes" role="group" aria-label="对照的版本">'+sides+'</div>'+btn('mxsound','声音：'+(audioOn?'开':'关'),'mixSound','aria-pressed="'+audioOn+'"')+'</div><div class="voiceCtl" role="group" aria-label="要听的声轨"><span>听谁</span>'+tracks+'</div><div id="lanes">'+row('m')+row('u')+'</div><label class="mixreadout" for="mxhead">回放读头 · <output id="mxtime" aria-live="off">19:00</output></label><input id="mxhead" type="range" min="0" max="'+d.max+'" value="'+mixClock+'" aria-label="双轨回放的分钟"><p class="breadcrumbs" id="mxwhere"></p>'+(d.C.access?'<p class="gatebadge mxgate" id="mxgate"></p>':'')+'<p class="soundCues" id="mxcues"></p><div class="mixactions">'+btn('mxplay','▷ 播放')+btn('mxnext','跳到下一处变化')+'</div><div class="breadcrumbs">切 A/B 不跳分钟。妈妈的脚步轻，一组两声；你的是短促三声。等人时多是静默。单声道也能区分，两条路线始终有文字。</div></section>';
+}
+function stopMix(leaveTail=false){
+ if(mixTimer!==null){clearInterval(mixTimer);mixTimer=null}
+ if(!leaveTail)quietReplay();
+ const b=app.querySelector('[data-a="mxplay"]');if(b)b.textContent='▷ 播放';
+}
+function syncMixControls(){
+ app.querySelectorAll('[data-a="mxvoice"]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===mixVoice)));
+ app.querySelectorAll('.mixrow[data-who]').forEach(r=>{r.dataset.audible=String(oneOn(mixVoice,r.dataset.who))});
+}
+function mxUpdate(mode='still'){
+ const a=el('mxhead');if(!a)return;
+ const d=mxData();mixClock=Math.min(d.max,Math.max(0,mixClock));a.value=String(mixClock);
+ const m=atMinute(d.C,d.ed,d.r,mixClock,'m'),u=atMinute(d.C,d.ed,d.r,mixClock,'u');
+ const caption='妈妈：'+m.label+'。你：'+u.label+'。';
+ a.setAttribute('aria-valuetext',CLOCK(mixClock)+'。'+caption);
+ el('mxtime').textContent=CLOCK(mixClock);el('mxwhere').textContent=caption;
+ const badge=el('mxgate');
+ if(badge){const open=accepts(d.C,d.C.access.gate,mixClock);badge.textContent='北门状态：'+(open?'开放，'+CLOCK(d.C.access.close)+' 关廊':'已关廊；南门和值班厅开放');badge.classList.toggle('closed',!open)}
+ const x=(mixClock+.5)*300/(d.max+1);
+ app.querySelectorAll('.mxcursor').forEach(p=>p.setAttribute('d','M'+x+' 0v17'));
+ const events=replayEvents(d,mixClock,mixVoice,mode!=='play');
+ el('mxcues').textContent=events.length?events.map(([who,how])=>(who==='site'?'环境':voiceNames[who])+' · '+eventLabels[how]).join(' / '):'本分钟所选声轨没有新响动。';
+ if(mode!=='still'&&events.length&&audioOn&&audioCtx?.state==='running'){
+   if(!mixBus)mixBus=routeSound(audioCtx,mixVoice);
+   playFoley(mixBus,events,audioCtx.currentTime+.015);
+ }
+}
+function previewFrame(){quietReplay();mxUpdate('preview')}
+function announceFrame(){announce(CLOCK(mixClock)+'。'+el('mxwhere').textContent)}
+function mixAction(a,v){
+ const d=mxData();
+ if(a==='mxsound'){toggleSound();return}
+ if(a==='mxvoice'&&Object.hasOwn(voiceNames,v)){
+   if(v===mixVoice)return;
+   mixVoice=v;syncMixControls();previewFrame();
+   announce('只修改听到的声轨：'+voiceNames[v]+'。两条路线文字不变。');return;
+ }
+ if(a==='mxside'&&(v==='A'||v==='B')){
+   if(v===mixSide)return;
+   stopMix();mixSide=v;app.querySelector('.mixlab').outerHTML=mixHtml();
+   syncMixControls();previewFrame();app.querySelector('[data-a="mxside"][data-v="'+v+'"]').focus({preventScroll:true});
+   announceFrame();return;
+ }
+ if(a==='mxnext'){
+   stopMix();const from=mixClock;
+   if(mixClock>=d.max){mixClock=0}else{
+     const key=t=>['m','u'].map(w=>atMinute(d.C,d.ed,d.r,t,w).label).join('|')+(d.C.access?String(accepts(d.C,d.C.access.gate,t)):'');
+     const prev=key(from);do{mixClock++}while(mixClock<d.max&&key(mixClock)===prev);
+   }
+   previewFrame();announceFrame();return;
+ }
+ if(a==='mxplay'){
+   if(mixTimer!==null){stopMix();return}
+   if(mixClock>=d.r.met)mixClock=0;
+   previewFrame();app.querySelector('[data-a="mxplay"]').textContent='Ⅱ 暂停';
+   mixTimer=setInterval(()=>{
+     if(s.phase!=='end'||!el('mxhead')){stopMix();return}
+     mixClock++;mxUpdate('play');
+     if(mixClock>=d.r.met){stopMix(true);announceFrame()}
+   },410);
+ }
+}
 function end(){let C=c(),r=s.last,b=baseline(C),delta=b.met-r.met,ks=Object.keys(s.cuts),before=s.previous;const mFoot=r.mDiverted?'原定 '+CLOCK(r.mPlanAt)+' 到'+G[r.mPlanGate]+'，门已关，绕 '+C.cross+' 分钟后实际到另一门。 ':'';const uFoot=r.firstClosed?' 只到了卷闸外。':'';let story=r.where==='H'?'玻璃门第三次开了。这次，你认出了她的脚步。':'她还没喊你的名字，你先听见钥匙碰了一下。';let kLines=ks.map(k=>k==='place'?'两人把「门口」具体化为'+G[s.cuts.place]+'。':k==='wait'?'约定把她在第一处的等待从 6 分钟延至 18 分钟。':k==='ticket'?'纸票让你到近门的时间从 '+CLOCK(C.walk)+' 变为 '+CLOCK(C.bus)+'。':k==='fallback'?'约好的值班厅让她离开第一处后直接回厅，不再外出找人。':mealText(r));return section(title('MORNING / 两条时间线','天亮，验带','昨晚大家都平安。你改掉的是一次白等，还是一顿已经说好的晚饭？')+tape('B',C.id)+'<div class="chips"><div class="metric"><span>A 面 · 原来相见</span><b>'+CLOCK(b.met)+'</b></div><div class="metric"><span>B 面 · 这次相见</span><b>'+CLOCK(r.met)+'</b></div></div><div class="compare"><strong>和同一卷原带比，'+compareText(delta)+'。</strong>'+(before?' 上次排演是 '+CLOCK(before.met)+'；这次'+compareText(before.met-r.met)+'。':'')+'</div>'+mixHtml(),'<span class="op">末段 / '+G[r.where]+'</span><h2>'+story+'</h2><p class="bodycopy">'+why(r)+mealText(r)+'</p><ol class="tracks"><li>'+mFoot+'妈妈到'+G[r.mGate]+'：<b>'+CLOCK(r.ms)+'</b>。若未碰上，原本会守到 <b>'+CLOCK(r.me)+'</b>。</li><li>你到'+G[r.gate]+'：<b>'+CLOCK(r.us)+'</b>。'+uFoot+(r.how==='first'?'两条轨道当场重合。':({wait:'你先在原地等。',cross:'你先走向另一扇门。',lobby:'你直接回厅。'}[r.move]))+'</li><li>相见：<b>'+CLOCK(r.met)+'</b> · '+G[r.where]+'。自选预算还剩 <b>¥'+r.cash+'</b>。</li></ol><details class="cutbox"><summary>打开剪接单：哪些东西真的被改了？</summary><p>'+(kLines.join(' ')||'你没有剪入任何准备。只有晚上的走法可能与 A 面不同。')+'</p><p class="small">这是一卷已知条件的反事实演习，不是现实事故统计。换卷可能改动入街方向，也可能让某处不再能集合。</p></details><p class="receipt"><b>可从这盘带子带走：</b>下次和家人说「门口见」，试着分别说出同一个具体位置、等多久，以及错过后去哪。不用把现实地址填进游戏。</p><div class="buttons">'+btn('reedit','↶ 同卷重剪，比较上次','major')+btn('next','接着听下一卷','muteb')+btn('shelf','回卷架','muteb')+'</div>')}
 function render(focus=false){app.dataset.phase=s.phase;app.innerHTML=({cover,listen,edit,route,empty,end})[s.phase]();if(focus){const x=el('phase-title');x&&x.focus({preventScroll:true});if(window.scrollY>125)app.scrollIntoView({block:'start'})}}
 function playSelected(){const E=s.phase==='listen'?evidence(c()):SITES;sound(E[s.head]?.sound||'keys')}
 function setHead(i,viaRange=false){const items=s.phase==='listen'?evidence(c()):SITES;i=Math.max(0,Math.min(items.length-1,Math.round(Number(i)||0)));if(s.phase!=='listen'&&s.phase!=='edit')return;s.head=i;if(s.phase==='listen')s.heard.add(i);s.note='';render();if(viaRange)el('head')?.focus({preventScroll:true});else app.querySelector('[data-a="head"][data-i="'+i+'"]')?.focus({preventScroll:true});playSelected();announce(items[i].time+'，'+items[i].name)}
-function finish(g,m){s.last=simulate(c(),s.cuts,g,m);s.phase='end';mixSide='B';mixClock=s.last.us;mixStamp='';stopMix();render(true);mxUpdate(false);sound('keys');announce('验带：'+CLOCK(s.last.met)+'，'+G[s.last.where])}
+function finish(g,m){s.last=simulate(c(),s.cuts,g,m);s.phase='end';mixSide='B';mixClock=s.last.us;stopMix();render(true);syncMixControls();mxUpdate('preview');announce('验带：'+CLOCK(s.last.met)+'，'+G[s.last.where])}
 function act(a,d={}){let o,k,v;if(a.startsWith('mx')&&s.phase==='end'){mixAction(a,d.v);return}if(s.phase==='end')stopMix();if(a==='head'){setHead(Number(d.i));return}if(a==='soundNow'){playSelected();return}
  if(a==='loadCover'||a==='shelf'){
    const ci=a==='shelf'?s.ci:Number(d.v);
@@ -265,8 +413,25 @@ function act(a,d={}){let o,k,v;if(a.startsWith('mx')&&s.phase==='end'){mixAction
  }
  if(a==='next'){s=fresh((s.ci+1)%CASES.length,'listen');render(true);playSelected();return}}
 app.addEventListener('click',ev=>{const b=ev.target.closest('button[data-a]');if(b&&!b.disabled)act(b.dataset.a,b.dataset)});
-app.addEventListener('input',ev=>{if(ev.target.id==='mxhead'){stopMix();mixClock=Number(ev.target.value);mxUpdate(true);return}if(ev.target.id!=='head')return;const i=Number(ev.target.value),items=s.phase==='listen'?evidence(c()):SITES;ev.target.setAttribute('aria-valuetext',items[i].time+' '+items[i].tag);const w=app.querySelector('.band');if(w)w.outerHTML=wave(i+1,i,items.length);app.querySelectorAll('.ticks .tick').forEach((t,j)=>{t.dataset.active=String(Number(i===j));t.setAttribute('aria-pressed',String(i===j))})});
-app.addEventListener('change',ev=>{if(ev.target.id==='head')setHead(ev.target.value,true)});
-el('sound').addEventListener('click',async()=>{if(audioOn){audioOn=false;try{await audioCtx.suspend()}catch{} }else{try{let A=window.AudioContext||window.webkitAudioContext;if(!A)throw Error();audioCtx=audioCtx||new A();await audioCtx.resume();audioOn=audioCtx.state==='running'}catch{audioOn=false;announce('此浏览器不支持音效，所有线索均有文字。')}}el('sound').setAttribute('aria-pressed',String(audioOn));el('sound').textContent=audioOn?'声音：开':'声音：关';if(audioOn)sound('keys')});
+app.addEventListener('input',ev=>{if(ev.target.id==='mxhead'){stopMix();mixClock=Number(ev.target.value);mxUpdate();return}if(ev.target.id!=='head')return;const i=Number(ev.target.value),items=s.phase==='listen'?evidence(c()):SITES;ev.target.setAttribute('aria-valuetext',items[i].time+' '+items[i].tag);const w=app.querySelector('.band');if(w)w.outerHTML=wave(i+1,i,items.length);app.querySelectorAll('.ticks .tick').forEach((t,j)=>{t.dataset.active=String(Number(i===j));t.setAttribute('aria-pressed',String(i===j))})});
+app.addEventListener('change',ev=>{if(ev.target.id==='mxhead'){previewFrame();return}if(ev.target.id==='head')setHead(ev.target.value,true)});
+let audioChanging=false;
+async function toggleSound(){
+ if(audioChanging)return;
+ audioChanging=true;
+ if(audioOn){
+   audioOn=false;quietReplay();try{await audioCtx.suspend()}catch{}
+ }else{
+   try{
+     const A=window.AudioContext||window.webkitAudioContext;
+     if(!A)throw Error();
+     audioCtx=audioCtx||new A();await audioCtx.resume();audioOn=audioCtx.state==='running';
+   }catch{audioOn=false;announce('此浏览器不支持音效，所有线索均有文字。')}
+ }
+ audioChanging=false;
+ for(const b of [el('sound'),app.querySelector('[data-a="mxsound"]')])if(b){b.setAttribute('aria-pressed',String(audioOn));b.textContent=audioOn?'声音：开':'声音：关'}
+ if(audioOn){if(s.phase==='end')previewFrame();else sound('keys')}
+}
+el('sound').addEventListener('click',toggleSound);
 render();
 </script></body></html>
