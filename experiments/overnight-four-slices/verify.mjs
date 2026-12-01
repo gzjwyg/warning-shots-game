@@ -16,7 +16,7 @@ for (const file of files) {
   for (const [,,body] of scripts) new Script(body,{filename:file});
   for (const url of links(markup)) {
     const [raw, hash] = url.split('#');
-    const p = raw.replace(/^\.\//,'');
+    const p = raw.split('?')[0].replace(/^\.\//,'');
     if (p && !p.match(/^[a-z]+:/i)) {
       assert.ok(files.includes(p),file+' invalid local page '+url);
     }
