@@ -13,11 +13,14 @@ body[data-phase="night"]{--wall:#55565c;--wallHi:#73777f;--floor:#414450;--wood:
 .clipwork:before{position:absolute;inset:6px;border:1px solid #cfaa8044;content:"";border-radius:3px;pointer-events:none}
 .clipcol{min-width:0;position:relative}.cliptag{font-size:11px;letter-spacing:.14em;color:#fbdbaf;margin-bottom:6px;font-weight:700}.clip-paper,.clip-slot{display:grid;align-content:center;justify-items:center;width:100%;min-height:96px;text-align:center;line-height:1.32;padding:9px 5px;border-radius:4px;position:relative;font-size:12px;white-space:normal}.clip-paper{background:#f1deb2;border:1px solid #c9ab78;color:#3d3027;box-shadow:1px 3px 3px #30251e88;font-family:Georgia,"Songti SC",serif}.clip-paper small,.clip-slot small{font:600 10px/1.4 system-ui,sans-serif;opacity:.85;display:block;margin-bottom:4px}.clip-paper b,.clip-slot b{font-size:14px;font-weight:740}.clip-paper i{margin-top:3px;font-size:10px;font-style:normal}.clip-paper[aria-pressed="true"]{border-color:#fff4a5;box-shadow:0 0 0 2px #f9ce6c;transform:rotate(-2deg) translateY(-1px)}.clip-paper.grab{touch-action:none;cursor:grab;user-select:none}.clip-slot{background:#453b35;border:2px dashed #c7a37c;color:#f0d3a7;padding-top:18px}.clip-slot:before{content:"";position:absolute;top:-4px;left:calc(50% - 14px);width:28px;height:13px;border-radius:3px;background:linear-gradient(#c3caad,#808d79);border:1px solid #49514a;box-shadow:0 2px 3px #281e16}.clip-slot.occupied{background:#e4bd76;color:#332922;border-style:solid}.clip-slot.ack{background:#d9d3ab;color:#303c33;border:2px solid #a0bf9d}.clip-slot.ack:after{content:"";position:absolute;right:7px;bottom:6px;width:7px;height:7px;border-radius:50%;background:#607c5e}.clip-slot.primed{border-color:#ffedaa;background:#786844}.clip-slot.drop,.clip-slot:hover{outline:2px solid #fae1a1;outline-offset:1px}.clip-slot.static:focus-visible{outline-color:#f6e3aa}.clip-clock{display:flex;justify-content:space-between;gap:4px;margin-top:8px;font-size:11px;color:#c7ccb6}.clip-clock span:last-child{text-align:right}.clip-status{display:inline-block;min-width:6px;height:6px;border-radius:50%;background:#f3c471;margin-right:4px}.clip-status.ok{background:#a4cfab}
 @media(max-width:685px){.clipwork{padding:10px}.clip-paper,.clip-slot{min-height:84px}.scene .hot.clip-marker{padding-inline:5px;min-width:50px;min-height:27px}} @media(max-width:360px){.scene .hot.clip-marker{font-size:9px;min-width:45px;min-height:24px}}
+
+.optics{border:1px solid #647369;border-radius:7px;padding:9px;background:#161e21;margin-top:10px}.optichead{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:11px;line-height:1.35;color:#d5d3b2}.optichead b{color:#f7dba8}.optrack{margin-top:6px;border-radius:4px;border:1px solid #424b48;background:#283638;overflow:hidden}.optrack svg{display:block;width:100%;height:auto;cursor:ew-resize;touch-action:pan-y;user-select:none}.optics #rail{width:100%;accent-color:var(--accent);margin:3px 0;min-height:20px}.raillabs{display:flex;justify-content:space-between;gap:3px;color:#bdc9b7;font-size:11px}.optics .hint{margin-top:5px}.optics .device{padding:7px;margin-top:6px;background:#202b2b}.solar-meters{display:grid;grid-template-columns:1fr 1fr;gap:5px}.solar-meters .readout{padding:5px 7px;min-width:0;align-items:flex-start;flex-direction:column;gap:2px;font-size:11px}.solar-meters .readout strong{font-size:clamp(15px,1.3vw,20px)}.solar-cmp{margin-top:7px;padding:7px;background:#493d2d;border-left:2px solid #c7a76e;font-size:11px;color:#f8e2b9}.solar-cmp b{color:#ffe3a8}.solar-cmp .measures{font-family:ui-monospace,monospace}.logbits{display:grid;gap:3px;margin-top:7px}.logbits span{color:#cad9bb;background:#232d28;border:1px solid #475c4e;border-radius:3px;padding:3px 6px;font:11px/1.48 ui-monospace,monospace}.power-ready{color:#b6deb0!important}.power-blank{color:#e4c49a!important} .charge-notes{margin:7px 0;font-size:11px;color:#cdd2bf}.charge-notes summary{cursor:pointer;color:#e9d4a5}.charge-notes summary:focus-visible{outline:1px solid wheat}
+@media(max-width:685px){.optics{padding:8px}.optrack svg{max-height:145px}.solar-meters .readout strong{font-size:16px}}
 </style></head><body data-phase="prep"><main class="shell">
 <header><div class="kicker"><span class="logo">A</span>灯灭之后 <span aria-hidden="true">/</span> 公寓切片</div><div class="top-tools"><a class="chip" style="color:inherit;text-decoration:none" href="index.html">试玩大厅</a><button class="chip" id="audioBtn" aria-pressed="false">音景：关</button></div></header>
 <div class="mast"><div><h1>窗台留<em>一格光</em></h1><p>十二楼，一张要吃晚饭的桌子，一扇明早才有太阳的窗。</p></div><div class="phasebar" aria-label="进度" id="phases"></div></div>
 <div class="grid"><section class="left" aria-label="公寓剖面"><div class="scene-frame"><div class="scene-meta"><span><i class="live"></i><span id="address">柳桥里 · 12F / 1203</span></span><span id="clock" class="num"></span></div><div class="scene" id="scene"></div><div class="scene-foot"><span id="under"></span><span class="num">1203 / EAST</span></div></div><div class="quote"><strong id="voice"></strong><p id="say" role="status"></p></div><div class="legend" id="legend"></div></section><aside class="side" id="side" aria-label="物件操作"></aside></div>
-<details class="foot"><summary>制作手记 · 假设与阅读</summary><p>互动灵感：《Unpacking》的摆放即叙事；《Florence》的物件动作与关系；《This War of Mine》的公寓剖面。场景、音色、文字、器物插画均为本作创作。无需联网、无需耳机，声音线索都有文字。</p><p>这是虚构的一夜。价格是本局杂货铺的情景价；外形尺寸是本局物件的包络。停电、楼顶二次供水短时中断、联系人、广播频率和供水点均为剧情设定；不能据此认定停电是由 AI 或网攻引起。游戏的用水结算只计算这一顿，不是家庭储水标准。</p><p>小板始终放在窗内固定台面，经兼容的 USB 缓冲电源充手机。角度、遮光、玻璃和转换损耗均会改变读数。游戏中的小板、天气、接收条件和开机门槛是模型参数，不是设备说明。不要探出窗外架板、动市电或连接家用线路。</p><p>延伸阅读：<a href="https://www.ready.gov/sites/default/files/2024-08/ready.gov_power-outage_info-sheet.pdf" target="_blank" rel="noopener">Ready.gov：Power Outages</a>；<a href="https://www.energy.gov/eere/solar/solar-photovoltaic-system-design-basics" target="_blank" rel="noopener">美国能源部：光伏系统设计基础</a>。仅外链需联网。</p></details>
+<details class="foot"><summary>制作手记 · 假设与阅读</summary><p>互动灵感：《Unpacking》的摆放即叙事；《Florence》的物件动作与关系；《This War of Mine》的公寓剖面。场景、音色、文字、器物插画均为本作创作。无需联网、无需耳机，声音线索都有文字。</p><p>这是虚构的一夜。价格是本局杂货铺的情景价；外形尺寸是本局物件的包络。停电、楼顶二次供水短时中断、联系人、广播频率和供水点均为剧情设定；不能据此认定停电是由 AI 或网攻引起。游戏的用水结算只计算这一顿，不是家庭储水标准。</p><p>小板始终放在窗内固定台面，用兼容的缓冲电源充手机。桌面图由直光穿过玻璃开口的光路投影生成；功率取板面入射角余弦、直射面积和简化散射项，省略串联电池遮挡失配、温度和云团在该十分钟内的波动。小板、阳光、玻璃、充电损耗、缓冲器门槛和手机开机条件均为本局设定，不是现实估算、设备说明或购买建议。不要探出窗外架板、动市电或连接家用线路。</p><p>延伸阅读：<a href="https://www.ready.gov/sites/default/files/2024-08/ready.gov_power-outage_info-sheet.pdf" target="_blank" rel="noopener">Ready.gov：Power Outages</a>；<a href="https://www.energy.gov/eere/solar/solar-photovoltaic-system-design-basics" target="_blank" rel="noopener">美国能源部：光伏系统设计基础</a>；<a href="https://pvpmc.sandia.gov/modeling-guide/1-weather-design-inputs/plane-of-array-poa-irradiance/calculating-poa-irradiance/poa-beam/" target="_blank" rel="noopener">Sandia：板面的直射光</a>。仅外链需联网。</p></details>
 </main>
 <script>
 'use strict';
@@ -34,17 +37,20 @@ const STAGES=['prep','night','dawn','end'], STEPS=['黄昏','入夜','日出','�
 const copy={
  start:'“碗先别收。我回来吃晚饭，19:10 还要出门上夜班。今晚，给我留个桌角吧。” 收音机底下压着阿岚的便条，门上还夹着一张过期的。',
  startNight:'咔哒。冰箱的嗡声消失了。水龙头只咳了一声。隔壁说，明早楼下会有临时供水点。',
- startDawn:'清晨，玻璃把第一束日光切成三段。刚下夜班的阿岚 07:05 到换乘站；要是提前收到地点，就能在近的那一站下车。你的手机昨晚已关机。',
+ startDawn:'清晨，窗框和帘子在台面上投下窄影。刚下夜班的阿岚 07:05 到换乘站；要是提前收到地点，就能在近的那一站下车。你的手机昨晚已关机。',
  endPhone:'屏幕亮了。你终于能告诉阿岚，该往哪个方向走。',
  endPaper:'手机还是黑的。门缝里那张手写纸条，成了今晚留下的另一条路。'
 };
+const CASE_FRAME=[ [8,43],[49,87],[93,122] ]; // clear glazing intervals in cm, before curtains
+const PLATE={rails:[27,74,100],width:26,depth:22,z:22,h:7,windowH:66,dcRated:10,conversion:.82,minInput:.60,mwhBoot:720,minutes:10,rows:24};
 const cases=[
- {freq:934,alt:984,place:'东庭雨棚',time:'07:35',best:55,shade:[.38,1,.69],sun:'略低云隙',weather:.86},
- {freq:976,alt:912,place:'北侧门厅',time:'07:40',best:43,shade:[1,.49,.68],sun:'清晨薄云',weather:.75},
- {freq:1012,alt:957,place:'一层阅览角',time:'07:30',best:66,shade:[.55,.66,1],sun:'短时晴空',weather:.93}
+ {freq:934,alt:984,place:'东庭雨棚',time:'07:35',curtain:[18,122],blocks:[{az:26,el:24,dni:870,dhi:95,label:'低云开了一条缝'},{az:31,el:27,dni:720,dhi:120,label:'云重新掠过'}]},
+ {freq:976,alt:912,place:'北侧门厅',time:'07:40',curtain:[8,113],blocks:[{az:-5,el:31,dni:690,dhi:120,label:'浅云压着清晨'},{az:-2,el:34,dni:790,dhi:110,label:'光比刚才亮些'}]},
+ {freq:1012,alt:957,place:'一层阅览角',time:'07:30',curtain:[11,122],blocks:[{az:-23,el:22,dni:890,dhi:70,label:'晴，但有一道斜影'},{az:-17,el:25,dni:855,dhi:80,label:'影子向另一侧挪'}]}
 ];
-const blank=(seed=0,prev=null)=>({p:'prep',seed:((seed%cases.length)+cases.length)%cases.length,prev,money:32,slots:{table:null,drawer:null,cab:null},held:null,selected:null,clipStage:'old',noteHand:false,noteBack:false,agreed:false,clipAck:null,voice:'阿岚的便条 · 18:20',msg:copy.start,nightMin:0,radioLeft:1,radioOn:false,freq:900,verified:'',rumor:false,lamp:false,served:false,meal:false,misses:0,pos:0,angle:15,rounds:0,wh:0,phone:false,paper:false,ledger:[],focus:'',ending:null});
-let S=blank(),audio=false,ctx=null; const C=()=>cases[S.seed], MAX_WH=.72;
+const POS_NAMES=['左侧','中间','右侧'];
+const blank=(seed=0,prev=null)=>({p:'prep',seed:((seed%cases.length)+cases.length)%cases.length,prev,money:32,slots:{table:null,drawer:null,cab:null},held:null,selected:null,clipStage:'old',noteHand:false,noteBack:false,agreed:false,clipAck:null,voice:'阿岚的便条 · 18:20',msg:copy.start,nightMin:0,radioLeft:1,radioOn:false,freq:900,verified:'',rumor:false,lamp:false,served:false,meal:false,misses:0,pos:0,angle:15,rounds:0,mwh:0,baseline:null,solarLog:[],phone:false,paper:false,ledger:[],focus:'',ending:null});
+let S=blank(),audio=false,ctx=null; const C=()=>cases[S.seed];
 function tell(t,by='你在房间里'){S.msg=t;S.voice=by}
 function fit(item,slot){return GOODS[item].size.every((v,i)=>v<=BAY[slot].size[i])}
 function loc(key){return Object.keys(S.slots).find(k=>S.slots[k]===key)}
@@ -111,33 +117,77 @@ function meet(){
  S.nightMin+=meetCost();S.agreed=true;S.clipStage='ack';S.clipAck=hm(18*60+55,S.nightMin);
  tell(S.meal?'阿岚从椅背后探过来。她把试条抽出来，沿中缝撕下一角，夹到右边：“嗯，没电我就看这儿。”':'你在玄关叫住阿岚，等她把包放下。她抽出试条，沿中缝撕下一角夹回右边：“行，没电我看这儿。”','家门 · 第二下');
 }
-function watts(){return Math.round(10*C().weather*.70*C().shade[S.pos]*Math.max(0,Math.cos((S.angle-C().best)*Math.PI/180))*10)/10}
-function charge(){if(S.rounds>=2)return;const w=watts(),gain=w/6*.82;S.wh+=gain;S.rounds++;S.lastW=w;S.ledger.push('第'+S.rounds+'段充电：'+w.toFixed(1)+' W，存入 '+gain.toFixed(2)+' Wh。');tell('十分钟过去。功率计读 '+w.toFixed(1)+' W，缓冲电源向手机实际送入约 '+gain.toFixed(2)+' Wh。'+(S.wh+1e-7>=MAX_WH?'开机指示亮了。':'开机指示仍然暗着。'),'窗台 · '+C().sun)}
+const radians=x=>x*Math.PI/180;
+const fmtWh=mwh=>(mwh/1000).toFixed(3);
+const fmtW=w=>w.toFixed(2);
+const bootReady=()=>S.mwh>=PLATE.mwhBoot;
+const lightBlock=(round=S.rounds)=>C().blocks[Math.min(C().blocks.length-1,round)];
+const apertures=()=>CASE_FRAME.map(([a,b])=>[Math.max(a,C().curtain[0]),Math.min(b,C().curtain[1])]).filter(([a,b])=>a<b);
+function optics(pos=S.pos,angle=S.angle,round=S.rounds){
+ const light=lightBlock(round),xs=PLATE.rails[pos],theta=radians(angle),az=radians(light.az),el=radians(light.el);
+ // The board sits on a fixed indoor pivot. z increases into the apartment, h is above the glazing sill.
+ // A ray at a point on the tilted board reaches the glass at x - z*tan(az); it must land between sill and header.
+ const shift=Math.tan(az),elev=Math.tan(el)/Math.cos(az),cp=Math.cos(theta),sp=Math.sin(theta);
+ const left=xs-PLATE.width/2,right=xs+PLATE.width/2,z0=PLATE.z-PLATE.depth/2*cp,dz=PLATE.depth*cp/PLATE.rows;
+ const slits=apertures(),rows=[];
+ let f=0;
+ for(let i=0;i<PLATE.rows;i++){
+  const u=PLATE.depth*((i+.5)/PLATE.rows-.5),z=PLATE.z+u*cp,fromH=PLATE.h+u*sp+z*elev;
+  const bands=fromH>=0&&fromH<=PLATE.windowH?slits.map(([a,b])=>[Math.max(left,a+z*shift),Math.min(right,b+z*shift)]).filter(([a,b])=>a<b):[];
+  f+=bands.reduce((sum,[a,b])=>sum+b-a,0)/PLATE.width/PLATE.rows;
+  rows.push({z:z0+i*dz,dz,bands});
+ }
+ // POA beam: DNI times cos(incidence) on the tilted surface. The direct-light area approximation intentionally omits cell mismatch.
+ const coverage=Math.min(1,Math.max(0,f));
+ const incidence=Math.max(0,Math.cos(el)*Math.cos(az)*sp+Math.sin(el)*cp);
+ const dir=light.dni*incidence*coverage*.77,sky=light.dhi*(1+cp)/2*.56; // assumed effective glass transmission/view, not weather/product data
+ const w=Math.round(100*PLATE.dcRated*(dir+sky)/1000)/100;
+ const gain=w>=PLATE.minInput?Math.round(w*(PLATE.minutes/60)*PLATE.conversion*1000):0;
+ return {light,left,right,z0,dz,rows,shift,slits,coverage,incidence,w,gain,pos,angle,turn:Math.min(round,1)};
+}
+function watts(){return optics().w}
+function charge(){
+ if(S.rounds>=2)return;
+ const m=optics();S.mwh+=m.gain;S.rounds++;
+ S.solarLog.push({pos:m.pos,angle:m.angle,watts:m.w,gain:m.gain,cover:Math.round(m.coverage*100),start:hm(6*60+50,(S.rounds-1)*PLATE.minutes)});
+ S.ledger.push('第'+S.rounds+'段充电：'+fmtW(m.w)+' W，电池存入 '+fmtWh(m.gain)+' Wh。');
+ tell('十分钟过去。功率表记 '+fmtW(m.w)+' W，电池收到 '+fmtWh(m.gain)+' Wh。'+(bootReady()?'开机指示亮了。':'开机指示仍然暗着。'), '窗台 · '+m.light.label);
+}
 function summary(path){
- const phone=path==='phone'&&S.wh+1e-7>=MAX_WH,paper=path==='paper',known=!!S.verified,timely=phone&&S.rounds<=1;
+ const phone=path==='phone'&&bootReady(),paper=path==='paper',known=!!S.verified,timely=phone&&S.rounds<=1;
  let title,text;
  if(phone&&known){title=timely?'正好赶上那一站':'两个人，同一扇门';text='你发出「'+C().time+'，'+C().place+'」。'+(timely?'07:00。阿岚在换乘站看见了消息，从靠近供水点的出口下车。':'07:10。阿岚已经坐过一站，但地点是准的，你们最终在标牌下碰了头。')}
  else if(phone){title='有声音，没地址';text='手机亮了。你没拿转述当准信，只说“还不知道在哪”。阿岚回了一个好。'}
  else if(paper&&known&&S.agreed){title='一张纸也能抵达';text='回家取杯子时，阿岚按昨晚的约定翻开门夹。纸上有确切地点。虽然多走一程，却没错过。'}
  else if(paper&&known){title='写对了，没送到';text='地点、时间都抄对了。你把纸条放进门夹，却没和阿岚约过这个地方。到结算时，还不知道她是否看到了。'}
  else{title='走廊里错过的脚步';text='你没有留下核实过的地点。阿岚决定先在家门口等；楼下的消息晚一些才能对上。'}
- return {title,text,phone,paper,known,timely,agreed:!!S.agreed,route:path,money:S.money,meal:S.meal,served:S.served,wh:S.wh,night:S.nightMin,verified:S.verified}
+ return {title,text,phone,paper,known,timely,agreed:!!S.agreed,route:path,money:S.money,meal:S.meal,served:S.served,mwh:S.mwh,night:S.nightMin,verified:S.verified}
 }
-function finish(path){if(path==='phone'&&S.wh+1e-7<MAX_WH)return;S.ending=summary(path);S.p='end';tell(S.ending.text,(S.ending.phone?hm(6*60+50,S.rounds*10):'07:15')+' · 回信');}
+function finish(path){if(path==='phone'&&!bootReady())return;S.ending=summary(path);S.p='end';tell(S.ending.text,(S.ending.phone?hm(6*60+50,S.rounds*10):'07:15')+' · 回信');}
+function boardFront(m,w){
+ const h=4+28*Math.sin(radians(m.angle)), y=-h;
+ const lines=Array.from({length:7},(_,i)=>{const x=(i+1)*w/8;return '<path d="M'+x.toFixed(1)+' '+y.toFixed(1)+'v'+h.toFixed(1)+'" stroke="#98b0ad" stroke-width="1.1"/>'}).join('');
+ return '<path d="M0 0h'+w+'m-1-2-8 5m'+(w+3)+'-5l7 5" stroke="#554d43" stroke-width="3" fill="none"/><rect y="'+y.toFixed(1)+'" width="'+w+'" height="'+h.toFixed(1)+'" fill="#536f7c" stroke="#313f42" stroke-width="2"/>'+lines+'<path d="M1 '+(y+2).toFixed(1)+'h'+(w-2).toFixed(1)+'" stroke="#d7d6a7" opacity="'+(.26+m.coverage*.64).toFixed(2)+'"/><path d="M1 1l5 5h55" fill="none" stroke="#535b54"/><rect x="50" y="3" width="21" height="8" rx="2" fill="#5e655a"/>';
+}
 function sceneArt(){
- const isNight=S.p==='night',isDawn=S.p==='dawn'||S.p==='end',pre=S.p==='prep';
+ const m=optics(), winX=x=>x*306/126, isNight=S.p==='night',isDawn=S.p==='dawn'||S.p==='end',pre=S.p==='prep';
  let city='';
  const towers=[[0,103,30],[25,78,32],[53,119,39],[87,90,34],[113,114,24],[132,72,27],[155,99,38],[188,121,32],[211,84,31],[235,111,34],[265,68,28],[293,88,30]];
  for(const [x,y,w] of towers){city+='<path d="M'+x+' 165V'+y+'h'+w+'V165z" fill="var(--building)"/>';for(let yy=y+6;yy<160;yy+=10)for(let xx=x+4;xx<x+w-3;xx+=8){const lit=(xx*3+yy*5)%17<4;city+='<rect x="'+xx+'" y="'+yy+'" width="3.2" height="4" fill="'+(isNight?(lit?'#d6ab76':'#33485a'):(lit?'#d6b29a':'#718793'))+'" opacity=".87"/>'}}
  const shape=(id,x,y,scale=1)=>'<use href="#art-'+id+'" transform="translate('+x+' '+y+') scale('+scale+')"/>';
  const prop=(slot,x,y,k)=>S.slots[slot]?shape(S.slots[slot],x,y,k||1):'';
- const beam=isDawn?'<path class="sunwash" d="M79 183L129 178 459 345 387 345z M171 184l68 -11 328 171 -92 0z" fill="#ffdd9a" opacity=".27"/>':pre?'<path d="M74 183l148 0 159 154 -205 0z" fill="#fbc28b" opacity=".12"/>':'';
+ const litGlass=isDawn?m.slits.map(([a,b])=>'<rect x="'+winX(a).toFixed(1)+'" y="0" width="'+winX(b-a).toFixed(1)+'" height="166" fill="#ffe2a6" opacity=".17"/>').join(''):'';
+ // The front room illustration shares the close-up aperture/furniture coordinates, but its cast beams are impressionistic.
+ const beam=isDawn?m.slits.map(([a,b])=>{const l=38+winX(a),r=38+winX(b),dx=m.shift*98;return '<path class="sunwash" d="M'+l+' 209 L'+r+' 209 L'+(r+dx)+' 290 L'+(l+dx)+' 290Z" fill="#ffdd9a" opacity=".28"/>'}).join(''):pre?'<path d="M74 183l148 0 159 154 -205 0z" fill="#fbc28b" opacity=".12"/>':'';
+ const frameBars=CASE_FRAME.slice(0,2).map(([a,b],i)=>'<rect x="'+winX(b).toFixed(1)+'" y="0" width="'+winX(CASE_FRAME[i+1][0]-b).toFixed(1)+'" height="166" fill="var(--glass)" stroke="#5f544c" stroke-width="1"/>').join('');
+ const lx=winX(C().curtain[0]),rx=winX(C().curtain[1]);
+ const curtains='<path d="M-8-14h321" stroke="#564b44" stroke-width="4"/><g fill="var(--woodHi)" stroke="#65554e" stroke-width="1.2"><path d="M-5-10h'+(lx+5)+'V172H-5Z"/><path d="M'+rx+'-10H312V172H'+rx+'Z"/></g><path d="M'+(lx-4)+'-7v173 M'+(rx+4)+'-7v173" stroke="#c4a27f" opacity=".75"/>';
  const glow=isNight&&S.lamp?'<ellipse cx="425" cy="274" rx="212" ry="116" fill="url(#glow)"/>':'';
- const streetlight=pre?'<circle cx="260" cy="75" r="12" fill="#ffe3aa" opacity=".9"/>':isDawn?'<circle cx="94" cy="78" r="12" fill="#fff1ba"/>':'<path d="M220 37a10 10 0 1 0 12 13 11 11 0 0 1-12-13z" fill="#d9dbca"/>';
+ const streetlight=pre?'<circle cx="260" cy="75" r="12" fill="#ffe3aa" opacity=".9"/>':isDawn?'<circle cx="'+(153-m.light.az*2.7)+'" cy="'+(112-m.light.el*1.7)+'" r="12" fill="#fff1ba"/>':'<path d="M220 37a10 10 0 1 0 12 13 11 11 0 0 1-12-13z" fill="#d9dbca"/>';
  const clipArt='<g transform="translate(20 173)"><path d="M0 0h64v32H0z" fill="#715948" stroke="#453b33"/><path d="M4 9h26v20H4z" fill="'+(S.clipStage==='old'?'#c6aa81':'#edc77d')+'" stroke="#a78864"/><path d="M6 12l17 0m-17 5h13" stroke="#9d744e" opacity=".7"/><path d="M36 9h24v20H36z" fill="'+(S.agreed?'#d4cfaa':'none')+'" stroke="#e1bd87" '+(S.agreed?'':'stroke-dasharray="2 2"')+'/>'+(S.agreed?'<path d="M40 17l4 4 8-9" stroke="#647c62" stroke-width="1.8" fill="none"/>':'')+'<path d="M10 4h14v9H10zM41 4h14v9H41z" fill="#a5ab98" stroke="#655f51"/></g>';
  const dispatchCard=((isNight&&S.verified==='door')||isDawn&&S.verified==='door')?'<g transform="translate(53 85) rotate(3)"><rect width="38" height="48" fill="#ead8ac" stroke="#75604e"/><path d="M6 11h24M6 17h24M6 24h21" stroke="#927c5d"/><circle cx="26" cy="34" r="7" fill="none" stroke="#ad6152" stroke-width="2"/></g>':'';
  const keysArt=(isNight&&S.nightMin<15)?'<g transform="translate('+ (S.meal?'245 278':'686 317') +') rotate(-12)" stroke="#a58c63" stroke-width="2"><circle cx="0" cy="0" r="5" fill="#7a7570"/><path d="M4 0h14l-1 4h-3v2m-13-3 9 5-2 4h-3" fill="none"/></g>':'';
- let panelX=72+S.pos*70, py=238, ang=isDawn?-S.angle:-11;
+ const panelWidth=winX(PLATE.width), panelX=38+winX(m.left);
  return '<svg viewBox="0 0 860 450" role="img" aria-label="东向公寓剖面；窗、餐桌、收音机、抽屉、地柜、家门在各自的位置。">'+
  '<defs><linearGradient id="wall" x2=".15" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="var(--wallHi)"/><stop offset="1" stop-color="var(--wall)"/></linearGradient><linearGradient id="sky" x2="0" y2="1"><stop stop-color="var(--sky1)"/><stop offset="1" stop-color="var(--sky2)"/></linearGradient><linearGradient id="grain" x2="0" y2="1"><stop stop-color="var(--woodHi)"/><stop offset="1" stop-color="var(--wood)"/></linearGradient><radialGradient id="glow"><stop stop-color="#fff1b8" stop-opacity=".62"/><stop offset="1" stop-color="#f3c169" stop-opacity="0"/></radialGradient><pattern id="floorlines" width="56" height="21" patternUnits="userSpaceOnUse" patternTransform="skewX(-35)"><path d="M0 0h56m-27 0v21" stroke="#332d2a" opacity=".44" fill="none" stroke-width="2"/></pattern><pattern id="weave" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 1h7M1 0v7" stroke="#e1bd96" opacity=".22"/></pattern><pattern id="mesh" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 0l8 8M8 0L0 8" stroke="#55595a" opacity=".33" fill="none"/></pattern><clipPath id="pane"><rect x="0" y="0" width="306" height="166"/></clipPath>'+
  '<g id="art-water" stroke="#42585b" stroke-width="1.3"><g fill="#accac3"><path d="M1-1v-16q0-4 4-6v-4h6v4q4 2 4 6v16z"/><path d="M17-1v-16q0-4 4-6v-4h6v4q4 2 4 6v16z"/></g><g fill="#5c8887"><rect x="1" y="-14" width="14" height="7"/><rect x="17" y="-14" width="14" height="7"/></g><path d="M5-29h6m10 0h6" stroke="#ece3c5" stroke-width="4"/></g>'+
@@ -148,8 +198,7 @@ function sceneArt(){
  '<g transform="translate(38 51)"><rect x="-6" y="-6" width="319" height="178" fill="#655a52"/><g clip-path="url(#pane)"><rect width="306" height="166" fill="url(#sky)"/>'+streetlight+
  '<path d="M-10 120Q20 110 47 116T104 107t60 4 72-10 90 9v62H-10" fill="var(--building)" opacity=".55"/>'+city+
  '<path d="M0 145q70-2 125-13 108-16 186-39m-311 59q85-3 133-14 90-8 176-40" stroke="#465563" stroke-width=".8" fill="none"/>'+
- '<path d="M3 0l28 0-31 58zM215 0h18l-88 166h-18z" fill="#ffecc6" opacity=".12"/><rect x="248" width="58" height="166" fill="url(#mesh)"/></g><path d="M153 0v166M0 119h306" stroke="var(--glass)" stroke-width="5"/><path d="M153 0v166M0 119h306" stroke="#504e4f" stroke-width="1"/>'+
- '<path d="M-8-14h321" stroke="#564b44" stroke-width="4"/><g fill="var(--woodHi)" stroke="#65554e" stroke-width="1.2"><path d="M-3-10h33L16 61l6 112h-28z"/><path d="M282-10h26v184h-12l-8-100z"/></g><path d="M2-3l3 59m8-60-2 55m287-55-2 62" stroke="#c4a27f" opacity=".7"/><path d="M-8 169h322v8H-8z" fill="url(#grain)" stroke="#4f4946" stroke-width="2"/></g>'+
+ '<path d="M3 0l28 0-31 58zM215 0h18l-88 166h-18z" fill="#ffecc6" opacity=".12"/>'+litGlass+frameBars+'</g>'+curtains+'<path d="M-8 169h322v8H-8z" fill="url(#grain)" stroke="#4f4946" stroke-width="2"/></g>'+
  beam+'<g transform="translate(358 96)"><path d="M0 0l18-8 18 8" stroke="#696258" fill="none"/><rect width="57" height="66" fill="var(--room)"/><rect x="4" y="4" width="49" height="57" fill="#c6b498"/><rect x="8" y="9" width="41" height="41" fill="#98aaa3"/><path d="M8 45l13-15 8 7 10-18 10 23v8H8z" fill="#687a71"/><circle cx="18" cy="20" r="4" fill="#ddc8a1"/></g>'+
  '<g transform="translate(477 18)"><path d="M0 0v58" stroke="#514b42" stroke-width="2.3"/><path d="M-5 55h10v5h-10zM-25 77q5-18 25-20 21 2 25 20z" fill="var(--wood)" stroke="#534f47"/><ellipse cy="77" rx="24" ry="3" fill="var(--lamp)"/></g>'+
  '<g transform="translate(615 117) rotate(-3)"><rect x="-3" y="-4" width="52" height="62" fill="#8e765f"/><rect width="46" height="54" fill="'+(isNight&&!S.lamp?'#b4a68c':'#efdbad')+'"/><path d="M8 22h28m-28 7h22m-22 16h26" stroke="#88755c" stroke-width="2"/><text x="6" y="14" font-size="9" fill="#594b3a" font-family="monospace">FM '+(C().freq/10).toFixed(1)+'</text><circle cx="22" cy="2" r="3" fill="#a15546"/></g>'+
@@ -162,7 +211,7 @@ function sceneArt(){
  '<g transform="translate(99 282)"><path d="M2 0h212l28 17-235 3z" fill="var(--woodHi)" stroke="var(--room)" stroke-width="2.5"/><path d="M7 20l235-3v7L9 28z" fill="var(--wood)"/><path d="M13 24v81h8l6-82m186 0 4 75h8V20" fill="var(--wood)" stroke="var(--room)" stroke-width="2"/><path d="M43 1l94-1 21 9-94 4z" fill="#d0b899" opacity=".65"/><ellipse cx="61" cy="3" rx="15" ry="4" fill="#6e6f62"/><path d="M47 2q4 12 14 12 12 0 15-12z" fill="#b4b7a1" stroke="#686c5f"/><path d="M52 2l17-9" stroke="#725948" stroke-width="1.8"/>'+prop('table',145,3,1.24)+(S.p!=='prep'&&S.meal?'<ellipse cx="162" cy="6" rx="15" ry="4" fill="#71817c"/><path d="M148 5q5 11 14 11 9 0 14-11z" fill="#a3b7ac" stroke="#626b61"/>':'')+'</g>'+keysArt+
  '<g transform="translate(323 307)"><path d="M0 0l33-3 8 13-36 5zM4 13v43m31-48 2 44" fill="var(--woodHi)" stroke="var(--room)" stroke-width="4"/><path d="M32-5v-41l8-1v56" fill="var(--wood)" stroke="var(--room)" stroke-width="2"/></g>'+
  '<g transform="translate(37 219)"><path d="M2 5l3 12h16l3-12z" fill="#b38b64" stroke="#65574d"/><path d="M14 5q-13-2-8-16 8 6 9 14-1-15 5-21 5 10-4 23" fill="#658568"/></g>'+
- '<path d="M48 238h278v5H48zM55 243l12 10v-10m230 0 11 9v-9" fill="var(--woodHi)" stroke="var(--room)"/><g transform="translate('+panelX+' '+py+')"><path d="M-5 0h81" stroke="#554f44" stroke-width="4"/><g id="svgPanel" transform="rotate('+ang+')"><rect y="-9" width="68" height="11" fill="#516c78" stroke="#3d4a4b" stroke-width="2"/><path d="M11-9v11M23-9v11M35-9v11M47-9v11M59-9v11" stroke="#c5c9ab" stroke-width="1"/></g><path d="M0 0q-4 10 28 9h27" fill="none" stroke="#535b54"/><rect x="53" y="4" width="19" height="8" rx="2" fill="#5e655a"/></g>'+
+ '<path d="M45 245h291v5H45zM55 250l12 10v-10m236 0 11 9v-9" fill="var(--woodHi)" stroke="var(--room)"/><g id="roomPanel" transform="translate('+panelX.toFixed(1)+' 242)" data-w="'+panelWidth.toFixed(1)+'">'+boardFront(m,panelWidth)+'</g>'+
  '<path d="M639 331q17-17 27-9l4-9 5 9 5-6 1 11 5 3q-3 12-20 9-12 5-24 0-12-1-18-6 5 1 15-2z" fill="'+(isNight?'#33393d':'#595349')+'"/>'+
  glow+'<path d="M4 4h852v442H4z" fill="none" stroke="var(--room)" stroke-width="8"/>'+
  (isNight?'<rect x="9" y="8" width="842" height="432" pointer-events="none" fill="#112435" opacity="'+(S.lamp?'.10':'.23')+'"/>':'')+
@@ -197,11 +246,40 @@ function nightPanel(){
  h+='<div class="line"></div>'+btn('合上夜班簿，等日出 <span>→</span>','sunrise','full');
  return h;
 }
+function solarLog(){
+ return S.solarLog.map(o=>'<span>'+o.start+'　'+POS_NAMES[o.pos]+' / '+o.angle+'°　'+fmtW(o.watts)+' W → '+fmtWh(o.gain)+' Wh</span>').join('');
+}
 function dawnPanel(){
  if(S.focus==='clip')return clipPanel();
- const names=['靠框','中间','窗右侧'];let h=head('03 / 两个十分钟','跟着影子挪一格','阿岚 07:05 到换乘站。小板接着缓冲电源；挪位置、转倾角，先看功率，再押上十分钟。');
- h+='<div class="money"><span>手机已收到 / 本机开机余量</span><b>'+S.wh.toFixed(2)+' / '+MAX_WH.toFixed(2)+' Wh</b></div><div class="device"><b>窗内固定台面</b><div class="keys">'+names.map((v,i)=>key(v,'pos:'+i,S.pos===i)).join('')+'</div><label for="tilt" style="margin-top:8px">板面离水平面 <b id="deg"></b></label><input class="slider" id="tilt" type="range" min="0" max="85" step="1" value="'+S.angle+'"><div class="readout"><span>面板 USB 端实测</span><strong id="watt"></strong></div><div class="meterbar"><i id="bar"></i></div><div class="actions">'+btn(S.rounds<2?'按这个姿势充 10 分钟':'两个时段已过','charge','major',S.rounds<2?'':'disabled')+'</div></div><div class="hint">还剩 '+(2-S.rounds)+' 段。板留在窗内，不用探身。Wh 是送入电池的能量，W 是这一刻的功率。</div><div class="line"></div><div class="actions">'+btn('开机给阿岚发消息','phone',S.wh>=MAX_WH?'major':'',S.wh+1e-7<MAX_WH?'disabled':'')+btn('走到门夹前','clip')+'</div>';
+ let h=head('03 / 两个十分钟','跟着影子挪一格','阿岚 07:05 到换乘站。窗格在小板上投影；挪开它，再转支架。走时间只发生在按下充电之后。');
+ h+='<div class="money"><span>手机电池已收到 / 需达</span><b id="charge-total" class="'+(bootReady()?'power-ready':'power-blank')+'">'+fmtWh(S.mwh)+' / '+fmtWh(PLATE.mwhBoot)+' Wh</b></div>'+
+ '<div class="optics"><div class="optichead"><b>窗内台面 · 顶视光影尺</b><span id="sun-label"></span></div>'+
+ '<div class="optrack"><svg id="optical-rail" viewBox="0 0 380 139" role="img" aria-label="窗格投影和三处固定台面位置"></svg></div>'+
+ '<label class="sr" for="rail">小板在窗内的位置</label><input type="range" min="0" max="2" step="1" value="'+S.pos+'" id="rail" aria-valuetext="'+POS_NAMES[S.pos]+'"><div class="raillabs"><span>左侧</span><span>中间</span><span>右侧</span></div>'+
+ '<div class="device"><label for="tilt">板面离水平面 <b id="deg"></b></label><input class="slider" id="tilt" type="range" min="0" max="80" step="1" value="'+S.angle+'">'+
+ '<div class="solar-meters"><div class="readout"><span>被直光照亮</span><strong id="sunpct"></strong></div><div class="readout"><span>缓冲电源入口</span><strong id="watt"></strong></div></div><div class="meterbar"><i id="bar"></i></div>'+
+ '<div class="actions">'+key(S.baseline?'重记基线':'钉一张基线纸','pin')+btn(S.rounds<2?'按这个姿势充 10 分钟':'两个时段已过','charge','major',S.rounds<2?'':'disabled')+'</div><div id="comparison"></div></div>'+
+ '<div class="logbits">'+solarLog()+'</div></div>';
+ h+='<p class="hint">还可充 '+(2-S.rounds)+' 段。金色是直射，灰里还有一点散射。把板挪在窗内，不用探身。</p>'+
+ '<details class="charge-notes"><summary>功率表的背标</summary><p>这里的读数只代表本局。10 W 指虚构的 26 × 22 cm 小板的标称直流功率；隔着玻璃会少，窗格和帘子会挡光。模型将直光与少量散射相加；假设缓冲装置稳定启动需 0.60 W，充入手机时合计保留约 82%。例如 5.27 W × 10/60 小时 × 82% ≈ 0.720 Wh。</p></details><div class="line"></div>'+
+ '<div class="actions">'+btn('开机给阿岚发消息','phone',bootReady()?'major':'',bootReady()?'':'disabled')+btn('走到门夹前','clip')+'</div>';
  return h;
+}
+function opticalArt(m){
+ const X=x=>14+x*2.8,Y=z=>31+z*2.25,n=x=>x.toFixed(2),bend=z=>z*m.shift,tableDepth=43;
+ const panes=m.slits.map(([a,b])=>'<rect x="'+n(X(a))+'" y="27" width="'+n((b-a)*2.8)+'" height="8" fill="#c99e59"/><path d="M'+n(X(a))+' 35H'+n(X(b))+'L'+n(X(b+bend(tableDepth)))+' '+n(Y(tableDepth))+'H'+n(X(a+bend(tableDepth)))+'Z" fill="#efbb68" opacity=".29"/>').join('');
+ const graze=m.rows.map(row=>row.bands.map(([a,b])=>'<rect x="'+n(X(a))+'" y="'+n(Y(row.z))+'" width="'+n((b-a)*2.8)+'" height="'+n(row.dz*2.25+.10)+'" fill="#f1bb6e" opacity=".95"/>').join('')).join('');
+ const detents=PLATE.rails.map((x,i)=>'<g stroke="'+(i===S.pos?'#ffe0a2':'#8c9891')+'" fill="none"><path d="M'+n(X(x))+' 113v8"/><circle cx="'+n(X(x))+'" cy="122" r="4"/></g>').join('');
+ let wires='<path d="M'+n(X((m.left+m.right)/2))+' '+n(Y(m.z0+PLATE.rows*m.dz))+'q0 12 17 12t17 9" stroke="#a8b5a6" stroke-width="2" fill="none"/>';
+ return '<defs><clipPath id="topSill"><rect x="14" y="35" width="353" height="93"/></clipPath><pattern id="rainmat" patternUnits="userSpaceOnUse" width="8" height="8"><path d="M0 1H8M1 0V8" stroke="#6a786d" stroke-width=".6" opacity=".6"/></pattern></defs>'+
+ '<rect x="14" y="35" width="353" height="93" rx="3" fill="#354340"/><rect x="14" y="35" width="353" height="93" fill="url(#rainmat)"/>'+
+ '<rect x="14" y="27" width="353" height="8" rx="2" fill="#968275"/><path d="M14 19H367" stroke="#9dac9f" stroke-dasharray="2 4"/>'+
+ '<text x="15" y="15" fill="#c7cdb6" font-size="10" font-family="system-ui">玻璃朝东 / 俯视</text><text x="367" y="15" fill="#e7d5aa" text-anchor="end" font-size="10" font-family="system-ui">'+(m.light.az>=0?'↘':'↙')+' 光线</text>'+
+ '<g clip-path="url(#topSill)">'+panes+'</g>'+m.slits.map(([a,b])=>'<path d="M'+n(X(a))+' 31h'+n((b-a)*2.8)+'" stroke="#f0bd71" stroke-width="5"/>').join('')+
+ '<path d="M14 122H367" stroke="#81958b" opacity=".66"/>'+detents+wires+
+ '<rect x="'+n(X(m.left))+'" y="'+n(Y(m.z0))+'" width="'+n(PLATE.width*2.8)+'" height="'+n(PLATE.rows*m.dz*2.25)+'" fill="#243d50"/>'+graze+
+ '<path d="'+Array.from({length:7},(_,i)=>{const x=n(X(m.left+PLATE.width*(i+1)/8));return 'M'+x+' '+n(Y(m.z0))+'V'+n(Y(m.z0+PLATE.rows*m.dz));}).join('')+'" stroke="#294853" stroke-width=".8"/>'+
+ '<rect x="'+n(X(m.left))+'" y="'+n(Y(m.z0))+'" width="'+n(PLATE.width*2.8)+'" height="'+n(PLATE.rows*m.dz*2.25)+'" fill="none" stroke="#e2d6a4" stroke-width="2"/>';
 }
 function clipPanel(){
  const pre=S.p==='prep',night=S.p==='night',morning=S.p==='dawn',tri=S.clipStage==='trial',ack=S.agreed,canHold=morning||(!tri&&!ack),newNote=morning?(S.verified?C().time+' · '+C().place:'先在家门口等'):'没电时 · 看这里';
@@ -220,28 +298,48 @@ function clipPanel(){
  h+='<div class="line"></div><div class="actions">'+btn(pre?'回屋整理':morning?'回窗台':'回屋','backroom')+(night?btn('等日出','sunrise'):'')+'</div>';
  return h;
 }
-function endPanel(){const e=S.ending,p=S.prev;let h=head('04 / 今晨结算',e.title,'一户人的清晨，不是一个生存分数。看看究竟是哪件事改变了这封回信。');h+='<div class="results"><p><b>相约</b>'+(e.known?(e.verified==='radio'?'调频广播':'值班员纸条')+'核实时间和地点。':'没有核实地点，转述没被当作事实。')+'</p><p><b>联系</b>'+(e.phone?'手机送达。':'门夹留下了手写便条。')+' '+(e.agreed?'留条夹上曾收到阿岚的回夹。':'留条夹上没有阿岚的回夹。')+' 手机实际收到 '+e.wh.toFixed(2)+' Wh。</p><p><b>餐桌</b>'+(e.meal?'桌面空着，两人坐下吃饭。':'桌面让给物资，阿岚挪到椅边吃。')+'</p><p><b>一顿热汤</b>'+(e.served?'用掉 1 L，余下 1 L。':at('water')?'水买了但没取用；两瓶仍在原处。':'没有另取瓶装水，晚饭没能再添汤。')+'</p><p><b>零钱</b>留下 ¥'+e.money+'。'+(e.money>=8?'若早点摊仍只收现，够买两份。':'不到两份早点钱，可回家吃。')+'夜里核实／找物用了 '+e.night+' 个情景分钟。</p></div>';
- if(p)h+='<p class="hint">同一个夜晚，上次是「'+p.title+'」；这次'+(p.title===e.title?'走回了同一封信':'改写了回信')+'。手机能量差 '+(e.wh-p.wh>=0?'+':'')+(e.wh-p.wh).toFixed(2)+' Wh。</p>';
+function endPanel(){const e=S.ending,p=S.prev;let h=head('04 / 今晨结算',e.title,'一户人的清晨，不是一个生存分数。看看究竟是哪件事改变了这封回信。');h+='<div class="results"><p><b>相约</b>'+(e.known?(e.verified==='radio'?'调频广播':'值班员纸条')+'核实时间和地点。':'没有核实地点，转述没被当作事实。')+'</p><p><b>联系</b>'+(e.phone?'手机送达。':'门夹留下了手写便条。')+' '+(e.agreed?'留条夹上曾收到阿岚的回夹。':'留条夹上没有阿岚的回夹。')+' 手机实际收到 '+fmtWh(e.mwh)+' Wh。</p><p><b>餐桌</b>'+(e.meal?'桌面空着，两人坐下吃饭。':'桌面让给物资，阿岚挪到椅边吃。')+'</p><p><b>一顿热汤</b>'+(e.served?'用掉 1 L，余下 1 L。':at('water')?'水买了但没取用；两瓶仍在原处。':'没有另取瓶装水，晚饭没能再添汤。')+'</p><p><b>零钱</b>留下 ¥'+e.money+'。'+(e.money>=8?'若早点摊仍只收现，够买两份。':'不到两份早点钱，可回家吃。')+'夜里核实／找物用了 '+e.night+' 个情景分钟。</p></div>';
+ if(S.solarLog.length)h+='<div class="logbits" aria-label="本局功率记录">'+solarLog()+'</div>';
+ if(p)h+='<p class="hint">同一个夜晚，上次是「'+p.title+'」；这次'+(p.title===e.title?'走回了同一封信':'改写了回信')+'。手机能量差 '+(e.mwh-p.mwh>=0?'+':'')+fmtWh(e.mwh-p.mwh)+' Wh。</p>';
  h+='<p class="nextlead">再赌一次？</p><p class="hint">保留同一片云，只改一次摆放或挪板位置，看后果有没有变。</p><div class="actions">'+btn('同一夜，重新摆','replay','major')+btn('换一个早晨','new')+'</div>';
  return h;
 }
 function tune(sync=true){const el=$('tuner');if(!el)return;el.value=S.freq;$('freqval').textContent=(S.freq/10).toFixed(1);$('needle').style.left=(S.freq-880)/2+'%';$('wheel').style.transform='rotate('+((S.freq-880)*1.5-145)+'deg)';$('rquality').textContent=rquality();el.setAttribute('aria-valuetext',(S.freq/10).toFixed(1)+' 兆赫，'+rquality());if(sync)beep('tick')}
-function panelUpdate(){if(!$('tilt'))return;$('deg').textContent=S.angle+'°';$('watt').textContent=watts().toFixed(1)+' W';$('bar').style.width=Math.min(100,watts()*12)+'%';$('svgPanel').setAttribute('transform','rotate('+(-S.angle)+')');$('tilt').setAttribute('aria-valuetext',S.angle+' 度，'+watts()+' 瓦')}
+function panelUpdate(){
+ if(!$('tilt'))return;
+ const m=optics(),cover=Math.round(m.coverage*100);
+ $('deg').textContent=S.angle+'°';$('watt').textContent=fmtW(m.w)+' W';$('sunpct').textContent=cover+'%';$('bar').style.width=Math.min(100,m.w*12)+'%';
+ $('rail').value=S.pos;$('rail').setAttribute('aria-valuetext',POS_NAMES[S.pos]+'，直光 '+cover+'%，入口 '+fmtW(m.w)+' 瓦');
+ $('tilt').setAttribute('aria-valuetext',S.angle+' 度，'+fmtW(m.w)+' 瓦');$('tilt').value=S.angle;
+ $('sun-label').textContent=(S.rounds===2?'回看上一段 · ':'')+m.light.label;
+ $('optical-rail').innerHTML=opticalArt(m);
+ $('optical-rail').setAttribute('aria-label','窗格光线'+(m.light.az>=0?'向右':'向左')+'斜投，板在'+POS_NAMES[S.pos]+'，'+cover+'% 受到直射');
+ const front=$('roomPanel'),width=Number(front.dataset.w);front.setAttribute('transform','translate('+(38+m.left*306/126).toFixed(1)+' 242)');front.innerHTML=boardFront(m,width);
+ document.querySelectorAll('#scene .hot[data-act^="pos:"]').forEach(n=>n.classList.toggle('selected',n.dataset.act==='pos:'+S.pos));
+ const b=S.baseline;
+ if(!b){$('comparison').innerHTML='';return}
+ const delta=m.w-b.w,ways=[];
+ if(b.pos!==m.pos)ways.push('位置');
+ if(b.angle!==m.angle)ways.push('坡度');
+ $('comparison').innerHTML='<div class="solar-cmp"><b>基线纸</b> <span class="measures">'+POS_NAMES[b.pos]+' '+b.angle+'° · '+fmtW(b.w)+' W</span><br>'+
+ (b.round!==S.rounds?'时段变了，云影也变了，不把差值归到单一操作。':!ways.length?'姿势还没改。只挪一个位置，或只转坡度，再读表。':
+ '<span class="measures">'+(delta>=0?'+':'')+fmtW(delta)+' W</span> · '+(ways.length===1?'此时只改了'+ways[0]:'位置和坡度都变了')+'。')+'</div>';
+}
 function render(){
  document.body.dataset.phase=S.p;const i=STAGES.indexOf(S.p);$('phases').innerHTML=STEPS.map((s,n)=>'<span class="phase '+(n===i?'on':n<i?'done':'')+'" '+(n===i?'aria-current="step"':'')+'><span class="long">0'+(n+1)+' </span>'+s+'</span>').join('');
  $('voice').textContent=S.voice;$('say').textContent=S.msg;
  $('clock').textContent=S.p==='prep'?'18:20 · 供电中':S.p==='night'?hm(18*60+55,S.nightMin)+' · 停电':S.p==='dawn'?hm(6*60+50,S.rounds*10)+' · 日出':(S.ending.phone?hm(6*60+50,S.rounds*10):'07:15')+' · 回信';
- $('under').textContent=S.p==='prep'?(S.held?'手里：'+GOODS[S.held].name+'，点家具试放。':'东向窗 · 点带标记的物件'):(S.p==='night'?(S.lamp?'夹灯下能看清器物。':'应急天光 · 家具还在原处'):(S.p==='dawn'?C().sun+' · 同一扇窗，三条不一样的影子':'天亮了，房间还在。'));
+ $('under').textContent=S.p==='prep'?(S.held?'手里：'+GOODS[S.held].name+'，点家具试放。':'东向窗 · 点带标记的物件'):(S.p==='night'?(S.lamp?'夹灯下能看清器物。':'应急天光 · 家具还在原处'):(S.p==='dawn'?lightBlock().label+' · 看框边落到哪里':'天亮了，房间还在。'));
  let art=sceneArt(),hot='';
  const clipHot=(x,y)=>hotspot(S.agreed?'门夹 · 有回执':'旧门夹','clip',x,y,S.focus==='clip').replace('class="hot','class="hot clip-marker');
  if(S.p==='prep'||S.p==='night'){
  for(const [k,s] of Object.entries(BAY)){let label=s.name;if(S.p==='prep'&&S.held&&fit(S.held,k)&&!S.slots[k])label='＋'+label;hot+=hotspot(label,'bay:'+k,s.xy[0],s.xy[1],S.selected===k||S.focus===k)}
  hot+=clipHot(88.5,65);
  if(S.p==='night')hot+=hotspot('收音机','radio',53,44,S.focus==='radio')+hotspot('家门','door',89,39,S.focus==='door');
- }else if(S.p==='dawn')hot=hotspot('靠框','pos:0',11,49,S.pos===0)+hotspot('中间','pos:1',20,46,S.pos===1)+hotspot('窗右侧','pos:2',30,48,S.pos===2)+clipHot(88.5,65);
+ }else if(S.p==='dawn')hot=POS_NAMES.map((name,j)=>hotspot(name,'pos:'+j,(38+PLATE.rails[j]*306/126)*100/860,[49,39,54][j],S.pos===j)).join('')+clipHot(88.5,65);
  $('scene').innerHTML=art+hot;
  $('side').innerHTML=({prep:prepPanel,night:nightPanel,dawn:dawnPanel,end:endPanel})[S.p]();
- $('legend').innerHTML=(S.p==='prep'?['2 位住户','单格不堆叠','晴雨本局固定']:S.p==='night'?[S.verified?'地点已核实':'地点待核实',S.cellsUsed?'电池已换':'老电池',S.lamp?'夹灯已开':'窗外余光']:[C().sun,'10 W 标称板','窗内 / 非市电']).map(s=>'<span>'+s+'</span>').join('');
+ $('legend').innerHTML=(S.p==='prep'?['2 位住户','单格不堆叠','晴雨本局固定']:S.p==='night'?[S.verified?'地点已核实':'地点待核实',S.cellsUsed?'电池已换':'老电池',S.lamp?'夹灯已开':'窗外余光']:[lightBlock().label,'10 W 标称板','窗内 / 非市电']).map(s=>'<span>'+s+'</span>').join('');
  if(S.focus==='radio'&&S.p==='night')tune(false);if(S.p==='dawn')panelUpdate()
 }
 function beep(which){
@@ -296,7 +394,17 @@ let drag=null;
 document.addEventListener('pointerdown',e=>{if(e.target.id==='wheel'){e.preventDefault();e.target.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY,v:S.freq}}});
 document.addEventListener('pointermove',e=>{if(drag){S.freq=Math.max(880,Math.min(1080,Math.round(drag.v+((e.clientX-drag.x)-(e.clientY-drag.y))*.9)));tune()}});
 document.addEventListener('pointerup',()=>drag=null);document.addEventListener('pointercancel',()=>drag=null);
-document.addEventListener('input',e=>{if(e.target.id==='tuner'){S.freq=Number(e.target.value);tune()}if(e.target.id==='tilt'){S.angle=Number(e.target.value);panelUpdate()}});
+document.addEventListener('input',e=>{if(e.target.id==='tuner'){S.freq=Number(e.target.value);tune()}if(e.target.id==='tilt'){S.angle=Number(e.target.value);panelUpdate()}if(e.target.id==='rail'){S.pos=Number(e.target.value);panelUpdate()}});
+let sunDrag=null;
+function slideRail(e){
+ const svg=$('optical-rail'),r=svg.getBoundingClientRect(),x=((e.clientX-r.left)/r.width*380-14)/2.8;
+ let best=0;
+ for(let i=1;i<PLATE.rails.length;i++)if(Math.abs(PLATE.rails[i]-x)<Math.abs(PLATE.rails[best]-x))best=i;
+ if(S.pos!==best){S.pos=best;panelUpdate();beep('tick')}
+}
+document.addEventListener('pointerdown',e=>{const track=e.target.closest('#optical-rail');if(track&&e.isPrimary){sunDrag=e.pointerId;track.setPointerCapture(e.pointerId);slideRail(e)}});
+document.addEventListener('pointermove',e=>{if(sunDrag===e.pointerId)slideRail(e)});
+document.addEventListener('pointerup',e=>{if(sunDrag===e.pointerId)sunDrag=null});document.addEventListener('pointercancel',e=>{if(sunDrag===e.pointerId)sunDrag=null});
 function act(a){
  const [cmd,id]=a.split(':');const p=S.p;
  if(cmd==='pick'&&p==='prep'){S.focus='';S.held=S.held===id?null:id;tell(S.held?'拿起'+GOODS[id].name+'。把它试着放到屋里的家具上。':'暂时放回手边。')}
@@ -307,7 +415,8 @@ function act(a){
  if(cmd==='clip'&&p!=='end')openClip();if(cmd==='backroom')backroom();
  if(S.focus==='clip'){if(cmd==='flip')flipNote();if(cmd==='take-note')holdNote();if(cmd==='seat-note')seatNote();if(cmd==='meet')meet()}
  if(cmd==='listen'&&p==='night')listen();if(cmd==='door'&&p==='night')door();
- if(cmd==='sunrise'&&p==='night')dawn();if(cmd==='pos'&&p==='dawn'){S.noteHand=false;S.focus='panel';S.pos=Number(id);tell('把板挪到第 '+(S.pos+1)+' 段玻璃后。看功率计，不靠猜。','东窗 · 测量')}
+ if(cmd==='sunrise'&&p==='night')dawn();if(cmd==='pos'&&p==='dawn'){S.noteHand=false;S.focus='panel';S.pos=Number(id);tell('把板挪到窗台'+POS_NAMES[S.pos]+'。沿斜影找缺口，光表会变。','东窗 · 测量')}
+ if(cmd==='pin'&&p==='dawn'){const r=optics();S.baseline={pos:r.pos,angle:r.angle,w:r.w,round:S.rounds};tell('钉下基线。先只改一个位置或坡度。','窗台 · 横向对照')}
  if(cmd==='charge'&&p==='dawn')charge();if(cmd==='phone'&&p==='dawn')finish(cmd);
  if(cmd==='replay'&&p==='end'){const old=S.ending;S=blank(S.seed,old);tell('同一片云，同一座楼。你可以只改一件事。','再来一次')}
  if(cmd==='new'&&p==='end'){S=blank(S.seed+1);tell('换了天色，广播频点也会变。阿岚依旧想把饭吃完。','另一个早晨')}

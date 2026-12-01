@@ -6,17 +6,19 @@
 @media(max-width:360px){body{padding-left:5px;padding-right:5px}.main{padding:12px 9px}.mast small{font-size:.58rem}.top button{padding:.4rem .55rem}.tick{font-size:.6rem}.ticks{gap:2px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
 .mixlab{margin:12px 0 0;padding:11px 12px;border:1px solid #89977d;border-top:3px solid #49644d;background:repeating-linear-gradient(0deg,transparent 0 6px,#55684e0a 6px 7px),#e0e5cd}.mixlab h3{margin:.08rem 0 .25rem;font:750 1.24rem/1.3 var(--serif)}.mixmodes{display:flex;gap:5px;margin:.4rem 0}.mixmodes button{min-height:38px;padding:.4rem .65rem;font-size:.81rem}.mixmodes button[aria-pressed="true"]{color:#fff3ca;background:#344c3b}.mixrow{display:grid;grid-template-columns:2em 1fr;gap:5px;align-items:center;margin:.24rem 0}.mixrow>span{font-weight:750;font-size:.78rem;color:#3a4f3b}.mixrow svg{width:100%;height:18px;display:block;overflow:visible}.mixlab .breadcrumbs{font-size:.77rem;line-height:1.48;margin:.22rem 0;color:#3f503e}.mixactions{display:flex;gap:.35rem;align-items:center;flex-wrap:wrap;margin:.25rem 0}.mixactions button{font-size:.8rem;padding:.35rem .55rem;min-height:38px}.mixreadout{font:bold .82rem/1.4 var(--mono);color:#384f38}.receipt{padding:.45rem .65rem;background:#eeead2;border:1px dashed #9ba385;font-size:.86rem}.receipt b{font-family:var(--serif)}@media(max-width:760px){.mixmodes button,.mixactions button{min-height:44px}}
+ .shelf{display:flex;gap:.4rem;align-items:stretch;margin:12px 0 4px}.shelf button{flex:1;padding:.45rem .6rem;min-width:0;background:#e9e5ca}.shelf button[aria-pressed="true"]{color:#fff4cd;background:#405b46;border-color:#405b46}.shelf b{display:block;font-size:.9rem}.shelf span{display:block;font:700 .68rem var(--mono);letter-spacing:.08em}.gatebadge{padding:.45rem .65rem;background:#f0e0bf;border:1px solid #b99261;border-left:3px solid #a76b42;color:#633821;font-size:.89rem}.gatebadge.mxgate{margin:.3rem 0;font-size:.8rem;line-height:1.4;padding:.28rem .44rem}.gatebadge.closed{background:#f1d8c5;border-left-color:#943a2f}@media(max-width:760px){#app[data-phase="end"] .tape{display:none}}
 </style></head>
 <body>
 <nav class="top" aria-label="样例导航"><a href="index.html">‹ 返回四个样例</a><span class="sig">NIGHT SHIFT · SOUND EDITION</span><button type="button" id="sound" aria-pressed="false">声音：关</button></nav>
 <main class="book"><header class="mast"><span class="stamp">城市声场档案</span><small>DOMESTIC FIELD RECORDINGS<br>REEL D / TWO SIDES</small></header><div id="app" class="main"></div>
-<footer class="bottom"><details><summary>封套内页 · 规则、灵感与虚构边界</summary><p>这是用声音剪接做的家庭演习，而不是灾情预测。借鉴《星际拓荒》保留知识、重走同一时段的结构，以及《奥伯拉丁的回归》用零碎痕迹还原一件小事的手法。声音、文字、图形均为本样例原创；播放不联网，不录音，不调用麦克风。</p><p>本卷假设：片区支付服务进行安全维护，公交的在线票暂时不能核验；同日晚间局部停电，移动通信拥塞。没有证据表明本故事里的维护由密码算法被破解引起。纸票接受范围、车费、两条路、营业时间、等待时长和家人行程都是虚构设定，不是通用的现实数值或动作指引。</p><p>本地演算只跟踪两个可辨认的门廊和一个值班厅；两条进出动线不同，只计算在这些地点相遇。没有危险结局、真实交易或商业推荐。关声音也能读到全部线索。</p></details></footer></main>
+<footer class="bottom"><details><summary>封套内页 · 规则、灵感与虚构边界</summary><p>这是用声音剪接做的家庭演习，而不是灾情预测。借鉴《星际拓荒》保留知识、重走同一时段的结构，以及《奥伯拉丁的回归》用零碎痕迹还原一件小事的手法。声音、文字、图形均为本样例原创；播放不联网，不录音，不调用麦克风。</p><p>本卷假设：片区支付服务进行安全维护，公交的在线票暂时不能核验；同日晚间局部停电，移动通信拥塞。没有证据表明本故事里的维护由密码算法被破解引起。纸票接受范围、车费、两条路、营业时间、关廊安排、等待时长和家人行程都是虚构设定，不是通用的现实数值或动作指引。</p><p>本地演算只跟踪两个可辨认的门廊和一个值班厅；两条进出动线不同，只计算在这些地点开放时相遇。关廊卷里，一楼值班厅有单独的楼外入口，北廊不是住宅疏散出口。没有危险结局、真实交易或商业推荐。关声音也能读到全部线索。</p></details></footer></main>
 <div id="status" class="visually-hidden" role="status" aria-live="polite"></div>
 <script>
 'use strict';
 const CASES=[
  {id:'D01',name:'旧城 · 梅雨卷',mom:'N',home:2,bus:5,walk:17,cross:8,lobby:45,weather:'雨刚停过，铁皮檐上的水还在滴。',ticket:'你下班的那条线保留纸票。'},
- {id:'D02',name:'旧城 · 晚风卷',mom:'S',home:5,bus:3,walk:15,cross:9,lobby:49,weather:'风吹开了楼前的小旗，路面是干的。',ticket:'今天换了返程站，纸票仍在试行。'}
+ {id:'D02',name:'旧城 · 晚风卷',mom:'S',home:5,bus:3,walk:15,cross:9,lobby:49,weather:'风吹开了楼前的小旗，路面是干的。',ticket:'今天换了返程站，纸票仍在试行。'},
+ {id:'D03',name:'旧城 · 关廊卷',mom:'S',home:5,bus:3,walk:15,cross:9,lobby:49,weather:'风还是从同一边吹过来，但北边贴了张新告示。',ticket:'返程车仍接受纸票。',access:{gate:'N',close:12,alternate:'S'}}
 ];
 const G={N:'北门樟树廊',S:'南门小邮局',H:'一楼值班厅'},O=g=>g==='N'?'S':'N',BUDGET=18;
 const SITES=[
@@ -31,32 +33,58 @@ const ED={place:v=>'约在'+G[v],wait:()=>'双方等十八分钟',ticket:()=>'�
 const CLOCK=t=>'19:'+String(t).padStart(2,'0');
 const cash=cuts=>Object.keys(cuts).reduce((sum,k)=>sum+ITEM[k].cost,0);
 const describe=(k,v)=>ED[k](v);
-function people(c,cuts,gate){
- const mGate=cuts.place||c.mom, ms=c.home+(mGate!==c.mom?c.cross:0), me=ms+(cuts.wait?18:6);
- const homeGate=O(c.mom), us=(cuts.ticket?c.bus:c.walk)+(gate!==homeGate?c.cross:0);
- const mLobby=cuts.fallback?me+4:Math.max(c.lobby,me+4);
- return {mGate,ms,me,us,mLobby,homeGate,gate};
+// This tape's invented gate policy: no one can gather there at the closing minute or later.
+const closeAt=(C,g)=>C.access?.gate===g?C.access.close:Infinity;
+const accepts=(C,g,t)=>t<closeAt(C,g);
+const waitEnds=(C,g,t,len)=>Math.max(t,Math.min(t+len,closeAt(C,g)));
+function people(C,cuts,gate){
+ const mPlanGate=cuts.place||C.mom;
+ const mPlanAt=C.home+(mPlanGate!==C.mom?C.cross:0);
+ const mDiverted=!accepts(C,mPlanGate,mPlanAt);
+ const mGate=mDiverted?C.access.alternate:mPlanGate;
+ const ms=mPlanAt+(mDiverted?C.cross:0);
+ const mWanted=ms+(cuts.wait?18:6), me=Math.min(mWanted,closeAt(C,mGate)-1), mDepart=Math.min(mWanted,closeAt(C,mGate));
+ const homeGate=O(C.mom), us=(cuts.ticket?C.bus:C.walk)+(gate!==homeGate?C.cross:0);
+ const mLobby=cuts.fallback?mDepart+4:Math.max(C.lobby,mDepart+4);
+ const old={mGate,ms,me,us,mLobby,homeGate,gate};
+ return C.access?{...old,mPlanGate,mPlanAt,mDiverted,mDepart,firstClosed:!accepts(C,gate,us)}:old;
 }
-function simulate(c,cuts,gate,move='cross'){
- const p=people(c,cuts,gate),on=(g,t,end)=>g===p.mGate&&Math.max(t,p.ms)<=Math.min(end,p.me);
+function simulate(C,cuts,gate,move='cross'){
+ const p=people(C,cuts,gate);
+ const on=(g,t,end)=>g===p.mGate&&Math.max(t,p.ms)<=Math.min(end,p.me,closeAt(C,g)-1);
  let met=null,at=null,where=null,how='first',u2=p.us;
  if(on(gate,p.us,p.us)){met=p.us;where=gate}
  else if(move==='wait'){
-   u2=p.us+8;if(on(gate,p.us,u2)){met=Math.max(p.us,p.ms);where=gate;how='wait'}
+   u2=waitEnds(C,gate,p.us,8);
+   if(on(gate,p.us,u2)){met=Math.max(p.us,p.ms);where=gate;how='wait'}
  }else if(move==='cross'){
-   const g=O(gate);u2=p.us+c.cross+4;
-   if(on(g,p.us+c.cross,u2)){met=Math.max(p.us+c.cross,p.ms);where=g;how='cross'}
+   const g=O(gate), t=p.us+C.cross;
+   u2=waitEnds(C,g,t,4);
+   if(on(g,t,u2)){met=Math.max(t,p.ms);where=g;how='cross'}
  }
- if(met===null){at=u2+4; if(!cuts.fallback&&move!=='lobby') at=Math.max(at,35);met=Math.max(at,p.mLobby);where='H';how='lobby'}
- return {...p,met,where,how,move,cash:BUDGET-cash(cuts),meal:cuts.meal?(met<=30?'warm':'cold'):'home',lobbyArr:at};
+ if(met===null){
+   at=u2+4;
+   if(!C.access&&!cuts.fallback&&move!=='lobby')at=Math.max(at,35);
+   met=Math.max(at,p.mLobby);where='H';how='lobby'
+ }
+ const r={...p,met,where,how,move,cash:BUDGET-cash(cuts),meal:cuts.meal?(met<=30?'warm':'cold'):'home',lobbyArr:at};
+ return C.access?{...r,leftForLobby:u2}:r;
 }
-function baseline(c){return simulate(c,{},O(c.mom),'cross')}
-function evidence(c){const orig=baseline(c);return [
- {time:CLOCK(c.home),tag:'第一声',name:'伞骨磕到金属边',cue:'咔。屋檐回了一次声。',body:'妈妈从'+G[c.mom]+'进街。此前你们只说了「门口碰」。她在常走的那一侧等了六分钟。',sound:'rain'},
- {time:CLOCK(c.walk),tag:'第二声',name:'一串只有一个人的脚步',cue:'两短，一长。鞋底带回一点砂。',body:'你的在线车票没验过，随人行道走到'+G[O(c.mom)]+'。绕去另一个门还要'+c.cross+'分钟。两条巷道在门廊之间不相通。',sound:'steps'},
- {time:CLOCK(orig.met),tag:'第三声',name:'两把钥匙，终于碰在一起',cue:'叮、当。第二把比第一把沉。',body:'值班厅的玻璃门前，你们终于听见对方。没有人失踪。两人都试过找对方，只是没商量错过以后去哪。',sound:'keys'}
-]}
-let s={phase:'cover',ci:0,head:0,heard:new Set([0]),cuts:{},gate:null,move:null,previous:null,last:null,note:''};
+function baseline(C){return simulate(C,{},O(C.mom),'cross')}
+const accessCopy=C=>G[C.access.gate]+' '+CLOCK(C.access.close)+' 起停止开放；'+G[C.access.alternate]+'、'+G.H+'照常开放。';
+function evidence(C){
+ const orig=baseline(C);
+ const arrival={time:CLOCK(C.home),tag:'第一声',name:'伞骨磕到金属边',cue:'咔。屋檐回了一次声。',body:'妈妈从'+G[C.mom]+'进街。此前你们只说了「门口碰」。她在常走的那一侧等了六分钟。',sound:'rain'};
+ const steps={time:CLOCK(C.walk),tag:'第二声',name:'一串只有一个人的脚步',cue:'两短，一长。鞋底带回一点砂。',body:'你的在线车票没验过，随人行道走到'+G[O(C.mom)]+'。绕去另一个门还要'+C.cross+'分钟。两条巷道在门廊之间不相通。',sound:'steps'};
+ const join={time:CLOCK(orig.met),tag:'第三声',name:'两把钥匙，终于碰在一起',cue:'叮、当。第二把比第一把沉。',body:'值班厅的玻璃门前，你们终于听见对方。没有人失踪。两人都试过找对方，只是没商量错过以后去哪。',sound:'keys'};
+ if(!C.access)return [arrival,steps,join];
+ return [arrival,{time:CLOCK(C.access.close),tag:'关廊',name:'卷闸落下去以后',cue:'哗啦——砰。很短的回声。',body:'社区值班广播：'+accessCopy(C)+'原来在北廊等的人也离开；楼外人行道不限行。北廊只是一个室内候客点，不是住宅的疏散出口；录到的是它提前结束开放。',sound:'shutter'},
+ {...steps,tag:'改道',body:'你拎着袋子走到'+G[O(C.mom)]+'，只到卷闸外。天色还能看清地上的字：从楼外绕去另一扇门要 '+C.cross+' 分钟，到值班厅要 4 分钟。'},
+ {...join,tag:'相见'}];
+}
+const loadCase=()=>Math.max(0,CASES.findIndex(x=>'#'+x.id===location.hash.toUpperCase()));
+const fresh=(ci,phase='cover')=>({phase,ci,head:0,heard:new Set([0]),cuts:{},gate:null,move:null,previous:null,last:null,note:''});
+let s=fresh(loadCase());
 const app=document.querySelector('#app'),st=document.querySelector('#status');
 const c=()=>CASES[s.ci],el=(x)=>document.getElementById(x);
 let audioCtx=null,audioOn=false,spinTimer=null;
@@ -69,6 +97,7 @@ function sound(kind){const tp=app.querySelector('.tape');if(tp){tp.classList.rem
  else if(kind==='steps'){[0,.29,.63].forEach((d,i)=>{tone(t+d,135-i*6,.11,.08,'sine',65);rustle(t+d,.11,.045,540)})}
  else if(kind==='rain'){[0,.142,.4,.62].forEach((d,i)=>tone(t+d,850+i*110,.07,.024,'sine',330+i*30));rustle(t,.85,.045,1800)}
  else if(kind==='punch'){rustle(t,.09,.14,1250);tone(t+.09,550,.05,.036,'square',320);rustle(t+.12,.16,.045,1800)}
+ else if(kind==='shutter'){[0,.065,.13,.23].forEach(d=>rustle(t+d,.095,.058,1120));tone(t+.31,105,.19,.082,'triangle',42);rustle(t+.34,.17,.054,410)}
  else{rustle(t,.22,.075,3200);rustle(t+.21,.27,.048,2100)}}
 function reelSvg(){let reel=(x,k)=>'<g transform="translate('+x+' 43)"><circle r="32" fill="#26372d"/><circle r="27" fill="#bbbca1" stroke="#81917a" stroke-width="2"/><g class="reelturn '+k+'">'+Array.from({length:5},(_,i)=>'<g transform="rotate('+i*72+')"><path d="M-5 -11 Q-11 -27 3 -23 Q10 -20 6 -13Z" fill="#4a604e"/></g>').join('')+'<circle r="8" fill="#394d40"/><path d="M-5 0L5 0M0 -5L0 5" stroke="#c4c5a9" stroke-width="2"/></g></g>';return '<svg class="reels" viewBox="0 0 320 84" aria-hidden="true"><rect x="15" y="15" width="290" height="54" rx="21" fill="#8b967d"/><rect x="28" y="22" width="264" height="40" rx="16" fill="#334638"/><rect x="111" y="28" width="98" height="29" rx="4" fill="#a7ab8d"/><path d="M114 37 Q153 28 207 38L207 54L114 54Z" fill="#6c6749"/><path d="M116 41 Q172 48 205 37" fill="none" stroke="#cec495" stroke-width="1.2"/>'+reel(73,'')+reel(247,'other')+'</svg>'}
 function tape(side,tag){return '<div class="tape"><div class="jcard"><div class="jl"><b>等我八分钟</b><span>'+tag+' / '+side+' 面</span></div>'+reelSvg()+'</div><div class="tapefoot"><span>IEC / TYPE I · LOW NOISE</span><span>◉ ▬ ◉</span></div></div>'}
@@ -78,62 +107,112 @@ function title(sec,h,sub){return '<p class="kicker overline"><span class="chapte
 function section(l,r,short=false){return '<div class="section" data-short="'+(short?1:0)+'"><div class="left">'+l+'</div><div class="panel">'+r+'</div></div>'}
 function btn(a,txt,klass='',data=''){return '<button type="button" data-a="'+a+'" '+data+' class="'+klass+'">'+txt+'</button>'}
 function card(title,body,cap=''){return '<div class="frame">'+(cap?'<span class="op">'+cap+'</span>':'')+'<h2>'+title+'</h2><p class="bodycopy">'+body+'</p></div>'}
-function cover(){let b=baseline(c());return section(title('ARCHIVE / '+c().name,'等我八分钟','这不是拯救世界的磁带。你想把一个普通的晚上还给妈妈。')+tape('A',c().id),'<div class="casebox" data-cover><span class="op">卷封手记 / 逆放一次</span><h2>昨晚，两个人都到了「门口」。<br>谁也没看见谁。</h2><p class="bodycopy">最后一段录音来自 '+CLOCK(b.met)+'。玻璃门响了，两把钥匙碰在一起。迟到的不是人，是那句没说清楚的话。</p><div class="cutbox"><strong>把昨晚翻到 B 面。</strong><br>先听三个声音，再从昨日下午剪入两件小事。天黑以后，你要亲自选在哪儿等。</div><div class="buttons">'+btn('open','▷ 放入原带','major')+'</div><p class="small">单人 · 约 3–5 分钟 · 不限操作时间 · 默认静音，全部声音有文字</p></div>')}
-function listen(){let es=evidence(c()),e=es[s.head];return section(title('SIDE A / 留下的证词','昨晚留下三声','这卷磁带不会告诉你正确选项。它只记得两个人走过的路线。')+deck(es,'A'),'<span class="op">原带取样 '+String(s.head+1).padStart(2,'0')+' / 03</span><h2>'+e.name+'</h2><p class="letter">「'+e.cue+'」</p><p class="bodycopy">'+e.body+'</p><div class="buttons">'+btn('soundNow','↻ 重听这段')+(s.head<2?btn('head','听下一声 →','muteb','data-i="'+(s.head+1)+'"'):'')+'</div><hr style="border:0;border-top:1px dashed #999d83;margin:16px 0"><p class="small">已读 '+s.heard.size+' / 3 段。看字也算；想直接试可以跳过。</p><div class="buttons">'+btn('flip','翻到 B 面，剪进两件事','major')+'</div>')}
+function shelf(){
+ return '<div class="shelf" aria-label="选一盘磁带">'+CASES.map((C,i)=>btn('loadCover','<span>'+C.id+'</span><b>'+C.name.split(' · ')[1]+'</b>','','data-v="'+i+'" aria-pressed="'+(i===s.ci)+'"')).join('')+'</div>';
+}
+function cover(){
+ const C=c(),b=baseline(C);
+ return section(title('ARCHIVE / '+C.name,'等我八分钟','这不是拯救世界的磁带。你想把一个普通的晚上还给妈妈。')+tape('A',C.id)+shelf(),'<div class="casebox" data-cover><span class="op">卷封手记 / 逆放一次</span><h2>昨晚，两个人都到了「门口」。<br>谁也没看见谁。</h2><p class="bodycopy">最后一段录音来自 '+CLOCK(b.met)+'。玻璃门响了，两把钥匙碰在一起。'+(C.access?'早一些的录音里，另一扇门关上了。':'迟到的不是人，是那句没说清楚的话。')+'</p><div class="cutbox"><strong>把昨晚翻到 B 面。</strong><br>先听留下的声音，再从昨日下午剪入两件小事。天黑以后，你要亲自选在哪儿等。</div><div class="buttons">'+btn('open','▷ 放入原带','major')+'</div><p class="small">单人 · 每卷约 3–5 分钟 · 不限操作时间 · 默认静音，全部声音有文字</p></div>');
+}
+function listen(){
+ const es=evidence(c()),e=es[s.head],n=es.length;
+ return section(title('SIDE A / 留下的证词',n===3?'昨晚留下三声':'昨晚留下四声','这卷磁带不会告诉你正确选项。它只记得两个人走过的路线。')+deck(es,'A'),'<span class="op">原带取样 '+String(s.head+1).padStart(2,'0')+' / '+String(n).padStart(2,'0')+'</span><h2>'+e.name+'</h2><p class="letter">「'+e.cue+'」</p><p class="bodycopy">'+e.body+'</p><div class="buttons">'+btn('soundNow','↻ 重听这段')+(s.head<n-1?btn('head','听下一声 →','muteb','data-i="'+(s.head+1)+'"'):'')+'</div><hr style="border:0;border-top:1px dashed #999d83;margin:16px 0"><p class="small">已读 '+s.heard.size+' / '+n+' 段。看字也算；想直接试可以跳过。</p><div class="buttons">'+btn('flip','翻到 B 面，剪进两件事','major')+'</div>');
+}
 function cutsList(){let ks=Object.keys(s.cuts);return '<div aria-label="已经剪入的片段">'+[0,1].map(i=>ks[i]?'<div class="strip"><b>'+['Ⅰ','Ⅱ'][i]+'</b><span>'+describe(ks[i],s.cuts[ks[i]])+'</span>'+btn('remove','擦掉','muteb','data-k="'+ks[i]+'" aria-label="擦掉'+describe(ks[i],s.cuts[ks[i]])+'"')+'</div>':'<div class="strip"><b>'+['Ⅰ','Ⅱ'][i]+'</b><span class="soft">空白接头</span></div>').join('')+'</div>'}
 function justActions(site){let k=site.k,existing=Object.hasOwn(s.cuts,k),count=Object.keys(s.cuts).length,cost=cash(s.cuts),full=!existing&&count>=2,poor=!existing&&cost+site.cost>BUDGET,reason=full?'两个接头已经占满。先擦掉一个，或直接过到晚上。':poor?'今晚能自选的预算还差 ¥'+(cost+site.cost-BUDGET)+'。擦掉一个有花费的接头才能换。':'';if(k==='place')return '<div class="buttons">'+['N','S'].map(g=>btn('add',(s.cuts.place===g?'已剪入：':'定在')+G[g],s.cuts.place===g?'major':'accent','data-v="'+g+'" '+(full?'disabled':''))).join('')+'</div><p class="small">'+reason+'</p>';return '<div class="buttons">'+btn(existing?'remove':'add',existing?'擦掉这段':'＋ '+site.what,existing?'muteb':'accent','data-k="'+k+'" '+(full||poor?'disabled':''))+'</div><p class="small">'+reason+'</p>'}
-function edit(){let o=SITES[s.head];return section(title('SIDE B / 下午的空轨','给昨天剪两刀','沿着波形找五个时刻。每个接头只能改一件小事；两个都用掉也修不好整座城。')+deck(SITES,'B')+'<p class="navhint">波形只表示录音位置，不是灾害概率。两个接头可反复擦写。</p>','<div class="frame"><span class="op">'+o.time+' / '+o.tag+(o.cost?' · ¥'+o.cost:' · 不花钱')+'</span><h2>'+o.name+'</h2><p class="letter">「'+o.cue+'」</p><p>'+o.text+'</p>'+justActions(o)+'</div><div class="row"><span class="capsule">今晚可用 ¥'+(BUDGET-cash(s.cuts))+' / '+BUDGET+'</span><span class="state">接头 '+Object.keys(s.cuts).length+' / 2</span></div>'+cutsList()+'<div class="live" id="note">'+s.note+'</div><div class="buttons">'+btn('commit',Object.keys(s.cuts).length?'封带，走进晚上 →':'不剪接，按原样排演 →','major')+btn('reread','回听 A 面','muteb')+'</div>')}
-function streetArt(side){let flip=side==='S'?1:0;return '<svg class="illustr" role="img" aria-label="两处门廊和一楼值班厅的简图" viewBox="0 0 410 110"><defs><pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 5L5 0" stroke="#888f78" stroke-width=".6"/></pattern></defs><path d="M0 88H410M0 96H410" stroke="#90977d" stroke-width="1.5"/><g stroke="#52634e" fill="none" stroke-width="2"><path d="M30 84V46l22-15 24 15v38M28 48h51M39 84V58h26v26"/><path d="M312 84V46l22-16 24 16v38M309 48h55M322 84V58h26v26"/><path d="M145 85V38h95v47M137 39l58-16 52 16M165 85V58h21v27M204 85V58h21v27"/><path d="M82 80c25-14 34-14 57 0M249 80c24-14 39-14 60 0" stroke-dasharray="3 4"/></g><path d="M88 74v-22m-9 4c-7-5 1-12 5-11-1-9 9-12 13-4 7-1 11 7 6 11-3 4-9 4-12 3" fill="url(#hatch)" stroke="#5e7258"/><text x="21" y="104" fill="#334a39" font-size="9">N / 北门樟树廊</text><text x="156" y="104" fill="#334a39" font-size="9">H / 一楼值班厅</text><text x="298" y="104" fill="#334a39" font-size="9">S / 南门小邮局</text>'+(side?'<circle cx="'+(flip?335:53)+'" cy="71" r="5" fill="#ad5f24"/>':'')+'</svg>'}
-function cutReceipt(){let rows=Object.keys(s.cuts).map(k=>describe(k,s.cuts[k]));return rows.length?rows.join('；'):'空白，没有改动'}
-function route(){let C=c(),home=O(C.mom);return section(title('LIVE TAKE / 天色暗了','现在，由你走','两条进出巷道分开。你没法替妈妈走路，也看不到她的实时位置。')+streetArt('')+tape('B',C.id),'<span class="op">街口广播 / 19:00</span><h2>车载在线票临时验不过去。</h2><p class="bodycopy">'+C.weather+C.ticket+'手机信号时断时续，今晚不要指望再发定位。没人知道维护是否和早上的密码安全新闻有关。</p><p class="notice">你的接头：'+cutReceipt()+'。<br>你的出发点靠近'+G[home]+'；'+(s.cuts.ticket?'有纸票，能坐返程车':'没纸票，改走熟悉的人行道')+'。</p><h3>先去哪个门？</h3><div class="buttons">'+['N','S'].map(g=>{let p=people(C,s.cuts,g);return btn('gate','<b>'+G[g]+'</b><span>你约 '+CLOCK(p.us)+' 到'+(s.cuts.place===g?' · 两人约过这里':'')+'</span>','colbtn','data-v="'+g+'"')}).join('')+'</div><p class="small">地点按钮给的是你自己的预计抵达时间，不是妈妈的位置。</p>',true)}
-function empty(){const p=people(c(),s.cuts,s.gate);return section(title('LIVE TAKE / 空的门廊','还没看见她','每个决定会花掉真实的故事时间。这里不会显示她在哪儿。')+streetArt(s.gate)+tape('B',c().id),'<span class="op">'+CLOCK(p.us)+' / '+G[s.gate]+'</span><h2>廊下只有你一个人。</h2><p class="letter">「鞋跟落地。没有第二声。」</p><p>是早到了，还是晚了一步？下面三件事，你只能先做一件。</p><div class="buttons">'+btn('move','<b>原地再等</b><span>等 8 分钟，然后回厅</span>','colbtn','data-v="wait"')+btn('move','<b>走去另一门</b><span>走 '+c().cross+' 分钟，最多等 4 分钟</span>','colbtn','data-v="cross"')+btn('move','<b>直接回值班厅</b><span>走 4 分钟，留在厅里</span>','colbtn','data-v="lobby"')+'</div><p class="notice">你知道的约定：'+cutReceipt()+'。</p>',true)}
-function mealText(r){return r.meal==='warm'?'两份饼还烫手。':r.meal==='cold'?'饼留下了，已经凉了。':'回家把冰箱里的剩饭热一热。'}
+function edit(){const C=c();let o=SITES[s.head];const hint=!C.access?'':({place:'窗上的告示：'+accessCopy(C),wait:'等多久是两人的约定，不能让已关闭的北门重新开放。',fallback:'值班厅有独立的楼外入口，北门关闭不影响到这里。'}[o.k]||'');return section(title('SIDE B / 下午的空轨','给昨天剪两刀','沿着波形找五个时刻。每个接头只能改一件小事；两个都用掉也修不好整座城。')+deck(SITES,'B')+'<p class="navhint">波形只表示录音位置，不是灾害概率。两个接头可反复擦写。</p>','<div class="frame"><span class="op">'+o.time+' / '+o.tag+(o.cost?' · ¥'+o.cost:' · 不花钱')+'</span><h2>'+o.name+'</h2><p class="letter">「'+o.cue+'」</p><p>'+o.text+'</p>'+(hint?'<p class="gatebadge">'+hint+'</p>':'')+justActions(o)+'</div><div class="row"><span class="capsule">今晚可用 ¥'+(BUDGET-cash(s.cuts))+' / '+BUDGET+'</span><span class="state">接头 '+Object.keys(s.cuts).length+' / 2</span></div>'+cutsList()+'<div class="live" id="note">'+s.note+'</div><div class="buttons">'+btn('commit',Object.keys(s.cuts).length?'封带，走进晚上 →':'不剪接，按原样排演 →','major')+btn('reread','回听 A 面','muteb')+'</div>')}
+function streetArt(side,at=0){
+ const C=c(),closed=!accepts(C,'N',at);
+ return '<svg class="illustr" role="img" aria-label="两处门廊和一楼值班厅的简图'+(closed?'，北门关闭':'')+'" viewBox="0 0 410 110"><defs><pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 5L5 0" stroke="#888f78" stroke-width=".6"/></pattern></defs><path d="M0 88H410M0 96H410" stroke="#90977d" stroke-width="1.5"/><g stroke="#52634e" fill="none" stroke-width="2"><path d="M30 84V46l22-15 24 15v38M28 48h51M39 84V58h26v26"/><path d="M312 84V46l22-16 24 16v38M309 48h55M322 84V58h26v26"/><path d="M145 85V38h95v47M137 39l58-16 52 16M165 85V58h21v27M204 85V58h21v27"/><path d="M82 80c25-14 34-14 57 0M249 80c24-14 39-14 60 0" stroke-dasharray="3 4"/></g><path d="M88 74v-22m-9 4c-7-5 1-12 5-11-1-9 9-12 13-4 7-1 11 7 6 11-3 4-9 4-12 3" fill="url(#hatch)" stroke="#5e7258"/><text x="21" y="104" fill="#334a39" font-size="9">N / 北门樟树廊</text><text x="156" y="104" fill="#334a39" font-size="9">H / 一楼值班厅</text><text x="298" y="104" fill="#334a39" font-size="9">S / 南门小邮局</text>'+(closed?'<rect x="39" y="56" width="26" height="29" fill="#9c563e"/><path d="M39 62h26m-26 5h26m-26 5h26m-26 5h26m-26 5h26" stroke="#d6b695"/><text x="26" y="19" fill="#7b3126" font-size="11">已关廊</text>':'')+(side?'<circle cx="'+(side==='S'?335:53)+'" cy="'+(closed&&side==='N'?90:71)+'" r="4.8" fill="#ad5f24" stroke="#f7e5b6" stroke-width=".8"/>':'')+'</svg>';
+}
+function cutReceipt(){
+ const rows=Object.keys(s.cuts).map(k=>describe(k,s.cuts[k]));
+ return rows.length?rows.join('；'):'空白，没有改动';
+}
+function route(){
+ const C=c(),home=O(C.mom);
+ return section(title('LIVE TAKE / 天色暗了','现在，由你走','两条进出巷道分开。你没法替妈妈走路，也看不到她的实时位置。')+streetArt('')+tape('B',C.id),'<span class="op">街口广播 / 19:00</span><h2>车载在线票临时验不过去。</h2><p class="bodycopy">'+C.weather+C.ticket+'手机信号时断时续，今晚不要指望再发定位。没人知道维护是否和早上的密码安全新闻有关。</p>'+(C.access?'<p class="gatebadge"><strong>社区当晚告示：</strong>'+accessCopy(C)+'</p>':'')+'<p class="notice">你的接头：'+cutReceipt()+'。<br>你的出发点靠近'+G[home]+'；'+(s.cuts.ticket?'有纸票，能坐返程车':'没纸票，改走熟悉的人行道')+'。</p><h3>先去哪个门？</h3><div class="buttons">'+['N','S'].map(g=>{
+   const p=people(C,s.cuts,g);
+   const eta='你约 '+CLOCK(p.us)+' 到',link=s.cuts.place===g?' · 两人约过这里':'';
+   return btn('gate','<b>'+G[g]+'</b><span>'+eta+(p.firstClosed?'门外（已关）':'')+link+'</span>','colbtn','data-v="'+g+'"');
+ }).join('')+'</div><p class="small">地点按钮给的是你自己的预计抵达时间，不是妈妈的位置。</p>',true);
+}
+function empty(){
+ const C=c(),g=s.gate,p=people(C,s.cuts,g),closed=p.firstClosed;
+ const alt=O(g),altAt=p.us+C.cross,altClosed=!accepts(C,alt,altAt);
+ const wait=(!closed)?btn('move','<b>原地再等</b><span>'+(waitEnds(C,g,p.us,8)<p.us+8?'等到 '+CLOCK(closeAt(C,g))+' 关廊，再回厅':'等 8 分钟，然后回厅')+'</span>','colbtn','data-v="wait"'):'';
+ const go=btn('move','<b>'+((closed||C.access)?'沿楼外去'+(alt==='S'?'南':'北')+'门':'走去另一门')+'</b><span>走 '+C.cross+' 分钟'+(altClosed?' · 抵达时已关廊':'，最多等 4 分钟')+'</span>','colbtn','data-v="cross"');
+ const lobby=btn('move','<b>直接回值班厅</b><span>走 4 分钟，留在厅里</span>','colbtn','data-v="lobby"');
+ const cue=closed?'指尖敲在铁皮上。里面没有回声。':'鞋跟落地。没有第二声。';
+ const question=closed?'你可以从楼外绕到南门，或去另有入口的值班厅。你没收到妈妈的消息。':'是早到了，还是晚了一步？下面三件事，你只能先做一件。';
+ return section(title('LIVE TAKE / 空的门廊',closed?'这道门关了':'还没看见她','每个决定会花掉真实的故事时间。这里不会显示她在哪儿。')+streetArt(g,p.us)+tape('B',C.id),'<span class="op">'+CLOCK(p.us)+' / '+G[g]+(closed?'外':'')+'</span><h2>'+(closed?'卷闸外，只剩一块告示。':'廊下只有你一个人。')+'</h2><p class="letter">「'+cue+'」</p>'+(closed?'<p class="gatebadge">'+accessCopy(C)+'</p>':'')+'<p>'+question+'</p><div class="buttons">'+wait+go+lobby+'</div><p class="notice">你知道的约定：'+cutReceipt()+'。</p>',true);
+}
+function mealText(r){return r.meal==='warm'?'两份饼还烫手。':r.meal==='cold'?'饼留下了，已经凉了。':'没有留饼，你们把这笔钱省下来，回家吃顿简单的饭。'}
 function why(r){if(r.how==='first')return '你到时，她还在同一个门廊。';if(r.how==='wait')return '你没有马上折回，她在这八分钟里到了。';if(r.how==='cross')return '那一次折返恰好和她的等待重叠。';return s.cuts.fallback?'两人错过第一处，但第二集合点不是事后猜出来的。':'两人先后回到值班厅。先到的人只能继续等，直到另一人到了。'}
 function compareText(delta){return delta>0?'早了 '+delta+' 分钟':delta<0?'晚了 '+(-delta)+' 分钟':'还是同一分钟'}
-const MIXC={road:'#aeb49c',ride:'#879d83',search:'#ab9978',N:'#48715d',S:'#886b3b',H:'#6f6981',join:'#d99544'};
+const MIXC={road:'#aeb49c',ride:'#879d83',search:'#ab9978',N:'#48715d',S:'#886b3b',H:'#6f6981',closed:'#973f2c',join:'#d99544'};
 let mixClock=0,mixSide='B',mixTimer=null,mixStamp='';
 function atMinute(C,ed,r,t,who){
  if(t>=r.met)return {k:'join',label:'已在'+G[r.where]+'碰面'};
  if(who==='m'){
-   if(t<r.ms)return {k:'road',label:'在进街的路上'};
+   if(t<r.ms){
+     if(r.mDiverted&&t>=r.mPlanAt)return t===r.mPlanAt?{k:'closed',label:'约定的'+G[r.mPlanGate]+'已关，准备改道'}:{k:'road',label:'从关上的北门沿楼外绕向南门'};
+     return {k:'road',label:'在进街的路上'};
+   }
    if(t<=r.me)return {k:r.mGate,label:'在'+G[r.mGate]+'等你'};
    if(t<r.mLobby)return {k:ed.fallback?'road':'search',label:ed.fallback?'按约从第一处走回值班厅':'绕出去找人，尚未回厅'};
    return {k:'H',label:'在一楼值班厅等你'};
  }
  if(t<r.us)return {k:ed.ticket?'ride':'road',label:ed.ticket?'走有纸票的返程路线':'沿人行道赶往第一处'};
- if(t===r.us||(r.move==='wait'&&t<=r.us+8))return {k:r.gate,label:'在'+G[r.gate]+'等她'};
+ if(t===r.us&&r.firstClosed)return {k:'closed',label:'到'+G[r.gate]+'外，卷闸已落'};
+ if(t===r.us||(r.move==='wait'&&t<=waitEnds(C,r.gate,r.us,8)&&accepts(C,r.gate,t)))return {k:r.gate,label:'在'+G[r.gate]+'等她'};
+ if(r.move==='wait'&&t===closeAt(C,r.gate)&&r.us<t&&r.leftForLobby===t)return {k:'closed',label:'按告示离开已关闭的'+G[r.gate]};
  if(r.move==='cross'){
    if(t<r.us+C.cross)return {k:'road',label:'从外面绕去另一扇门'};
-   if(t<=r.us+C.cross+4)return {k:O(r.gate),label:'在'+G[O(r.gate)]+'等她'};
+   const g=O(r.gate), ar=r.us+C.cross;
+   if(t===ar&&!accepts(C,g,ar))return {k:'closed',label:'第二条路也只到已关闭的'+G[g]+'外'};
+   if(t<=waitEnds(C,g,ar,4)&&accepts(C,g,t))return {k:g,label:'在'+G[g]+'等她'};
  }
  if(r.lobbyArr!==null&&t>=r.lobbyArr)return {k:'H',label:'在一楼值班厅等她'};
- const wandering=!ed.fallback&&r.move!=='lobby'&&r.lobbyArr!==null&&r.lobbyArr===35&&t<31;
+ const wandering=!C.access&&!ed.fallback&&r.move!=='lobby'&&r.lobbyArr!==null&&r.lobbyArr===35&&t<31;
  return {k:wandering?'search':'road',label:wandering?'错过后还在外面找人':'在回值班厅的路上'};
 }
 function mxData(){const C=c(),b=baseline(C),r=mixSide==='A'?b:s.last;return {C,r,ed:mixSide==='A'?{}:s.cuts,max:Math.max(b.met,s.last.met)}}
 function lane(d,who){let runs=[],prev=null;for(let t=0;t<=d.max;t++){const k=atMinute(d.C,d.ed,d.r,t,who).k;if(k!==prev){runs.push({start:t,n:1,k});prev=k}else runs[runs.length-1].n++}
  let w=300/(d.max+1);return '<svg aria-hidden="true" viewBox="0 0 300 18" preserveAspectRatio="none"><rect width="300" height="16" fill="#d2d9c0"/>'+runs.map(x=>'<rect x="'+(x.start*w)+'" y="2" width="'+Math.max(.1,x.n*w-.5)+'" height="12" rx="1" fill="'+MIXC[x.k]+'"/>').join('')+'<path class="mxcursor" stroke="#20291f" stroke-width="2" vector-effect="non-scaling-stroke" d="M0 0v17"/></svg>'}
-function mixHtml(){const d=mxData();return '<section class="mixlab" aria-label="双声轨对照台"><span class="op">STEREO WITNESS / 双声部回放</span><h3>同一分钟，你们各在哪儿？</h3><div class="mixmodes"><button data-a="mxside" data-v="A" aria-pressed="'+(mixSide==='A')+'">A · 原来</button><button data-a="mxside" data-v="B" aria-pressed="'+(mixSide==='B')+'">B · 这次</button></div><div id="lanes"><div class="mixrow"><span>妈妈</span>'+lane(d,'m')+'</div><div class="mixrow"><span>你</span>'+lane(d,'u')+'</div></div><label class="mixreadout" for="mxhead">回放读头 · <output id="mxtime">19:00</output></label><input id="mxhead" type="range" min="0" max="'+d.max+'" value="'+mixClock+'" aria-label="双轨回放的分钟"><p class="breadcrumbs" id="mxwhere"></p><div class="mixactions">'+btn('mxplay','▷ 播放两声部')+btn('mxnext','跳到下一处变化')+'</div><div class="breadcrumbs">颜色只帮你定位；两条声轨怎样走，读头下方都有文字。</div></section>'}
+function mixHtml(){const d=mxData();return '<section class="mixlab" aria-label="双声轨对照台"><span class="op">STEREO WITNESS / 双声部回放</span><h3>同一分钟，你们各在哪儿？</h3><div class="mixmodes"><button data-a="mxside" data-v="A" aria-pressed="'+(mixSide==='A')+'">A · 原来</button><button data-a="mxside" data-v="B" aria-pressed="'+(mixSide==='B')+'">B · 这次</button></div><div id="lanes"><div class="mixrow"><span>妈妈</span>'+lane(d,'m')+'</div><div class="mixrow"><span>你</span>'+lane(d,'u')+'</div></div><label class="mixreadout" for="mxhead">回放读头 · <output id="mxtime">19:00</output></label><input id="mxhead" type="range" min="0" max="'+d.max+'" value="'+mixClock+'" aria-label="双轨回放的分钟"><p class="breadcrumbs" id="mxwhere"></p>'+(d.C.access?'<p class="gatebadge mxgate" id="mxgate"></p>':'')+'<div class="mixactions">'+btn('mxplay','▷ 播放两声部')+btn('mxnext','跳到下一处变化')+'</div><div class="breadcrumbs">颜色只帮你定位；两条声轨怎样走，读头下方都有文字。</div></section>'}
 function stopMix(){if(mixTimer!==null){clearInterval(mixTimer);mixTimer=null}const b=app.querySelector('[data-a="mxplay"]');if(b)b.textContent='▷ 播放两声部'}
 function softTap(m,u){if(!audioOn||!audioCtx||audioCtx.state!=='running')return;const t=audioCtx.currentTime+.012;if(m.k==='join'){tone(t,523,.22,.035);tone(t+.035,659,.27,.028);return}
- const pitches={N:440,S:392,H:293,road:170,search:210,ride:250};tone(t,pitches[m.k]||215,.10,.019,'sine');tone(t+.115,(pitches[u.k]||220)*.79,.12,.023,'triangle')}
-function mxUpdate(play=false){const a=el('mxhead');if(!a)return;const d=mxData();mixClock=Math.min(d.max,Math.max(0,mixClock));a.value=String(mixClock);const m=atMinute(d.C,d.ed,d.r,mixClock,'m'),u=atMinute(d.C,d.ed,d.r,mixClock,'u');const caption='妈妈：'+m.label+'。你：'+u.label+'。';a.setAttribute('aria-valuetext',CLOCK(mixClock)+'。'+caption);el('mxtime').textContent=CLOCK(mixClock);el('mxwhere').textContent=caption;const x=(mixClock+.5)*300/(d.max+1);app.querySelectorAll('.mxcursor').forEach(p=>p.setAttribute('d','M'+x+' 0v17'));const stamp=m.k+'/'+u.k;if(play&&stamp!==mixStamp)softTap(m,u);mixStamp=stamp}
+ const pitches={N:440,S:392,H:293,road:170,search:210,ride:250,closed:102};tone(t,pitches[m.k]||215,.10,.019,'sine');tone(t+.115,(pitches[u.k]||220)*.79,.12,.023,'triangle')}
+function mxUpdate(play=false){const a=el('mxhead');if(!a)return;const d=mxData();mixClock=Math.min(d.max,Math.max(0,mixClock));a.value=String(mixClock);const m=atMinute(d.C,d.ed,d.r,mixClock,'m'),u=atMinute(d.C,d.ed,d.r,mixClock,'u');const caption='妈妈：'+m.label+'。你：'+u.label+'。';a.setAttribute('aria-valuetext',CLOCK(mixClock)+'。'+caption);el('mxtime').textContent=CLOCK(mixClock);el('mxwhere').textContent=caption;const badge=el('mxgate');if(badge){const open=accepts(d.C,d.C.access.gate,mixClock);badge.textContent='北门状态：'+(open?'开放，'+CLOCK(d.C.access.close)+' 关廊':'已关廊；南门和值班厅开放');badge.classList.toggle('closed',!open)}const x=(mixClock+.5)*300/(d.max+1);app.querySelectorAll('.mxcursor').forEach(p=>p.setAttribute('d','M'+x+' 0v17'));const stamp=m.k+'/'+u.k;if(play&&stamp!==mixStamp)softTap(m,u);mixStamp=stamp}
 function mixAction(a,v){const d=mxData();if(a==='mxside'){mixSide=v;stopMix();mixStamp='';const node=app.querySelector('.mixlab');node.outerHTML=mixHtml();mxUpdate(true);app.querySelector('[data-a="mxside"][data-v="'+v+'"]').focus({preventScroll:true});return}
- if(a==='mxnext'){stopMix();const from=mixClock;if(mixClock>=d.max){mixClock=0}else{const prev=['m','u'].map(w=>atMinute(d.C,d.ed,d.r,from,w).k).join('/');do{mixClock++}while(mixClock<d.max&&['m','u'].map(w=>atMinute(d.C,d.ed,d.r,mixClock,w).k).join('/')===prev)}mxUpdate(true);announce(CLOCK(mixClock)+'。'+el('mxwhere').textContent);return}
+ if(a==='mxnext'){stopMix();const from=mixClock;if(mixClock>=d.max){mixClock=0}else{const sign=t=>d.C.access?String(accepts(d.C,d.C.access.gate,t)):'';
+ const key=t=>['m','u'].map(w=>atMinute(d.C,d.ed,d.r,t,w).k).join('/')+sign(t);
+ const prev=key(from);do{mixClock++}while(mixClock<d.max&&key(mixClock)===prev)}mxUpdate(true);announce(CLOCK(mixClock)+'。'+el('mxwhere').textContent);return}
  if(a==='mxplay'){if(mixTimer!==null){stopMix();return}if(mixClock>=d.max)mixClock=0;mxUpdate(true);app.querySelector('[data-a="mxplay"]').textContent='Ⅱ 暂停';mixTimer=setInterval(()=>{if(s.phase!=='end'||!el('mxhead')){stopMix();return}mixClock++;mxUpdate(true);if(mixClock>=mxData().max)stopMix()},230)}}
-function end(){let C=c(),r=s.last,b=baseline(C),delta=b.met-r.met,ks=Object.keys(s.cuts),before=s.previous;let story=r.where==='H'?'玻璃门第三次开了。这次，你认出了她的脚步。':'她还没喊你的名字，你先听见钥匙碰了一下。';let kLines=ks.map(k=>k==='place'?'两人把「门口」具体化为'+G[s.cuts.place]+'。':k==='wait'?'约定把她在第一处的等待从 6 分钟延至 18 分钟。':k==='ticket'?'纸票让你到近门的时间从 '+CLOCK(C.walk)+' 变为 '+CLOCK(C.bus)+'。':k==='fallback'?'约好的值班厅让她离开第一处后直接回厅，不再外出找人。':mealText(r));return section(title('MORNING / 两条时间线','天亮，验带','昨晚大家都平安。你改掉的是一次白等，还是一顿已经说好的晚饭？')+tape('B',C.id)+'<div class="chips"><div class="metric"><span>A 面 · 原来相见</span><b>'+CLOCK(b.met)+'</b></div><div class="metric"><span>B 面 · 这次相见</span><b>'+CLOCK(r.met)+'</b></div></div><div class="compare"><strong>和同一卷原带比，'+compareText(delta)+'。</strong>'+(before?' 上次排演是 '+CLOCK(before.met)+'；这次'+compareText(before.met-r.met)+'。':'')+'</div>'+mixHtml(),'<span class="op">末段 / '+G[r.where]+'</span><h2>'+story+'</h2><p class="bodycopy">'+why(r)+mealText(r)+'</p><ol class="tracks"><li>妈妈到'+G[r.mGate]+'：<b>'+CLOCK(r.ms)+'</b>。若未碰上，原本会守到 <b>'+CLOCK(r.me)+'</b>。</li><li>你到'+G[r.gate]+'：<b>'+CLOCK(r.us)+'</b>。'+(r.how==='first'?'两条轨道当场重合。':({wait:'你先在原地等。',cross:'你先走向另一扇门。',lobby:'你直接回厅。'}[r.move]))+'</li><li>相见：<b>'+CLOCK(r.met)+'</b> · '+G[r.where]+'。自选预算还剩 <b>¥'+r.cash+'</b>。</li></ol><details class="cutbox"><summary>打开剪接单：哪些东西真的被改了？</summary><p>'+(kLines.join(' ')||'你没有剪入任何准备。只有晚上的走法可能与 A 面不同。')+'</p><p class="small">这是一卷已知条件的反事实演习，不是现实事故统计。另一卷会换两个人的入街方向和抵达时间。</p></details><p class="receipt"><b>可从这盘带子带走：</b>下次和家人说「门口见」，试着分别说出同一个具体位置、等多久，以及错过后去哪。不用把现实地址填进游戏。</p><div class="buttons">'+btn('reedit','↶ 同卷重剪，比较上次','major')+btn('next','换一卷陌生的夜晚','muteb')+'</div>')}
-function render(focus=false){app.innerHTML=({cover,listen,edit,route,empty,end})[s.phase]();if(focus){const x=el('phase-title');x&&x.focus({preventScroll:true});if(window.scrollY>125)app.scrollIntoView({block:'start'})}}
+function end(){let C=c(),r=s.last,b=baseline(C),delta=b.met-r.met,ks=Object.keys(s.cuts),before=s.previous;const mFoot=r.mDiverted?'原定 '+CLOCK(r.mPlanAt)+' 到'+G[r.mPlanGate]+'，门已关，绕 '+C.cross+' 分钟后实际到另一门。 ':'';const uFoot=r.firstClosed?' 只到了卷闸外。':'';let story=r.where==='H'?'玻璃门第三次开了。这次，你认出了她的脚步。':'她还没喊你的名字，你先听见钥匙碰了一下。';let kLines=ks.map(k=>k==='place'?'两人把「门口」具体化为'+G[s.cuts.place]+'。':k==='wait'?'约定把她在第一处的等待从 6 分钟延至 18 分钟。':k==='ticket'?'纸票让你到近门的时间从 '+CLOCK(C.walk)+' 变为 '+CLOCK(C.bus)+'。':k==='fallback'?'约好的值班厅让她离开第一处后直接回厅，不再外出找人。':mealText(r));return section(title('MORNING / 两条时间线','天亮，验带','昨晚大家都平安。你改掉的是一次白等，还是一顿已经说好的晚饭？')+tape('B',C.id)+'<div class="chips"><div class="metric"><span>A 面 · 原来相见</span><b>'+CLOCK(b.met)+'</b></div><div class="metric"><span>B 面 · 这次相见</span><b>'+CLOCK(r.met)+'</b></div></div><div class="compare"><strong>和同一卷原带比，'+compareText(delta)+'。</strong>'+(before?' 上次排演是 '+CLOCK(before.met)+'；这次'+compareText(before.met-r.met)+'。':'')+'</div>'+mixHtml(),'<span class="op">末段 / '+G[r.where]+'</span><h2>'+story+'</h2><p class="bodycopy">'+why(r)+mealText(r)+'</p><ol class="tracks"><li>'+mFoot+'妈妈到'+G[r.mGate]+'：<b>'+CLOCK(r.ms)+'</b>。若未碰上，原本会守到 <b>'+CLOCK(r.me)+'</b>。</li><li>你到'+G[r.gate]+'：<b>'+CLOCK(r.us)+'</b>。'+uFoot+(r.how==='first'?'两条轨道当场重合。':({wait:'你先在原地等。',cross:'你先走向另一扇门。',lobby:'你直接回厅。'}[r.move]))+'</li><li>相见：<b>'+CLOCK(r.met)+'</b> · '+G[r.where]+'。自选预算还剩 <b>¥'+r.cash+'</b>。</li></ol><details class="cutbox"><summary>打开剪接单：哪些东西真的被改了？</summary><p>'+(kLines.join(' ')||'你没有剪入任何准备。只有晚上的走法可能与 A 面不同。')+'</p><p class="small">这是一卷已知条件的反事实演习，不是现实事故统计。换卷可能改动入街方向，也可能让某处不再能集合。</p></details><p class="receipt"><b>可从这盘带子带走：</b>下次和家人说「门口见」，试着分别说出同一个具体位置、等多久，以及错过后去哪。不用把现实地址填进游戏。</p><div class="buttons">'+btn('reedit','↶ 同卷重剪，比较上次','major')+btn('next','接着听下一卷','muteb')+btn('shelf','回卷架','muteb')+'</div>')}
+function render(focus=false){app.dataset.phase=s.phase;app.innerHTML=({cover,listen,edit,route,empty,end})[s.phase]();if(focus){const x=el('phase-title');x&&x.focus({preventScroll:true});if(window.scrollY>125)app.scrollIntoView({block:'start'})}}
 function playSelected(){const E=s.phase==='listen'?evidence(c()):SITES;sound(E[s.head]?.sound||'keys')}
 function setHead(i,viaRange=false){const items=s.phase==='listen'?evidence(c()):SITES;i=Math.max(0,Math.min(items.length-1,Math.round(Number(i)||0)));if(s.phase!=='listen'&&s.phase!=='edit')return;s.head=i;if(s.phase==='listen')s.heard.add(i);s.note='';render();if(viaRange)el('head')?.focus({preventScroll:true});else app.querySelector('[data-a="head"][data-i="'+i+'"]')?.focus({preventScroll:true});playSelected();announce(items[i].time+'，'+items[i].name)}
 function finish(g,m){s.last=simulate(c(),s.cuts,g,m);s.phase='end';mixSide='B';mixClock=s.last.us;mixStamp='';stopMix();render(true);mxUpdate(false);sound('keys');announce('验带：'+CLOCK(s.last.met)+'，'+G[s.last.where])}
-function act(a,d={}){let o,k,v;if(a.startsWith('mx')&&s.phase==='end'){mixAction(a,d.v);return}if(s.phase==='end')stopMix();if(a==='head'){setHead(Number(d.i));return}if(a==='soundNow'){playSelected();return}if(a==='open'||a==='reread'){s.phase='listen';s.head=0;s.heard.add(0);render(true);playSelected();return}
+function act(a,d={}){let o,k,v;if(a.startsWith('mx')&&s.phase==='end'){mixAction(a,d.v);return}if(s.phase==='end')stopMix();if(a==='head'){setHead(Number(d.i));return}if(a==='soundNow'){playSelected();return}
+ if(a==='loadCover'||a==='shelf'){
+   const ci=a==='shelf'?s.ci:Number(d.v);
+   if(!Number.isInteger(ci)||!CASES[ci])return;
+   s=fresh(ci);render(true);if(a==='loadCover')app.querySelector('[data-a="loadCover"][data-v="'+ci+'"]')?.focus({preventScroll:true});
+   announce('已选 '+c().name);return;
+ }
+ if(a==='open'||a==='reread'){s.phase='listen';s.head=0;s.heard.add(0);render(true);playSelected();return}
  if(a==='flip'||a==='reedit'){if(a==='reedit'&&s.last)s.previous={...s.last};s.phase='edit';s.head=0;s.note='';render(true);sound('paper');return}
  if(a==='add'){if(s.phase!=='edit')return;o=SITES[s.head];k=o.k;v=k==='place'?d.v:true;if(k==='place'&&!['N','S'].includes(v))return;if(!Object.hasOwn(s.cuts,k)&&Object.keys(s.cuts).length>=2)return;if(cash(s.cuts)-(s.cuts[k]?o.cost:0)+o.cost>BUDGET)return;s.cuts[k]=v;s.note='已剪入：'+describe(k,v)+'。';render();sound('punch');announce(s.note);app.querySelector('[data-a="commit"]')?.focus({preventScroll:true});return}
  if(a==='remove'){k=d.k;if(!Object.hasOwn(s.cuts,k))return;delete s.cuts[k];s.note='已擦掉，空出一个接头。';render();sound('paper');announce(s.note);app.querySelector('[data-a="commit"]')?.focus({preventScroll:true});return}
  if(a==='commit'){s.phase='route';s.gate=null;s.move=null;render(true);sound('rain');return}
- if(a==='gate'){if(s.phase!=='route'||!['N','S'].includes(d.v))return;s.gate=d.v;let p=people(c(),s.cuts,s.gate);if(p.mGate===s.gate&&p.us>=p.ms&&p.us<=p.me){finish(s.gate,'first');return}s.phase='empty';render(true);sound('steps');return}
- if(a==='move'){if(s.phase==='empty'&&['wait','cross','lobby'].includes(d.v))finish(s.gate,d.v);return}
- if(a==='next'){const ci=1-s.ci;s={phase:'listen',ci,head:0,heard:new Set([0]),cuts:{},gate:null,move:null,previous:null,last:null,note:''};render(true);playSelected();return}}
+ if(a==='gate'){if(s.phase!=='route'||!['N','S'].includes(d.v))return;s.gate=d.v;let p=people(c(),s.cuts,s.gate);if(!p.firstClosed&&p.mGate===s.gate&&p.us>=p.ms&&p.us<=p.me){finish(s.gate,'first');return}s.phase='empty';render(true);sound(p.firstClosed?'shutter':'steps');return}
+ if(a==='move'){
+   if(s.phase==='empty'&&['wait','cross','lobby'].includes(d.v)&&!(d.v==='wait'&&people(c(),s.cuts,s.gate).firstClosed))finish(s.gate,d.v);
+   return;
+ }
+ if(a==='next'){s=fresh((s.ci+1)%CASES.length,'listen');render(true);playSelected();return}}
 app.addEventListener('click',ev=>{const b=ev.target.closest('button[data-a]');if(b&&!b.disabled)act(b.dataset.a,b.dataset)});
 app.addEventListener('input',ev=>{if(ev.target.id==='mxhead'){stopMix();mixClock=Number(ev.target.value);mxUpdate(true);return}if(ev.target.id!=='head')return;const i=Number(ev.target.value),items=s.phase==='listen'?evidence(c()):SITES;ev.target.setAttribute('aria-valuetext',items[i].time+' '+items[i].tag);const w=app.querySelector('.band');if(w)w.outerHTML=wave(i+1,i,items.length);app.querySelectorAll('.ticks .tick').forEach((t,j)=>{t.dataset.active=String(Number(i===j));t.setAttribute('aria-pressed',String(i===j))})});
 app.addEventListener('change',ev=>{if(ev.target.id==='head')setHead(ev.target.value,true)});

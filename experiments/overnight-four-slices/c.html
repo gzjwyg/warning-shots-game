@@ -7,13 +7,67 @@
 :root{--ref:#e8b3dc;--ref-bg:#3b2e3a}.benchArea:not(:empty){padding:9px 13px;background:linear-gradient(100deg,#322939,#252e25 57%);border-top:1px solid #6e5a6b}.benchArea{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px}.seal{color:#e6cbe3;letter-spacing:.045em;font:750 .77rem/1.5 var(--mono)}.benchArea button{min-height:37px;padding:7px 9px;font-size:.79rem}.benchArea [aria-pressed=true]{color:var(--ref);border-color:var(--ref);background:var(--ref-bg)}.aGhost{position:absolute;z-index:4;pointer-events:none;border:2px dashed var(--ref);border-radius:6px;background:#a0719a22;box-shadow:inset 0 0 0 1px #241527;display:block;color:#221124;overflow:hidden}.aGhost b{display:inline-block;background:var(--ref);font:800 8px/1.2 var(--mono);padding:2px 4px;vertical-align:top}.aGhost:not(.same){animation:ink-on .22s ease-out}.benchLeft .right{position:static}.btnGroup{display:flex;gap:5px;flex-wrap:wrap}.btnGroup button[aria-pressed=true]{background:#434b36;color:var(--lime);border-color:var(--lime);font-weight:800}.btnGroup button{padding:6px 8px;min-height:42px;font-size:.8rem}.trayBench{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}.apartCard{min-width:0;padding:7px;background:#30382e;border:1px solid #57604e;border-radius:7px}.apartCard.anchor{background:#362f35;border-color:#745971}.apartCard .apartHead{display:flex;align-items:center;justify-content:space-between;gap:4px;padding-bottom:6px;font:800 .72rem var(--mono)}.apartCard.anchor .apartHead{color:var(--ref)}.apartCard.alt .apartHead{color:var(--lime)}.apartHead span{font-size:.65rem;font-weight:500;text-align:end}.microCab{position:relative;aspect-ratio:1.5;overflow:hidden;border:2px solid #161b16;border-radius:3px;background-color:#252c24;background-image:linear-gradient(90deg,#536151 1px,transparent 1px),linear-gradient(#536151 1px,transparent 1px);background-size:16.6667% 25%;background-position:top left}.microCab .laneBar{display:block;position:absolute;background:repeating-linear-gradient(135deg,#c9f06534 0 4px,#c9f06509 4px 8px);border-inline:1px dotted #b9cd83;pointer-events:none}.microCab .miniPiece{display:grid;place-items:center;position:absolute;border:1px solid #1a1f17;background:var(--piece);border-radius:3px;overflow:hidden;color:#192019;font:750 .72rem/1 var(--mono);text-align:center}.miniPiece svg{width:100%;height:100%;max-width:30px;max-height:26px}.miniPiece.target{z-index:2;border:2px solid #f5ffbc;box-shadow:0 0 0 1px #1c2817;filter:brightness(1.17)}.miniPiece.lift{outline:1px dashed #f29469;outline-offset:-2px;background:repeating-linear-gradient(135deg,#e0996266 0 3px,transparent 3px 6px),var(--piece)}.microFront{text-align:center;color:#b7c8a8;letter-spacing:.16em;font:800 9px/1.5 var(--mono)}.apartValue{display:block;margin:6px 0 3px;color:#e6f6c6;font:850 clamp(15px,2.2vw,22px)/1.15 var(--mono);white-space:nowrap}.apartCard.anchor .apartValue{color:#ecd6e9}.apartDesc{font-size:.76rem;line-height:1.4;color:#cbd2c0;margin:2px 0 4px;overflow-wrap:anywhere}.sealRec{width:100%;padding:0;margin:8px 0;list-style:none;font-size:.86rem;color:#d2dac6}.sealRec li{display:flex;gap:6px;justify-content:space-between;padding:4px 0;border-bottom:1px dashed #505846}.sealRec strong{font-weight:700}.labNote{font-size:.82rem;color:#b8c3ab;line-height:1.4;margin:8px 0}.labBanner{display:flex;justify-content:space-between;align-items:center;gap:7px}.labBanner .stamp{border:1px solid #86728b;padding:2px 6px;border-radius:3px;color:var(--ref);font:850 .77rem var(--mono);white-space:nowrap;transform:rotate(-3deg)}.changeCount{color:var(--lime);font:800 .86rem var(--mono)}.pairCard{background:#2a3027;border:1px solid #5c6853;border-radius:7px;color:#eff0df;padding:10px 11px}.pairCard h3{margin:0;font-size:1rem}.pairHead{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}.pairHead div,.laneRead{padding:6px 7px;background:#334431;border-radius:4px;font-size:.82rem}.pairHead div:first-child,.laneRead:first-child{background:#413440}.laneRead{min-width:0;font-size:.77rem}.laneRead b{display:block;color:#e8ead9}.pairCard .micro{color:#bac4ab}.crossTable{list-style:none;margin:8px 0 0;padding:0}.crossTable li{display:flex;flex-direction:column;gap:3px;padding:6px 0;border-top:1px dashed #68735c}.crossTable li .pairHead{margin:0}.pairCard p{margin:3px 0;line-height:1.4}.trialBand{margin-bottom:5px}.actionBar [data-a=labStart]{letter-spacing:.01em}.sealFlag{font:800 .77rem var(--mono);letter-spacing:.06em;color:#f0bce4;background:#413744;padding:3px 6px;border-radius:3px}.aGhost b{white-space:nowrap}@keyframes ink-on{from{opacity:.2}to{opacity:1}}@media(max-width:360px){.apartCard{padding:5px}.apartHead span{font-size:.55rem}.apartValue{font-size:.92rem}.microCab .miniPiece svg{max-width:20px;max-height:18px}.sealFlag{font-size:.7rem}}
 .pathTrace{display:block;font-size:.72rem;color:#dae1cf;margin-top:4px;line-height:1.4}.benchJump{margin-top:7px;display:none;color:var(--lime);font-size:.8rem;font-weight:700}.phaseNav span{min-width:0}@media(max-width:800px){.benchJump{display:inline-block}}@media(max-width:370px){.phaseNav span{font-size:.62rem;letter-spacing:0;padding-inline:0}}@media(max-width:325px){.phaseNav span{font-size:.59rem}}
 #benchEnd:empty{display:none}.isCompared .left .console{display:none}.isCompared .left{align-self:start}.isCompared .labNote{line-height:1.48}.isCompared .microCab{aspect-ratio:1.55}.isCompared .apartCard{padding:9px}.compareTools{padding:9px 0 0}.compareTools .actionBar{margin-top:0}.reportDetails{margin-top:8px}.reportDetails summary{cursor:pointer;min-height:32px;padding:6px 0;color:#dfe8ca;font-weight:750;font-size:.83rem}.pairCard .receiptLink{color:var(--lime);text-decoration:underline;font-size:.8rem}.oldReceipt summary{min-height:42px;padding:8px 0;cursor:pointer;color:#dde8c8;font-size:.84rem}.isCompared .mobileProbeJump{display:none}@media(max-width:800px){.isCompared .right{order:-1}.isCompared .apartCard{padding:6px}.isCompared .mobileProbeJump{display:inline}} 
+.launchTransfer{border-color:#9a9dc4;color:#d9dcff;background:#333449}
+#regularRun[hidden],#transfer[hidden]{display:none!important}
+.xWrap{--xInk:#e6e9f9;--xLight:#bbc7ff;--xDark:#1f2432;--xLine:#58627f;--xWash:#30384d;border-top:1px dashed #7d8ab6;padding:11px 0 8px;color:var(--xInk)}
+.xHeader{display:flex;align-items:center;justify-content:space-between;gap:7px}
+.xKicker{font:800 .77rem/1.45 var(--mono);letter-spacing:.08em;color:var(--xLight)}
+.xHeader button{border-color:var(--xLine);min-height:39px;padding:7px 10px;font-size:.8rem;background:#262c40;white-space:nowrap}
+.xWrap h2{font-size:clamp(2.25rem,5vw,3.7rem);margin:.25rem 0 0;line-height:1.07;letter-spacing:-.05em;color:#e7eaff}
+.xIntro{font-size:.92rem;color:#c8cfea;margin:3px 0 10px}
+.xShell{display:grid;grid-template-columns:minmax(0,1.17fr) minmax(290px,.83fr);gap:12px;align-items:start}
+.xDesk{background:#252c3d;border:1px solid var(--xLine);border-radius:8px;overflow:hidden}
+.xSignal{background:#303a55;border-bottom:1px solid #53618a;padding:8px 12px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:3px;font:800 .78rem/1.45 var(--mono);color:#ecedff}
+.xSignal span{color:#d2dbff;font-weight:700}
+.xBay{padding:10px 9px 0 9px;display:grid;grid-template-columns:minmax(0,1fr) 37px;align-items:stretch;gap:0}
+.xBoard{aspect-ratio:1.5;display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(4,1fr);position:relative;isolation:isolate;background:#1a202f;border:3px solid #151923;border-right:0;border-top-left-radius:4px;border-bottom-left-radius:4px;overflow:hidden}
+.xCell{position:relative;min-width:0;min-height:0;border:none;border-right:1px dashed #4c5770;border-bottom:1px dashed #4c5770;background:transparent;color:#909db6;font:10px/1 var(--mono);text-align:start;display:flex;align-items:flex-start;justify-content:flex-start;padding:4px;border-radius:0}
+.xCell:focus-visible{outline-offset:-3px;z-index:6}
+.xBoard.placing .xCell{cursor:crosshair}
+.xCell.xYes{background:#879ad478;outline:2px solid #d9e2ff;outline-offset:-2px}
+.xCell.xNo{background:repeating-linear-gradient(135deg,#e88b776f 0 4px,transparent 4px 9px);outline:2px solid #efa78d;outline-offset:-2px}
+.xPiece{--p:#c7d4fa;position:absolute;z-index:2;min-width:0;min-height:0;display:flex;flex-direction:column;justify-content:center;align-items:center;background:var(--p);border:1px solid #151a28;border-radius:4px;padding:4px 2px;overflow:hidden;box-shadow:inset 0 0 0 1px #ffffff59,2px 2px 3px #0a10277f;color:#14202d;touch-action:manipulation}
+.xPiece svg{flex:1;min-height:0;width:100%;max-height:64px}
+.xPiece span{font-size:clamp(.7rem,1.3vw,.98rem);font-weight:850;line-height:1.16;white-space:nowrap}
+.xPiece.chosen{outline:3px solid #e9eeff;outline-offset:-3px;filter:brightness(1.09)}
+.xPiece.barred{background:repeating-linear-gradient(140deg,#9146305b 0 4px,transparent 4px 9px),var(--p);outline:2px dashed #ffd0a1;outline-offset:-4px}
+.xBoard.placing .xPiece{pointer-events:none}
+.xBoard.placing .xPiece.chosen{opacity:.35}
+.xBoard.review .xPiece,.xBoard.review .xCell{opacity:1}
+.xHatch{border-block:3px solid #96a8ee;border-left:1px dashed #b9c7ff;background:repeating-linear-gradient(0deg,#7180bd 0 1px,#536292 1px 10px);display:grid;place-items:center;box-shadow:inset 0 0 15px #e0e6fa24;color:#f4f3ff;text-align:center;line-height:1.25;font:850 .74rem/1.18 var(--mono);letter-spacing:.04em;pointer-events:none}
+.xLane{position:absolute;z-index:1;display:flex;align-items:center;justify-content:flex-end;padding-right:8px;border-block:1px dashed #abbcf6;background:repeating-linear-gradient(135deg,#9eacff38 0 4px,#9eacff15 4px 9px);color:#d3dcff;font-size:1.4rem;pointer-events:none}
+.xOld{position:absolute;z-index:4;pointer-events:none;border:2px dashed #f2bddf;border-radius:4px;overflow:hidden;color:#362035;background:#d483bb35}
+.xOld b{display:inline-block;background:#f2bddf;font:800 9px/1.2 var(--mono);padding:2px 3px;white-space:nowrap;vertical-align:top}
+.xBottom{padding:2px 14px 5px;text-align:center;background:#363e56;color:#c8cce5;font:800 .69rem/1.4 var(--mono);letter-spacing:.09em;border-bottom:1px solid #596682}
+.xHint{padding:8px 11px;background:#1c2231;color:#e2e7fc;font-size:.85rem;border-bottom:1px solid #495475;min-height:41px}
+.xControl{padding:6px 11px;display:flex;flex-wrap:wrap;align-items:center;gap:5px}
+.xControl button{border-color:#8490bc;padding:7px 9px;min-height:42px;background:#2d3550;color:#eff0ff;font-size:.82rem}
+.xControl button:hover,.xHeader button:hover{border-color:white}
+.xControl button[aria-pressed=true]{border-color:#f2b7dd;color:#ffe5f4;background:#46324a}
+.xControl button.xPrimary{background:#bdc9ff;border-color:#bdc9ff;color:#202b46;font-weight:850}
+.xControl button.xWarn{background:#3b303a;color:#ffd6b7;border-color:#9c7a85}
+.xTaken{font-weight:850;color:#e0e5ff;font-size:.86rem;padding-right:6px}
+.xStool{display:flex;align-items:center;min-height:48px;flex-wrap:wrap;gap:9px;background:#333d53;padding:6px 11px;color:#d4dcff;font:750 .77rem var(--mono)}
+.xStool button{font-size:.83rem;background:#48587f;border-color:#aebdff;padding:6px 10px;min-height:39px}
+.xReceipt{padding:13px 15px;background:#292f47;border:1px solid #7384b7;border-radius:7px;box-shadow:4px 4px 0 #111821}
+.xReceipt h3{margin:3px 0 5px;line-height:1.16;font-size:1.35rem;color:#e7ebff;letter-spacing:-.02em}
+.xReceipt p{margin:7px 0;font-size:.92rem;color:#e4e9f8}
+.xReceipt .xMinor{font-size:.82rem;color:#c2cbe8;line-height:1.48}
+.xReceipt .xControl{padding-inline:0}
+.xFine{font-size:.76rem;color:#bdc4d8;margin:13px 0 5px}
+.xResults{list-style:none;padding:0;margin:8px 0}
+.xResults li{display:grid;gap:2px;padding:6px 0;border-top:1px dashed #6979a4}
+.xResults li span{font-size:.82rem;color:#d4dcf6}
+@media(max-width:850px){.xShell{grid-template-columns:minmax(0,1fr);gap:8px}.xBay{grid-template-columns:minmax(0,1fr) 32px}.xReceipt{padding:10px 11px}.xIntro{font-size:.84rem}}
+@media(max-width:350px){.xHatch{font-size:.64rem}.xBay{grid-template-columns:minmax(0,1fr) 28px}.xCell{font-size:8px;padding:3px}.xPiece span{font-size:10px}.xHeader .xKicker{font-size:.67rem}}
+
 </style></head><body>
 <main class="wrap"><div class="mast"><a class="mark" href="index.html" style="text-decoration:none">← 试玩大厅 / WS 03</a><span class="series">城市公寓物件调度局 · CASE 14</span></div>
 <header class="editorial"><div><span class="en">THE FRONT ROW &nbsp; / &nbsp; A SHELF SHIFT PUZZLE</span><h1>最前一排<span style="color:var(--lime)">.</span></h1><p class="intro">房租已经扣完，今夜两个人共用一层矮柜。你买下的东西，和你伸手拿得到的东西，可能不是同一批。</p></div><span class="edition">C / 04</span></header>
-<section class="strip" id="hud" aria-label="家庭资源"></section><nav class="phaseNav" id="phaseNav" aria-label="时间线"></nav>
+<div id="regularRun"><section class="strip" id="hud" aria-label="家庭资源"></section><nav class="phaseNav" id="phaseNav" aria-label="时间线"></nav>
 <div class="main"><section class="left"><div id="benchEnd" aria-label="并排柜口测量"></div><div class="console" id="cabinet"><div class="head"><h2 id="boardTitle">01 · 玄关矮柜</h2><span class="micro" id="boardSize">60 × 40 × 27 cm</span></div><div id="briefStrip"></div><div class="wall"><div class="ruler" aria-hidden="true"><span>0</span><span>20</span><span>40</span><span>60 cm</span></div><div id="floor" class="floor" role="group" aria-label="六列四排的矮柜；柜门在下方"></div><div class="front"><span>▼ 柜门在这一边 · 从下往上取 ▼</span></div></div><div id="hint" class="feedback" role="status" aria-live="polite"></div><div class="handling" id="handling"></div><div id="benchArea" class="benchArea"></div><div class="station" id="station"></div></div>
 <details class="notes"><summary>操作与模型边界</summary><p>备货时先选物件，再点左上角要占的格子；也可从货架拖入。已放物件可移动、转向、退回。键盘可用方向键选格、Enter 放置、R 旋转、Esc 取消。</p><p>每格 10 × 10 cm；尺寸按外包装向上取整。单层高 27 cm，不上下叠放。柜下有挡板，本局只能沿直线拉出；“动作拍”是交班前的操作机会，不是现实秒表。价格、停电、限时反馈和供水量都是某一晚的情景假设，不是采购报价、防灾储备标准或对网攻成因的判断。</p><p>原型启发：《Unpacking》用摆放讲家事，《Into the Breach》把下一步后果公开。本作把难度留给取用顺序，而不是隐藏灾情骰子。图形和文字为本作原创。游戏可断网运行，不读取真实钱包或联络人。双柜对照留在当前标签页；刷新会从备货台重新开始。</p></details></section>
-<aside class="right" id="side"></aside></div><footer class="foot"><span>家庭交班 / 设计实验 C</span><span>离线单文件 · 无登录</span></footer></main>
+<aside class="right" id="side"></aside></div></div><section id="transfer" class="xWrap" hidden aria-labelledby="xTitle"></section><footer class="foot"><span>家庭交班 / 设计实验 C</span><span>离线单文件 · 无登录</span></footer></main>
 <script>
 (()=>{'use strict';
 const $=s=>document.querySelector(s), by=id=>document.getElementById(id), W=6,H=4;
@@ -55,7 +109,7 @@ const P=()=>profiles[S.profile],pos=o=>{const [w,h]=dims(o);return {x:o.x,y:o.y,
 function money(){const goodsTotal=S.items.filter(o=>!spec(o).kin&&o.k!=='cash').reduce((n,o)=>n+spec(o).p,0),envelopes=S.items.filter(o=>o.k==='cash');return{free:P().cap-goodsTotal-envelopes.length*24,locked:envelopes.filter(o=>o.loc!=='used').length*24+S.change,spent:goodsTotal+envelopes.filter(o=>o.loc==='used').length*18}}
 const shelf=()=>S.items.filter(o=>o.loc==='shelf'),tray=()=>S.items.filter(o=>o.loc==='tray'),held=()=>sel&&sel.id?find(sel.id):null,chosen=()=>sel?.k||held()?.k||null,area=()=>shelf().reduce((n,o)=>n+spec(o).w*spec(o).h,0),busy=()=>sel&&(sel.kind==='buy'||sel.kind==='move');
 
-const blockers=(o,board)=>{const b=pos(o);return board.filter(v=>{if(o.id===v.id)return false;const a=pos(v);return a.y>=b.y+b.h&&b.x<a.x+a.w&&a.x<b.x+b.w}).sort((u,v)=>v.y-u.y||u.x-v.x||u.id-v.id)};
+const blockers=(o,board,edge='front')=>{const b=pos(o),side=edge==='right';return board.filter(v=>{if(o.id===v.id)return false;const a=pos(v);return side?a.x>=b.x+b.w&&b.y<a.y+a.h&&a.y<b.y+b.h:a.y>=b.y+b.h&&b.x<a.x+a.w&&a.x<b.x+b.w}).sort(side?(u,v)=>v.x-u.x||u.y-v.y||u.id-v.id:(u,v)=>v.y-u.y||u.x-v.x||u.id-v.id)};
 const block=o=>o.loc==='shelf'?blockers(o,shelf()):[];
 const oKey=o=>{const d=pos(o);return o.loc==='upper'?'upper':o.loc+'|'+[d.x,d.y,d.w,d.h].join('_')};
 const newlyMoved=(items=S.items)=>!trial?[]:items.filter(o=>trial.anchor.plan.items.some(a=>a.id===o.id&&oKey(a)!==oKey(o)));
@@ -167,10 +221,10 @@ function missionPanel(){const m=missions[S.stage],o=held();if(S.rec){const r=S.r
 const aim=S.stage===3?'今晨先找「'+needed()+'」。上层取要两拍。提前一拍还能帮小岑装包。':m.aim;
 let detail='先点柜中或周转位的包裹。若被挡，前排会用虚线高亮。';
 return '<article class="dispatch"><span class="micro">传入便条 / '+m.time+'</span><h2>'+m.name+'</h2><small>'+m.src+'</small><p>'+m.quote+'</p><div class="rule">'+aim+'</div></article>'+panel('02 / 操作台','<div class="evidence" style="margin-top:0"><span class="label hot">剩 '+S.ap+' 拍</span><span class="label">周转 '+tray().length+' / 2</span>'+(S.stage===1?'<span class="label">已备 '+S.water+' / 2 L</span>':'')+'</div><p class="voice">'+(o?spec(o).n+'已选。取用按钮在柜子下。':detail)+'</p><hr style="border:0;border-top:1px dashed #64715a;margin:12px 0"><span class="small">如果这幕做不到，也能继续：</span><div class="actionBar" style="margin-top:5px">'+box('fallback',m.fallback)+'</div>')}
-function final(){const m=money(),debt=S.rows.some(r=>r.stage===2&&r.kind==='wait')?18:0,late=S.rows[3].kind==='late',blocked=S.rows.flatMap(r=>r.blocked.map(n=>({n,st:r.stage}))),first=blocked[0],best=S.rows.find(r=>r.kind==='clear');const title=late?'晚了一班，不是世界末日':S.delay===0?'最前一排，准点交班':'等过一轮，还是赶上了';let advice=first?'最先发现的障碍在“'+missions[first.st].t+'”这一幕：「'+first.n+'」买了或留着，却被前排挡住。重排时先给它留一条从下往上的通道。':S.rows.some(r=>r.kind==='wait')?'这次没有点到过被挡的物件。若想少等一轮，先把对应的水或晚饭放到柜门口，再看还剩多少机动金。':'试试把'+(best?'「'+(S.light?'手电':S.powered?'充电宝':needed())+'」':'一件常用物')+'和后排换位，保留其他东西；判断花钱和摆放哪个更影响这一夜。';const diff=basis?'与本家庭上次比：等待 '+(S.delay-basis.delay>0?'+':'')+(S.delay-basis.delay)+' 分钟；默契 '+(S.trust-basis.trust>0?'+':'')+(S.trust-basis.trust)+'。':'这是这个家庭的第一张小票。用同一组危机重排，才能看出位置到底值多少。';const receipt='<article class="receipt"><span class="micro">家庭交班账 / 07:08</span><h2>'+title+'</h2><p>额外等待 <b>'+S.delay+' 分钟</b> · 家庭默契 <b>'+S.trust+'/5</b></p><p>买入与吃饭已付 ¥'+m.spent+' · 余可用 ¥'+(m.free+m.locked)+'（含现钞/找零 ¥'+m.locked+'）'+(debt?' · 待还邻居 ¥'+debt:'')+'</p><ol class="rows">'+S.rows.map((r,i)=>'<li><b>'+missions[i].time+'　'+r.title+'</b>'+r.used+' 拍 / 等待 '+r.delay+' 分钟。'+(r.moved.length?r.moved.join('、')+'。':'')+(basis?.rows?.[i]?' 上次：'+basis.rows[i].name+'（'+basis.rows[i].delay+' 分钟）。':'')+'</li>').join('')+'</ol><p>'+advice+'</p><p>'+diff+'</p><div class="barcode" aria-hidden="true"></div></article>';return trial?compareRun()+panel('REMATCH / 同一晚还可以再试','<div class="actionBar" style="margin-top:0">'+box('continueB','再改 B 柜 →','primary')+box('free','解封清单 / 自由重排')+box('fresh','换家庭 / 换便笺')+'</div>')+'<details class="oldReceipt"><summary>B 柜完整交班小票</summary>'+receipt+'</details>':receipt+panel('REMATCH / 一次只改一件事','<p class="labNote" style="margin-top:0">只改摆法，不改买过的东西：把这一晚留作 A 柜，再排出 B 柜。两次的取用路径和等待分钟能并排看。</p><div class="actionBar">'+box('labStart','封存 A 柜，开始对照 →','primary')+box('replan','自由重排')+box('fresh','换家庭 / 换便笺')+'</div>')}
+function final(){const m=money(),debt=S.rows.some(r=>r.stage===2&&r.kind==='wait')?18:0,late=S.rows[3].kind==='late',blocked=S.rows.flatMap(r=>r.blocked.map(n=>({n,st:r.stage}))),first=blocked[0],best=S.rows.find(r=>r.kind==='clear');const title=late?'晚了一班，不是世界末日':S.delay===0?'最前一排，准点交班':'等过一轮，还是赶上了';let advice=first?'最先发现的障碍在“'+missions[first.st].t+'”这一幕：「'+first.n+'」买了或留着，却被前排挡住。重排时先给它留一条从下往上的通道。':S.rows.some(r=>r.kind==='wait')?'这次没有点到过被挡的物件。若想少等一轮，先把对应的水或晚饭放到柜门口，再看还剩多少机动金。':'试试把'+(best?'「'+(S.light?'手电':S.powered?'充电宝':needed())+'」':'一件常用物')+'和后排换位，保留其他东西；判断花钱和摆放哪个更影响这一夜。';const diff=basis?'与本家庭上次比：等待 '+(S.delay-basis.delay>0?'+':'')+(S.delay-basis.delay)+' 分钟；默契 '+(S.trust-basis.trust>0?'+':'')+(S.trust-basis.trust)+'。':'这是这个家庭的第一张小票。用同一组危机重排，才能看出位置到底值多少。';const receipt='<article class="receipt"><span class="micro">家庭交班账 / 07:08</span><h2>'+title+'</h2><p>额外等待 <b>'+S.delay+' 分钟</b> · 家庭默契 <b>'+S.trust+'/5</b></p><p>买入与吃饭已付 ¥'+m.spent+' · 余可用 ¥'+(m.free+m.locked)+'（含现钞/找零 ¥'+m.locked+'）'+(debt?' · 待还邻居 ¥'+debt:'')+'</p><ol class="rows">'+S.rows.map((r,i)=>'<li><b>'+missions[i].time+'　'+r.title+'</b>'+r.used+' 拍 / 等待 '+r.delay+' 分钟。'+(r.moved.length?r.moved.join('、')+'。':'')+(basis?.rows?.[i]?' 上次：'+basis.rows[i].name+'（'+basis.rows[i].delay+' 分钟）。':'')+'</li>').join('')+'</ol><p>'+advice+'</p><p>'+diff+'</p><div class="barcode" aria-hidden="true"></div></article>';return trial?compareRun()+panel('REMATCH / 同一晚还可以再试','<div class="actionBar" style="margin-top:0">'+box('continueB','再改 B 柜 →','primary')+box('free','解封清单 / 自由重排')+box('fresh','换家庭 / 换便笺')+box('transfer','侧口交班 · 迁移短试 ↗','launchTransfer')+'</div>')+'<details class="oldReceipt"><summary>B 柜完整交班小票</summary>'+receipt+'</details>':receipt+panel('REMATCH / 一次只改一件事','<p class="labNote" style="margin-top:0">只改摆法，不改买过的东西：把这一晚留作 A 柜，再排出 B 柜。两次的取用路径和等待分钟能并排看。</p><div class="actionBar">'+box('labStart','封存 A 柜，开始对照 →','primary')+box('replan','自由重排')+box('fresh','换家庭 / 换便笺')+box('transfer','侧口交班 · 迁移短试 ↗','launchTransfer')+'</div>')}
 function render(){const report=!!trial&&S.mode==='end';document.body.classList.toggle('benchLeft',!!trial);document.body.classList.toggle('isCompared',report);by('benchEnd').innerHTML=report?benchPanel():'';const m=money();by('hud').innerHTML=[['未分配机动金','¥'+m.free],['现钞 / 找零','¥'+m.locked],['柜格占用',area()+'/24'],['交班默契',S.trust+'/5']].map(r=>'<div class="metric"><small>'+r[0]+'</small><strong>'+r[1]+'</strong></div>').join('');let list=['备货','停电','供水','结账','交班','复盘'];const active=S.mode==='prep'?0:S.mode==='end'?5:1+S.stage;by('phaseNav').innerHTML=list.map((n,i)=>'<span class="'+(i===active?'active':i<active?'done':'')+'" '+(i===active?'aria-current="step"':'')+'>'+String(i).padStart(2,'0')+' '+n+'</span>').join('');by('boardTitle').textContent=S.mode==='prep'?'01 · 玄关矮柜':S.mode==='end'?'07:08 · 夜班结束':missions[S.stage].time+' · '+missions[S.stage].t+' / 剩 '+S.ap+' 拍';makeGrid();by('hint').textContent=feedback;handling();renderBenchBar();station();by('side').innerHTML=S.mode==='prep'?(trial?benchPanel():prep()):S.mode==='crisis'?missionPanel():final()}
-const act=(a,node)=>{if(a==='rotate')turn();else if(a==='cancel'){sel=null;hover=null;say('已取消。货款和摆法都没变。')}else if(a==='move')arm();else if(a==='away')away();else if(a==='undo'&&history.length){const h=history.pop();S.items=h.items;uid=h.uid;sel=null;say('上一步已撤销，机动金和柜格已复原。')}else if(a==='start')begin();else if(a==='profile')init(+node.dataset.id);else if(a==='inspect')pick(+node.dataset.id);else if(a==='use')use();else if(a==='shift')shift();else if(a==='fallback')fallback();else if(a==='next')next();else if(a==='replan')init(lastPlan.profile,lastPlan);else if(a==='fresh')fresh();else if(a==='labStart')expTrace();else if(a==='continueB')continueB();else if(a==='free')freePlan();else if(a==='ghost'&&trial){trial.ghost=!trial.ghost;render();by('benchArea').querySelector('button')?.focus({preventScroll:true})}else if(a==='probe'&&trial){trial.test=+node.dataset.id;render();document.querySelector('[data-a=probe][data-id="'+trial.test+'"]')?.focus({preventScroll:true})}};
-document.addEventListener('click',e=>{const n=e.target.closest('button');if(!n||n.disabled)return;if(n.dataset.stock){choose(n.dataset.stock);if(busy()&&matchMedia('(max-width:800px)').matches)by('floor').scrollIntoView({block:'center'})}else if(n.dataset.object)pick(+n.dataset.object);else if(n.dataset.cell!==undefined)selectCell(+n.dataset.cell%W,Math.floor(+n.dataset.cell/W));else if(n.dataset.a)act(n.dataset.a,n)});
+const act=(a,node)=>{if(a==='rotate')turn();else if(a==='cancel'){sel=null;hover=null;say('已取消。货款和摆法都没变。')}else if(a==='move')arm();else if(a==='away')away();else if(a==='undo'&&history.length){const h=history.pop();S.items=h.items;uid=h.uid;sel=null;say('上一步已撤销，机动金和柜格已复原。')}else if(a==='start')begin();else if(a==='profile')init(+node.dataset.id);else if(a==='inspect')pick(+node.dataset.id);else if(a==='use')use();else if(a==='shift')shift();else if(a==='fallback')fallback();else if(a==='next')next();else if(a==='replan')init(lastPlan.profile,lastPlan);else if(a==='fresh')fresh();else if(a==='transfer')xOpen();else if(a==='labStart')expTrace();else if(a==='continueB')continueB();else if(a==='free')freePlan();else if(a==='ghost'&&trial){trial.ghost=!trial.ghost;render();by('benchArea').querySelector('button')?.focus({preventScroll:true})}else if(a==='probe'&&trial){trial.test=+node.dataset.id;render();document.querySelector('[data-a=probe][data-id="'+trial.test+'"]')?.focus({preventScroll:true})}};
+document.addEventListener('click',e=>{const n=e.target.closest('button');if(T||!n||n.disabled)return;if(n.dataset.stock){choose(n.dataset.stock);if(busy()&&matchMedia('(max-width:800px)').matches)by('floor').scrollIntoView({block:'center'})}else if(n.dataset.object)pick(+n.dataset.object);else if(n.dataset.cell!==undefined)selectCell(+n.dataset.cell%W,Math.floor(+n.dataset.cell/W));else if(n.dataset.a)act(n.dataset.a,n)});
 const screenToCell=(x,y)=>{const f=by('floor'),r=f.getBoundingClientRect(),l=r.left+f.clientLeft,t=r.top+f.clientTop,xx=Math.floor((x-l)/f.clientWidth*W),yy=Math.floor((y-t)/f.clientHeight*H);return xx>=0&&yy>=0&&xx<W&&yy<H?yy*W+xx:null};
 by('floor').addEventListener('pointermove',e=>{const c=screenToCell(e.clientX,e.clientY);if(busy()&&c!==hover){hover=c;paintGhost()}});
 by('floor').addEventListener('pointerleave',()=>{hover=null;paintGhost()});
@@ -178,6 +232,190 @@ let drag=null;document.addEventListener('dragstart',e=>{const n=e.target.closest
 by('floor').addEventListener('dragover',e=>{if(!drag)return;e.preventDefault();hover=screenToCell(e.clientX,e.clientY);paintGhost()});
 by('floor').addEventListener('drop',e=>{if(!drag)return;e.preventDefault();const i=screenToCell(e.clientX,e.clientY);drag=null;if(i!==null)place(i%W,Math.floor(i/W))});
 document.addEventListener('dragend',()=>{if(drag){drag=null;sel=null;hover=null;say('已放下，不更改布置。')}});
-document.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||e.target.matches('input,textarea,select'))return;const key=e.key.toLowerCase();if(key==='r'&&S.mode==='prep'&&sel){e.preventDefault();turn();return}if(key==='escape'&&sel){sel=null;hover=null;say('已取消选择。');return}if(S.mode==='end')return;let x=keycell%W,y=Math.floor(keycell/W);if(['arrowleft','arrowright','arrowup','arrowdown'].includes(key)&&(busy()||e.target.closest('#floor'))){e.preventDefault();if(key==='arrowleft')x=Math.max(0,x-1);if(key==='arrowright')x=Math.min(W-1,x+1);if(key==='arrowup')y=Math.max(0,y-1);if(key==='arrowdown')y=Math.min(H-1,y+1);hover=keycell=y*W+x;paintGhost();by('floor').querySelector('[data-cell="'+keycell+'"]').focus({preventScroll:true})}else if((key==='enter'||key===' ')&&e.target.classList.contains('tile')){e.preventDefault();selectCell(x,y)}});
+document.addEventListener('keydown',e=>{if(T||e.altKey||e.ctrlKey||e.metaKey||e.target.matches('input,textarea,select'))return;const key=e.key.toLowerCase();if(key==='r'&&S.mode==='prep'&&sel){e.preventDefault();turn();return}if(key==='escape'&&sel){sel=null;hover=null;say('已取消选择。');return}if(S.mode==='end')return;let x=keycell%W,y=Math.floor(keycell/W);if(['arrowleft','arrowright','arrowup','arrowdown'].includes(key)&&(busy()||e.target.closest('#floor'))){e.preventDefault();if(key==='arrowleft')x=Math.max(0,x-1);if(key==='arrowright')x=Math.min(W-1,x+1);if(key==='arrowup')y=Math.max(0,y-1);if(key==='arrowdown')y=Math.min(H-1,y+1);hover=keycell=y*W+x;paintGhost();by('floor').querySelector('[data-cell="'+keycell+'"]').focus({preventScroll:true})}else if((key==='enter'||key===' ')&&e.target.classList.contains('tile')){e.preventDefault();selectCell(x,y)}});
+/* An optional two-hand-off transfer challenge. It borrows the item geometry
+   catalog but never writes to the regular night, money ledger, or sealed A/B. */
+const xBase=Object.freeze([
+ Object.freeze({id:1,k:'lunch',x:1,y:0,r:false,loc:'shelf'}),
+ Object.freeze({id:2,k:'coat',x:4,y:2,r:false,loc:'shelf'}),
+ Object.freeze({id:3,k:'torch',x:0,y:3,r:false,loc:'shelf'}),
+ Object.freeze({id:4,k:'water',x:2,y:2,r:false,loc:'shelf'}),
+ Object.freeze({id:5,k:'food',x:4,y:3,r:false,loc:'shelf'})
+]);
+const xJobs=[
+ {k:'torch',t:'19:16',name:'停电 · 照明',line:'家里忽然熄灯。小岑伸手接手电，你有 2 拍。'},
+ {k:'water',t:'20:40',name:'水压下降 · 交水',line:'服务点暂时没开。把柜里的四瓶饮用水交给小岑，仍只有 2 拍。'}
+];
+let T=null;
+const xItem=id=>T.items.find(o=>o.id===id),xShelf=()=>T.items.filter(o=>o.loc==='shelf'),xTray=()=>T.items.find(o=>o.loc==='tray'),xB=(o,board=xShelf())=>blockers(o,board,'right'),xTarget=()=>T.items.find(o=>o.k===xJobs[T.stage]?.k),xRet=o=>o.loc==='shelf'?xB(o):[],xMoved=(now=T.items)=>now.filter(o=>oKey(o)!==oKey(xBase.find(a=>a.id===o.id)));
+const xAbs=o=>{const a=pos(o);return 'left:calc('+100*a.x/W+'% + 2px);top:calc('+100*a.y/H+'% + 2px);width:calc('+100*a.w/W+'% - 4px);height:calc('+100*a.h/H+'% - 4px)'};
+const xButton=(a,t,c='',rest='')=>'<button type="button" data-xa="'+a+'" class="'+c+'" '+rest+'>'+t+'</button>';
+function xAt(items,x,y,skip){return items.find(o=>{if(o.id===skip||o.loc!=='shelf')return false;const d=pos(o);return x>=d.x&&x<d.x+d.w&&y>=d.y&&y<d.y+d.h})}
+function xFits(o,x,y,r){const [w,h]=shape(o.k,r);if(x<0||y<0||x+w>W||y+h>H)return false;for(let j=y;j<y+h;j++)for(let i=x;i<x+w;i++)if(xAt(T.items,i,j,o.id))return false;return true}
+function goX(el='xTitle'){const n=by(el);n?.scrollIntoView({block:'start'});n?.focus({preventScroll:true})}
+function xOpen(){
+ if(S.mode!=='end'||T)return;
+ T={mode:'plan',items:cp(xBase),plan:null,rows:[],oldRun:null,stage:0,ap:2,id:0,r:false,placing:false,ghost:false,hover:null,cur:18,actions:[],initial:null,done:false,msg:'可先直接试旧摆法；也可先换位置。认准右侧的开口。'};
+ by('regularRun').hidden=true;by('transfer').hidden=false;xRender();goX()
+}
+function xClose(){
+ T=null;by('transfer').hidden=true;by('regularRun').hidden=false;
+ document.querySelector('[data-a=transfer]')?.focus({preventScroll:true});
+ document.querySelector('[data-a=transfer]')?.scrollIntoView({block:'center'});
+}
+function xReset(base=false){
+ if(!T||T.mode==='run')return;
+ T.items=cp(base?xBase:T.mode==='end'?T.plan:T.items);T.mode='plan';T.plan=null;T.rows=[];T.id=0;T.r=false;T.placing=false;T.hover=null;T.msg=base?'旧柜位置已复原。现在取物口仍在右侧。':'保留刚才的摆法；可重新挪位。右口和物件保持不变。';
+ xRender();goX()
+}
+function xFeedback(msg){T.msg=msg;xRender()}
+function xHasBlock(o){const b=xRet(o);return b.length?b:null}
+function xPick(id){
+ if(!T||T.mode==='end'||T.done&&T.mode==='run')return;const o=xItem(id);if(!o)return;
+ T.id=o.id;T.r=o.r;T.placing=false;T.hover=null;
+ const b=xHasBlock(o);
+ if(T.mode==='plan')xFeedback(spec(o).n+'｜点“换位”或“旋转”，再点新的左上格。');
+ else xFeedback(b?'抽不出'+spec(o).n+'：右边是 '+b.map(q=>spec(q).n).join('、')+'。虚线从柜口一侧开始看。':spec(o).n+'｜'+(o.loc==='tray'?'在台上，不用再抽柜。':'从右边可以抽出。'))
+}
+function xArm(rotated){
+ const o=xItem(T.id);if(!o||T.mode!=='plan')return;
+ if(!T.placing)T.r=o.r;
+ if(rotated)T.r=!T.r;
+ T.placing=true;const [w,h]=shape(o.k,T.r);
+ xFeedback('拿起 '+spec(o).n+'（'+w+' × '+h+' 格）。点放置位置的左上角。');
+ by('xBoard').querySelector('[data-xpos="'+T.cur+'"]')?.focus({preventScroll:true});
+}
+function xPlace(cell){
+ if(!T)return;
+ const x=cell%W,y=Math.floor(cell/W);T.cur=cell;
+ if(T.mode==='end'||T.done&&T.mode==='run')return;
+ if(!T.placing){
+  const o=xAt(T.items,x,y);
+  if(o)xPick(o.id);
+  return
+ }
+ const o=xItem(T.id);if(!o)return;
+ if(!xFits(o,x,y,T.r)){xFeedback('这里放不下 '+spec(o).n+'。看红框，试试换位或旋转。');return}
+ o.x=x;o.y=y;o.r=T.r;T.placing=false;T.hover=null;
+ xFeedback(spec(o).n+' 放到 '+cellName(x,y)+'。右侧抽出线路已改变。')
+}
+function xBegin(){
+ if(T.mode!=='plan')return;T.plan=cp(T.items);T.rows=[];T.mode='run';xRound(0);goX('xSignal')
+}
+function xRound(i){
+ T.stage=i;T.ap=2;T.id=0;T.placing=false;T.hover=null;T.actions=[];T.done=false;
+ const target=xTarget();T.initial=xRet(target).map(o=>spec(o).n);
+ xFeedback('从右门抽'+spec(target).n+'。柜外仅一个周转位。')
+}
+function xShift(){
+ if(T.mode!=='run'||T.done||T.ap<1)return;
+ const o=xItem(T.id),tr=xTray();if(!o)return;
+ const b=xB(o);
+ if(b.length){xFeedback('右侧的 '+b.map(v=>spec(v).n).join('、')+(o.loc==='tray'?' 挡住回柜线路。':' 还挡着。'));return}
+ if(o.loc==='shelf'&&!tr){o.loc='tray';T.actions.push('暂移'+spec(o).n)}
+ else if(o.loc==='tray'){o.loc='shelf';T.actions.push('归还'+spec(o).n)}
+ else {xFeedback('凳台已放 '+spec(tr).n+'，没有第二格。');return}
+ T.ap--;xFeedback(spec(o).n+(o.loc==='tray'?' 暂放柜侧凳台，留到下一幕。':' 放回原格。'))
+}
+function xFinish(ok){
+ if(T.mode!=='run'||T.done)return;
+ const o=xTarget(),tr=xTray();
+ if(ok){
+  if(T.id!==o.id||!['tray','shelf'].includes(o.loc)||xRet(o).length||o.loc==='shelf'&&T.ap<1)return;
+  T.ap-=o.loc==='tray'?0:1;o.loc='used';T.actions.push('递出'+spec(o).n)
+ }else T.actions.push(T.stage===0?'改手机照明':'等社区送水');
+ const need=xJobs[T.stage];T.done=true;T.id=0;T.rows.push({ok,name:need.name, beats:2-T.ap, initial:T.initial.slice(), present:xRet(o).map(q=>spec(q).n), target:spec(o).n, tray:tr?spec(tr).n:null, path:T.actions.slice()});
+ xFeedback(ok?(T.stage===0?'手电到手，保住手机电量。':'四瓶水交过去了。这里的 2 L 只是场景目标。'):(T.stage===0?'没递出手电。临时点亮手机，交班记录一次失误。':'没递出密封水。已登记补水，交接未达标。'))
+}
+function xNext(){
+ if(T.mode!=='run'||!T.done)return;
+ if(T.stage+1<xJobs.length){xRound(T.stage+1);goX('xSignal');return}
+ const old=!xMoved(T.plan).length;
+ if(old)T.oldRun=cp(T.rows);
+ T.mode='end';T.id=0;xFeedback('交接记录完成。回看的图是开班前的柜子，不是临时腾完的样子。');goX('xSignal')
+}
+function xPlanGhost(){
+ if(!T.ghost||T.mode!=='plan')return '';
+ const elems=new Set(xMoved().map(o=>o.id));
+ return xBase.filter(o=>elems.has(o.id)).map(o=>'<span class="xOld" aria-hidden="true" style="'+xAbs(o)+'"><b>旧 '+spec(o).n+'</b></span>').join('')
+}
+function xPaint(){
+ if(!T)return;const b=by('xBoard');if(!b)return;
+ b.querySelectorAll('.xYes,.xNo').forEach(e=>e.classList.remove('xYes','xNo'));
+ if(!T.placing||T.hover===null)return;
+ const o=xItem(T.id),[w,h]=shape(o.k,T.r),x=T.hover%W,y=Math.floor(T.hover/W),cls=xFits(o,x,y,T.r)?'xYes':'xNo';
+ for(let j=y;j<Math.min(y+h,H);j++)for(let i=x;i<Math.min(x+w,W);i++)b.querySelector('[data-xpos="'+(j*W+i)+'"]')?.classList.add(cls)
+}
+function xGrid(){
+ const items=T.mode==='end'?T.plan:T.items, chosen=xItem(T.id),b=chosen?xRet(chosen):[],row=T.mode==='run'&&!T.done;
+ let h='';
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){const n=y*W+x;h+='<button type="button" class="xCell" data-xpos="'+n+'" aria-label="'+cellName(x,y)+' 空间坐标" tabindex="'+(n===T.cur?'0':'-1')+'" '+(T.mode==='end'?'disabled':'')+'>'+cellName(x,y)+'</button>'}
+ if(chosen?.loc==='shelf'&&!T.placing){const p=pos(chosen),l=p.x+p.w;if(l<W)h+='<div aria-hidden="true" class="xLane" style="left:'+100*l/W+'%;top:'+100*p.y/H+'%;width:'+100*(W-l)/W+'%;height:'+100*p.h/H+'%">→</div>'}
+ h+=items.filter(o=>o.loc==='shelf').map(o=>'<button type="button" data-xobj="'+o.id+'" '+(T.mode==='end'?'disabled':'')+' class="xPiece '+(chosen?.id===o.id?'chosen ':'')+(b.includes(o)&&row?'barred':'')+'" aria-label="'+spec(o).n+'，'+cellName(o.x,o.y)+'" style="--p:'+spec(o).col+';'+xAbs(o)+'">'+svg(o.k)+'<span>'+spec(o).n+'</span></button>').join('');
+ return '<div class="xBay"><div id="xBoard" class="xBoard '+(T.placing?'placing':'')+(T.mode==='end'?' review':'')+'" role="group" aria-label="六列四排，取物口在最右边">'+h+xPlanGhost()+'</div><div class="xHatch" aria-hidden="true"><span>→<br>右<br>侧<br>开<br>口<br>→</span></div></div><div class="xBottom">×　固定封板 · 不再从下沿取物　×</div>'
+}
+function xHandle(){
+ const o=xItem(T.id),tr=xTray(),a=(()=>{
+ if(!o||T.mode==='end'||T.done&&T.mode==='run')return '';
+ const name='<span class="xTaken">'+spec(o).n+'</span>';
+ if(T.mode==='plan')return name+(T.placing?xButton('rotate','↻ 旋转')+xButton('cancel','放回原位'):xButton('move','换位')+xButton('rotate','↻ 旋转'));
+ const b=xRet(o), cost=o.loc==='tray'?0:1, prep=o.loc==='tray'?xB(o).length:!!tr;
+ return name+(o.k===xJobs[T.stage].k?xButton('take','递出 · '+cost+' 拍','xPrimary',b.length||T.ap<cost?'disabled':''):'')+xButton('shift',o.loc==='tray'?'归还原格 · 1 拍':'暂移到凳台 · 1 拍','',b.length||prep||T.ap<1?'disabled':'')
+ })();
+ const stool=T.mode==='run'?'<div class="xStool"><span>■ 凳台 · '+(tr?'1 / 1':'0 / 1')+'</span>'+(tr?'<button type="button" data-xobj="'+tr.id+'">'+spec(tr).n+'</button>':'<span>空</span>')+'</div>':'';
+ return '<div class="xHint" id="xHint" role="status" aria-live="polite">'+T.msg+'</div>'+(a?'<div class="xControl">'+a+'</div>':'')+stool
+}
+function xBrief(){
+ const changed=xMoved(T.mode==='end'?T.plan:xShelf()).length;
+ if(T.mode==='plan'){const lower=blockers(xBase[2],xBase.filter(o=>o.id!==3)).length+blockers(xBase[3],xBase.filter(o=>o.id!==4)).length;
+ return '<div class="xReceipt"><span class="xKicker">NEW FLAT / SAME RECEIPT</span><h3>从下口，变成了右口。</h3><p>教学清单仍是 ¥54：手电、四瓶水、面包，加原有饭盒和雨披。'+(lower===0?'原柜下沿能直取手电和水；新柜是右侧开门，柜外凳台也只放得下一件。':'右口是唯一开口，柜外凳台只放得下一件。')+'</p><p class="xMinor">准备：点物件 → 换位或旋转 → 点左上格。开班后，按右口直线取物，不能独立改换物件方向。 <b>已挪 '+changed+' 件。</b></p><div class="xControl">'+xButton('start',changed?'用新摆法开班 →':'不改旧摆法，先试一遍 →','xPrimary')+xButton('reset','复原旧位','',changed?'':'disabled')+xButton('ghost',T.ghost?'隐藏旧位虚线':'显示旧位虚线','','aria-pressed="'+T.ghost+'"')+'</div></div>'}
+ if(T.mode==='run'){
+  const m=xJobs[T.stage],r=T.rows.at(-1);
+  return '<div class="xReceipt"><span class="xKicker">'+m.t+' / 第 '+(T.stage+1)+' 幕，共两幕</span><h3>'+m.name+'</h3><p>'+m.line+'</p>'+(T.done?'<p class="xMinor">'+r.path.join(' → ')+'。已用 '+r.beats+' 拍。</p><div class="xControl">'+xButton('next',T.stage===0?'下一幕 →':'看交接记录 →','xPrimary')+'</div>':'<p class="xMinor">先点目标可看右侧阻挡。暂移物件留在凳台，下一幕也占位；不能把东西放到走道。</p><div class="xControl">'+xButton('skip','本幕没取到，记保底','xWarn')+'</div>')+'</div>'
+ }
+ const n=T.rows.reduce((a,r)=>a+Number(r.ok),0),oldN=T.oldRun?.reduce((a,r)=>a+Number(r.ok),0),result=n===2?'同一张小票，换一个方向。':n===1?'只交了一件。':'这次两次都没递上。';
+ return '<div class="xReceipt"><span class="xKicker">TWO HANDOFFS / CASE XV</span><h3>'+result+'</h3><p><b>'+n+' / 2</b> 成功交接 · '+changed+' 件挪位'+(T.oldRun&&changed?' · 旧位实战 '+oldN+' / 2':'')+'。</p><ol class="xResults">'+T.rows.map(r=>'<li><b>'+(r.ok?'✓':'×')+' '+r.name+'</b><span>'+r.path.join(' → ')+'。用了 '+r.beats+' 拍。'+(!r.ok&&r.present.length?' 右边尚有 '+r.present.join('、')+'。':'')+(!r.ok&&r.tray?' 凳台已有 '+r.tray+'。':'')+'</span></li>').join('')+'</ol><p class="xMinor">“前排”不是固定的屏幕下边，它是物件通向唯一开口的这条路径。选一个先需要的目标，试着只腾一个位置，再打一遍。</p><div class="xControl">'+xButton('remin','保留摆法，再练一次','xPrimary')+xButton('reset','回到旧摆法')+xButton('leave','回到原夜班小票')+'</div></div>'
+}
+function xRender(){
+ const z=by('transfer');if(!T||!z)return;
+ const lab=T.mode==='plan'?'准备｜布局可改':T.mode==='run'?(T.done?'本幕已入账':'剩 '+T.ap+' 拍'):'两次交班已记录';
+ z.innerHTML='<div class="xHeader"><span class="xKicker">CASE XV / 迁移短试 · 一至两分钟</span>'+xButton('leave','← 回原夜班')+'</div><h2 id="xTitle" tabindex="-1">侧口交班</h2><p class="xIntro">家具换了，清单没换。两次短接力，检验你到底是在看路径，还是记住了哪一排往前摆。</p><div class="xShell"><section class="xDesk"><div id="xSignal" tabindex="-1" class="xSignal"><b>60 × 40 cm ／ 右侧开口</b><span>'+lab+'</span></div>'+xGrid()+xHandle()+'</section><aside class="xSide">'+xBrief()+'</aside></div><p class="xFine">情景实验：两拍不是现实秒表。这里只模拟柜内取放与柜侧的一格周转面；不占公共通道，也不能代替现实供水计划。</p>';
+ xPaint()
+}
+function xAct(name){
+ if(name==='leave')xClose();
+ else if(name==='start')xBegin();
+ else if(name==='move')xArm(false);
+ else if(name==='rotate')xArm(true);
+ else if(name==='cancel'){T.placing=false;T.hover=null;xFeedback('留在原位，未更改布局。')}
+ else if(name==='ghost'){T.ghost=!T.ghost;xRender();by('transfer').querySelector('[data-xa=ghost]')?.focus({preventScroll:true})}
+ else if(name==='reset')xReset(true);
+ else if(name==='remin')xReset(false);
+ else if(name==='shift')xShift();
+ else if(name==='take')xFinish(true);
+ else if(name==='skip')xFinish(false);
+ else if(name==='next')xNext()
+}
+by('transfer').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!T||!b||b.disabled)return;
+ if(b.dataset.xobj)xPick(+b.dataset.xobj);
+ else if(b.dataset.xpos!==undefined)xPlace(+b.dataset.xpos);
+ else if(b.dataset.xa)xAct(b.dataset.xa);
+});
+by('transfer').addEventListener('pointermove',e=>{
+ if(!T?.placing)return;const c=e.target.closest('.xCell');
+ const n=c?+c.dataset.xpos:null;if(n!==T.hover){T.hover=n;xPaint()}
+});
+by('transfer').addEventListener('pointerleave',()=>{if(T){T.hover=null;xPaint()}});
+document.addEventListener('keydown',e=>{
+ if(!T||e.altKey||e.ctrlKey||e.metaKey)return;
+ const k=e.key.toLowerCase();
+ if(k==='r'&&T.mode==='plan'&&T.id){e.preventDefault();xArm(true);return}
+ if(k==='escape'&&T.placing){e.preventDefault();xAct('cancel');return}
+ if(T.mode==='end'||!(T.placing||e.target.closest('#xBoard')))return;
+ const i=T.cur,x=i%W,y=Math.floor(i/W),p={arrowup:[x,y-1],arrowdown:[x,y+1],arrowleft:[x-1,y],arrowright:[x+1,y]}[k];
+ if(p){e.preventDefault();const [c,r]=p;T.hover=T.cur=Math.max(0,Math.min(H-1,r))*W+Math.max(0,Math.min(W-1,c));by('xBoard').querySelector('[data-xpos="'+T.cur+'"]')?.focus({preventScroll:true});xPaint()}
+});
+
 init();
 })();</script></body></html>
