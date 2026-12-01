@@ -16,11 +16,13 @@ body[data-phase="night"]{--wall:#55565c;--wallHi:#73777f;--floor:#414450;--wood:
 
 .optics{border:1px solid #647369;border-radius:7px;padding:9px;background:#161e21;margin-top:10px}.optichead{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:11px;line-height:1.35;color:#d5d3b2}.optichead b{color:#f7dba8}.optrack{margin-top:6px;border-radius:4px;border:1px solid #424b48;background:#283638;overflow:hidden}.optrack svg{display:block;width:100%;height:auto;cursor:ew-resize;touch-action:pan-y;user-select:none}.optics #rail{width:100%;accent-color:var(--accent);margin:3px 0;min-height:20px}.raillabs{display:flex;justify-content:space-between;gap:3px;color:#bdc9b7;font-size:11px}.optics .hint{margin-top:5px}.optics .device{padding:7px;margin-top:6px;background:#202b2b}.solar-meters{display:grid;grid-template-columns:1fr 1fr;gap:5px}.solar-meters .readout{padding:5px 7px;min-width:0;align-items:flex-start;flex-direction:column;gap:2px;font-size:11px}.solar-meters .readout strong{font-size:clamp(15px,1.3vw,20px)}.solar-cmp{margin-top:7px;padding:7px;background:#493d2d;border-left:2px solid #c7a76e;font-size:11px;color:#f8e2b9}.solar-cmp b{color:#ffe3a8}.solar-cmp .measures{font-family:ui-monospace,monospace}.logbits{display:grid;gap:3px;margin-top:7px}.logbits span{color:#cad9bb;background:#232d28;border:1px solid #475c4e;border-radius:3px;padding:3px 6px;font:11px/1.48 ui-monospace,monospace}.power-ready{color:#b6deb0!important}.power-blank{color:#e4c49a!important} .charge-notes{margin:7px 0;font-size:11px;color:#cdd2bf}.charge-notes summary{cursor:pointer;color:#e9d4a5}.charge-notes summary:focus-visible{outline:1px solid wheat}
 @media(max-width:685px){.optics{padding:8px}.optrack svg{max-height:145px}.solar-meters .readout strong{font-size:16px}}
+
+.house-card{margin:0 0 8px;border:1px solid #5b5d52;border-radius:6px;background:#333832;padding:7px 9px;color:#d8d0b8;font-size:12px}.house-card summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:27px;line-height:1.35}.house-card summary::-webkit-details-marker{display:none}.house-card summary b{color:#f4d3a3;font-size:12px;text-align:right}.house-card summary span:before{content:'＋';color:#f3bc79;margin-right:3px}.house-card[open] summary span:before{content:'－'}.house-options{display:grid;gap:4px;margin-top:6px}.house-option{display:grid;align-items:center;grid-template-columns:minmax(0,1fr) auto;column-gap:4px;min-height:50px;text-align:left;border:1px solid #666a5d;border-radius:5px;background:#292f2c;padding:6px 7px}.house-option:hover{background:#3d4841}.house-option[aria-pressed="true"]{background:#504333;border:1px solid #d8aa70}.house-option strong{font-size:12px}.house-option small{font-size:11px;color:#ccc5b2;grid-column:1 / -1;overflow-wrap:anywhere}.house-option .mono{color:#efcc99;white-space:nowrap;font-size:11px}.reserve{display:block;color:#b9c0ad;font-size:11px;line-height:1.45;margin:4px 0 8px}.profile-diff{margin:7px 0;border-left:2px solid #a89068;padding:5px 6px;background:#3b3931;color:#e1ceae;font-size:11px}.profile-tip{margin:6px 0 0;font-size:11px;color:#ccc4a9}
 </style></head><body data-phase="prep"><main class="shell">
 <header><div class="kicker"><span class="logo">A</span>灯灭之后 <span aria-hidden="true">/</span> 公寓切片</div><div class="top-tools"><a class="chip" style="color:inherit;text-decoration:none" href="index.html">试玩大厅</a><button class="chip" id="audioBtn" aria-pressed="false">音景：关</button></div></header>
 <div class="mast"><div><h1>窗台留<em>一格光</em></h1><p>十二楼，一张要吃晚饭的桌子，一扇明早才有太阳的窗。</p></div><div class="phasebar" aria-label="进度" id="phases"></div></div>
 <div class="grid"><section class="left" aria-label="公寓剖面"><div class="scene-frame"><div class="scene-meta"><span><i class="live"></i><span id="address">柳桥里 · 12F / 1203</span></span><span id="clock" class="num"></span></div><div class="scene" id="scene"></div><div class="scene-foot"><span id="under"></span><span class="num">1203 / EAST</span></div></div><div class="quote"><strong id="voice"></strong><p id="say" role="status"></p></div><div class="legend" id="legend"></div></section><aside class="side" id="side" aria-label="物件操作"></aside></div>
-<details class="foot"><summary>制作手记 · 假设与阅读</summary><p>互动灵感：《Unpacking》的摆放即叙事；《Florence》的物件动作与关系；《This War of Mine》的公寓剖面。场景、音色、文字、器物插画均为本作创作。无需联网、无需耳机，声音线索都有文字。</p><p>这是虚构的一夜。价格是本局杂货铺的情景价；外形尺寸是本局物件的包络。停电、楼顶二次供水短时中断、联系人、广播频率和供水点均为剧情设定；不能据此认定停电是由 AI 或网攻引起。游戏的用水结算只计算这一顿，不是家庭储水标准。</p><p>小板始终放在窗内固定台面，用兼容的缓冲电源充手机。桌面图由直光穿过玻璃开口的光路投影生成；功率取板面入射角余弦、直射面积和简化散射项，省略串联电池遮挡失配、温度和云团在该十分钟内的波动。小板、阳光、玻璃、充电损耗、缓冲器门槛和手机开机条件均为本局设定，不是现实估算、设备说明或购买建议。不要探出窗外架板、动市电或连接家用线路。</p><p>延伸阅读：<a href="https://www.ready.gov/sites/default/files/2024-08/ready.gov_power-outage_info-sheet.pdf" target="_blank" rel="noopener">Ready.gov：Power Outages</a>；<a href="https://www.energy.gov/eere/solar/solar-photovoltaic-system-design-basics" target="_blank" rel="noopener">美国能源部：光伏系统设计基础</a>；<a href="https://pvpmc.sandia.gov/modeling-guide/1-weather-design-inputs/plane-of-array-poa-irradiance/calculating-poa-irradiance/poa-beam/" target="_blank" rel="noopener">Sandia：板面的直射光</a>。仅外链需联网。</p></details>
+<details class="foot"><summary>制作手记 · 假设与阅读</summary><p>互动灵感：《Unpacking》的摆放即叙事；《Florence》的物件动作与关系；《This War of Mine》的公寓剖面。场景、音色、文字、器物插画均为本作创作。无需联网、无需耳机，声音线索都有文字。</p><p>这是虚构的一夜。三张家况便签都虚构，不采集或保存任何真实个人资料。价格是本局杂货铺的情景价；外形尺寸是本局物件的包络。停电、楼顶二次供水短时中断、联系人、广播频率和供水点均为剧情设定；不能据此认定停电是由 AI 或网攻引起。游戏的用水结算只计算这一顿，不是家庭储水标准。</p><p>小板始终放在窗内固定台面，用兼容的缓冲电源充手机。桌面图由直光穿过玻璃开口的光路投影生成；功率取板面入射角余弦、直射面积和简化散射项，省略串联电池遮挡失配、温度和云团在该十分钟内的波动。小板、阳光、玻璃、充电损耗、缓冲器门槛和手机开机条件均为本局设定，不是现实估算、设备说明或购买建议。不要探出窗外架板、动市电或连接家用线路。</p><p>延伸阅读：<a href="https://www.ready.gov/sites/default/files/2024-08/ready.gov_power-outage_info-sheet.pdf" target="_blank" rel="noopener">Ready.gov：Power Outages</a>；<a href="https://www.energy.gov/eere/solar/solar-photovoltaic-system-design-basics" target="_blank" rel="noopener">美国能源部：光伏系统设计基础</a>；<a href="https://pvpmc.sandia.gov/modeling-guide/1-weather-design-inputs/plane-of-array-poa-irradiance/calculating-poa-irradiance/poa-beam/" target="_blank" rel="noopener">Sandia：板面的直射光</a>。仅外链需联网。</p></details>
 </main>
 <script>
 'use strict';
@@ -35,7 +37,7 @@ const GOODS={
 const BAY={table:{name:'餐桌',size:[35,25,35],xy:[25,75]},drawer:{name:'抽屉',size:[21,14,7],xy:[64,57]},cab:{name:'地柜',size:[25,18,31],xy:[65,76]}};
 const STAGES=['prep','night','dawn','end'], STEPS=['黄昏','入夜','日出','回信'];
 const copy={
- start:'“碗先别收。我回来吃晚饭，19:10 还要出门上夜班。今晚，给我留个桌角吧。” 墙上钉着一张调频便签，门上还夹着一张过期的纸。',
+ start:(when)=>'“碗先别收。我回来吃晚饭，'+when+' 还要出门上夜班。今晚，给我留个桌角吧。” 墙上钉着一张调频便签，门上还夹着一张过期的纸。',
  startNight:'咔哒。冰箱的嗡声消失了。水龙头只咳了一声。隔壁说，明早楼下会有临时供水点。',
  startDawn:'清晨，窗框和帘子在台面上投下窄影。刚下夜班的阿岚 07:05 到换乘站；要是提前收到地点，就能在近的那一站下车。你的手机昨晚已关机。',
  endPhone:'屏幕亮了。你终于能告诉阿岚，该往哪个方向走。',
@@ -49,40 +51,57 @@ const cases=[
  {freq:1012,alt:957,place:'一层阅览角',time:'07:30',curtain:[11,122],blocks:[{az:-23,el:22,dni:890,dhi:70,label:'晴，但有一道斜影'},{az:-17,el:25,dni:855,dhi:80,label:'影子向另一侧挪'}]}
 ];
 const POS_NAMES=['左侧','中间','右侧'];
-const blank=(seed=0,prev=null)=>({p:'prep',seed:((seed%cases.length)+cases.length)%cases.length,prev,money:32,slots:{table:null,drawer:null,cab:null},held:null,selected:null,clipStage:'old',noteHand:false,noteBack:false,agreed:false,clipAck:null,voice:'阿岚的便条 · 18:20',msg:copy.start,nightMin:0,radioLeft:1,radioOn:false,freq:900,verified:'',rumor:false,lamp:false,served:false,meal:false,misses:0,pos:0,angle:15,rounds:0,mwh:0,baseline:null,solarLog:[],phone:false,paper:false,ledger:[],focus:'',ending:null});
+const NIGHT_START=18*60+55, ALERT_START=18*60+59, ALERT_UPDATE=19*60+5, BREAKFAST_COST=8;
+const HOMES={
+ typical:{name:'照常夜班',cash:32,leave:19*60+10,why:'原本的家庭情况；钱和交班时间都照旧。',mark:'原版'},
+ delayed:{name:'工钱晚到',cash:18,leave:19*60+10,why:'有笔工钱还没结。今晚能动用的零钱少了，阿岚仍在 19:10 出门。',mark:'只改钱'},
+ covering:{name:'替人接班',cash:32,leave:19*60+7,why:'阿岚答应帮同事提早 3 分钟交班。零钱和清晨行程不变。',mark:'只改时间'}
+};
+const blank=(seed=0,prev=null,home='typical')=>({p:'prep',seed:((seed%cases.length)+cases.length)%cases.length,prev,home,houseOpen:false,houseLocked:false,money:HOMES[home].cash,slots:{table:null,drawer:null,cab:null},held:null,selected:null,clipStage:'old',noteHand:false,noteBack:false,agreed:false,clipAck:null,voice:'阿岚的便条 · 18:20',msg:copy.start(hm(HOMES[home].leave,0)),nightMin:0,radioLeft:1,radioOn:false,freq:900,verified:'',rumor:false,lamp:false,served:false,meal:false,misses:0,pos:0,angle:15,rounds:0,mwh:0,baseline:null,solarLog:[],phone:false,paper:false,ledger:[],focus:'',ending:null});
 const warningRoute=new URLSearchParams(location.search).get('notice')==='1';
-let S=blank(),audio=false,ctx=null; const C=()=>cases[S.seed];
+let S=blank(),audio=false,ctx=null; const C=()=>cases[S.seed], household=()=>HOMES[S.home];
+const leaves=()=>hm(household().leave,0);
+const nightLimit=()=>household().leave-NIGHT_START;
+const alertLimit=()=>household().leave-ALERT_START;
+const initialAlert='群里有人说今晚会限电，还没有一手通知。冰箱还在响。';
+function selectHome(id){
+ if(S.p!=='prep'||S.houseLocked||!Object.hasOwn(HOMES,id))return;
+ S.home=id;S.money=household().cash;S.houseOpen=true;S.held=null;S.selected=null;
+ if(warningRoute)tell(initialAlert+' 阿岚 '+leaves()+' 出门。','楼群截屏 · 18:20 · 未核实');
+ else tell(copy.start(leaves()),'家门边的班次牌 · '+household().name);
+}
 function alertState(){return {minutes:0,actions:[],source:null,shared:null,corrected:null,meal:false,assisted:false}}
 function startAlert(){
- S.held=null;S.selected=null;S.noteHand=false;S.p='alert';S.focus='';S.alert=alertState();
- tell('冰箱还在响。楼群转来一张裁掉日期的小图，说今晚一定断电。阿岚 19:10 出门，问你还吃不吃这顿饭。','18:59 · 灯还亮着');
+ S.held=null;S.selected=null;S.noteHand=false;S.houseLocked=true;S.p='alert';S.focus='';S.alert=alertState();
+ tell('冰箱还在响。楼群转来一张裁掉日期的小图，说今晚一定断电。阿岚 '+leaves()+' 出门，问你还吃不吃这顿饭。','18:59 · 灯还亮着');
 }
 function alertAct(k){
- const a=S.alert;
+ const a=S.alert,costs={inspect:1,official:3,food:5,neighbor:3,share:1,correct:1,wrap:0};
+ if(!Object.hasOwn(costs,k)||a.minutes+costs[k]>alertLimit()||(k!=='official'&&a.actions.includes(k)))return;
  if(k==='inspect'){a.minutes+=1;a.actions.push(k);tell('大图底部有日期：上周三。同一张图又转回了本群，它不能说明今晚会断电。','楼群 · 原图');return}
- if(k==='official'){a.minutes+=3;a.source=a.minutes>=6?'cancelled':'standby';a.actions.push(k);
+ if(k==='official'){a.minutes+=3;a.source=ALERT_START+a.minutes>=ALERT_UPDATE?'cancelled':'standby';a.actions.push(k);
  tell(a.source==='cancelled'?'19:05 同工单更新：条件解除，待命结束。供电保持正常。':'供电服务页原文：设备待命，超出负荷才可能限供，并非停电通知。19:05 发布下一次状态。','已保存的供电服务入口');return}
  if(k==='food'){a.minutes+=5;a.meal=true;a.actions.push(k);tell(S.slots.table?'桌上有物资，你把碗挪到小几上。两人挤着吃，灯一直亮。':'你们把碗端上桌，没有让群里那张图吃掉这顿饭。','餐桌 · 阿岚还在');return}
  if(k==='neighbor'){a.minutes+=3;a.assisted=true;a.actions.push(k);tell(a.source==='cancelled'?'你转达了已核实的解除状态，又约好如果状态变了再互相敲门。':'你没有承诺今晚一定安全，只和独居邻居约好：确有停供再来敲门。','家门 · 临时约定');return}
  if(k==='share'){a.minutes+=1;a.shared=a.source||'rumor';a.actions.push(k);tell(a.shared==='rumor'?'你转发了原群的小图。「确定停电」又多了一出处，其实没有新证据。':'你转发的是状态和时间，不是截图里醒目的四个字。','楼群 · 你的消息');return}
  if(k==='correct'&&a.shared==='rumor'&&a.source&&!a.corrected){a.minutes+=1;a.corrected=a.source;a.actions.push(k);tell('你补发了更正。原图已有人转走，不能当它没传出去。','楼群 · 补发更正');return}
- if(k==='wrap'){S.ending={...a,money:S.money,stock:Object.values(S.slots).filter(Boolean).length,tableClear:!S.slots.table,title:a.meal?'灯亮着，饭也吃完了':'灯亮着，阿岚还是没吃几口'};S.p='ordinary-end';tell(S.ending.title,'19:10 · 原工单已解除');return}
+ if(k==='wrap'){S.ending={...a,home:S.home,walletStart:household().cash,money:S.money,stock:Object.values(S.slots).filter(Boolean).length,tableClear:!S.slots.table,title:a.meal?'灯亮着，饭也吃完了':'灯亮着，阿岚还是没吃几口'};S.p='ordinary-end';tell(S.ending.title,'19:10 · 原工单已解除');return}
 }
 function alertPanel(){
- const a=S.alert, remaining=11-a.minutes;
+ const a=S.alert, remaining=alertLimit()-a.minutes;
  const once=(k,t,c)=>btn(t,k==='wrap'?'alert:wrap':'alert:'+k,'',remaining<c||a.actions.includes(k)?'disabled':'');
- let h=head('02 / 群消息在加速','灯明明还亮着','距离阿岚出门还有 '+remaining+' 分钟。没做的事不会自动发生。');
+ let h=head('02 / 群消息在加速','灯明明还亮着','距离阿岚 '+leaves()+' 出门还有 '+remaining+' 分钟。没做的事不会自动发生。');
  h+='<div class="actions">'+once('inspect','放大原图 · 1 分钟',1)+btn(a.source?'再查同一工单 · 3 分钟':'查供电状态 · 3 分钟','alert:official','major',remaining<3?'disabled':'')+once('food','把饭端上桌 · 5 分钟',5)+once('neighbor','敲邻居的门 · 3 分钟',3)+once('share',a.shared?'已转发一次':a.source?'转发已查的状态 · 1 分钟':'转发群截图 · 1 分钟',1)+(a.shared==='rumor'&&a.source?once('correct',a.corrected?'已补发更正':'补发更正 · 1 分钟',1):'')+'</div>';
  return h+'<div class="line"></div>'+btn('送阿岚出门，看到 19:10 的状态 →','alert:wrap','full');
 }
 function ordinaryEnd(){
  const e=S.ending,p=S.prev;
- let h=head('03 / 未发生的夜晚',e.title,'19:05 供电方解除待命。电力和水都没有停。');
+ let h=head('03 / 未发生的夜晚',e.title,'19:05 供电方解除待命。电力和水都没有停。')+profileNote(e);
  h+='<div class="results"><p><b>时间</b>'+e.minutes+' 分钟，'+(e.meal?(e.tableClear?'餐桌上吃完。':'在小几上凑合吃完。'):'这轮没把饭端上桌。')+'</p><p><b>物资</b>备用 '+e.stock+' 件，今晚不需要启动停电备品；留 ¥'+e.money+'。没用上，不等于当时就不值得买。</p><p><b>消息</b>'+(e.shared==='rumor'?'转述扩大了旧图的传播。'+(e.corrected?'你补发了核实结果，原图不能撤回。':''):e.shared==='cancelled'?'群里有明确的解除时间。':e.shared==='standby'?'你把「待命」和「停供」分开了。':'没有发群消息。')+(e.assisted?' 你和邻居留下了可复用的联络约定。':'')+'</p></div>';
- if(p)h+='<p class="hint">同一晚对照：上次可用 ¥'+p.money+'，花 '+p.minutes+' 分钟，'+(p.meal?'吃到了晚饭。':'没吃完晚饭。')+'</p>';
+ if(p)h+='<p class="hint">同一晚对照：'+previousHome(p,e)+'上次余 ¥'+p.money+'，花 '+p.minutes+' 分钟，'+(p.meal?'吃到了晚饭。':'没吃完晚饭。')+'</p>';
  return h+btn('同一则消息，换一个准备','alert:again','major')+' <a href="a.html">回停电主线</a>';
 }
-if(warningRoute)tell('群里有人说今晚会限电，还没有一手通知。阿岚晚点要出门，冰箱还在响。','楼群截屏 · 18:20 · 未核实');
+if(warningRoute)tell(initialAlert+' 阿岚 '+leaves()+' 出门。','楼群截屏 · 18:20 · 未核实');
 function tell(t,by='你在房间里'){S.msg=t;S.voice=by}
 function fit(item,slot){return GOODS[item].size.every((v,i)=>v<=BAY[slot].size[i])}
 function loc(key){return Object.keys(S.slots).find(k=>S.slots[k]===key)}
@@ -96,20 +115,20 @@ function place(slot){
  if(!fit(id,slot)){tell('塞不进。'+GOODS[id].name+'的摆放包络 '+GOODS[id].size.join('×')+' 厘米，'+BAY[slot].name+'只有 '+BAY[slot].size.join('×')+' 厘米。');return}
  if(!from&&S.money<GOODS[id].cost){tell('零钱不够。可以退回别的物件，或干脆把钱留在手里。');return}
  if(from)S.slots[from]=null;else S.money-=GOODS[id].cost;
- S.slots[slot]=id;S.held=null;S.selected=slot;
+ S.slots[slot]=id;S.held=null;S.selected=slot;S.houseLocked=true;S.houseOpen=false;
  tell(id==='water'?'瓶底碰了一下木板。'+BAY[slot].name+'现在多了两升水。':GOODS[id].name+'放进了'+BAY[slot].name+'。');
 }
 function giveBack(){const id=S.held,k=loc(id);if(k){S.money+=GOODS[id].cost;S.slots[k]=null}S.held=null;tell(k?'放回试订篮，零钱已退。':'放下了，没花钱。')}
 function finishPrep(){
- S.held=null;S.selected=null;S.noteHand=false;S.meal=!S.slots.table;S.p='night';S.focus='';
- tell(copy.startNight+(S.meal?' 阿岚没起身，钥匙还在桌沿。':' 桌边堆着东西，阿岚把碗端去玄关，已经在找钥匙。'),'18:55 · 走廊的最后一盏灯熄了');
+ S.held=null;S.selected=null;S.noteHand=false;S.houseLocked=true;S.meal=!S.slots.table;S.p='night';S.focus='';
+ tell(copy.startNight+(S.meal?' 阿岚没起身，钥匙还在桌沿。':' 桌边堆着东西，阿岚把碗端去玄关，已经在找钥匙。')+' 班次牌上写着 '+leaves()+' 出门。','18:55 · 走廊的最后一盏灯熄了');
  S.ledger.push(S.meal?'留出了餐桌，两人吃完了饭。':'餐桌被备品占了，阿岚把饭碗挪到膝上。');
 }
 function nightSlot(k){const item=S.slots[k];S.noteHand=false;S.focus=k;
  if(!item){tell(BAY[k].name+'空着。摸到熟悉的木头，不用开灯。');return}
  if(item==='cells'){if(S.cellsUsed){tell('备用电池已经装进收音机。');return}S.cellsUsed=true;S.nightMin+=2;tell('两节新电池入槽。电量足够听完整场；19:25 前还有转播。');return}
  if(item==='lamp'){S.lamp=!S.lamp;S.nightMin+=1;tell(S.lamp?'夹灯亮了。桌沿和门边的便条重新显出颜色。':'你关上夹灯，让房间安静下来。');return}
- if(item==='water'){if(S.served){tell('汤罐已经分好了，这一顿没再用水。');return}S.served=true;S.nightMin+=2;tell('水瓶拧开，倒出一升。阿岚把两碗汤推到一起，柜里还剩一升。');return}
+ if(item==='water'){if(S.served){tell('汤罐已经分好了，这一顿没再用水。');return}S.served=true;S.nightMin+=2;tell('水瓶拧开，倒出一升。'+(S.nightMin<nightLimit()?'阿岚把两碗汤推到一起。':'你给自己盛了一碗，给阿岚留了些。')+'瓶里还剩一升。');return}
 }
 const sign=()=> '“明早 '+C().time+'，'+C().place+'。”';
 function canRadio(){return (S.cellsUsed||S.radioLeft>0)&&S.nightMin+3<=30}
@@ -121,7 +140,7 @@ function listen(){if(S.nightMin+3>30){tell('墙上的时刻表写到 19:25。完
 function door(){S.noteHand=false;S.focus='door';if(!S.verified){S.nightMin+=S.lamp?8:12;S.verified='door';tell('物业值班员陪邻居走到你门口。你看清盖章和日期：'+sign()+' 纸条留在门边。','门口 · 现场通知')}else tell('你把已经核实的时间和地点抄清楚：'+sign(),'门口 · 纸条')}
 function dawn(){S.p='dawn';S.focus='panel';S.noteHand=false;S.nightRadio=S.verified;tell(copy.startDawn,'06:50 · 东窗见光');S.ledger.push(S.verified?(S.verified==='radio'?'广播':'门口纸条')+'核实了供水点。':'睡前并没核实供水点。')}
 const meetCost=()=>S.meal?2:5;
-const timeToMeet=()=>S.nightMin+meetCost()<=15;
+const timeToMeet=()=>S.nightMin+meetCost()<=nightLimit();
 function openClip(){
  S.held=null;S.focus='clip';
  if(S.p==='prep')tell(S.clipStage==='trial'?'写好的试条已经夹上，另一侧还空着。':'门夹下有两道磨痕，旧纸只占着一边。','家门 · 旧夹子');
@@ -142,11 +161,11 @@ function seatNote(){
  S.noteHand=false;
  if(S.p==='dawn'){S.clipStage='sent';finish('paper');return}
  if(S.agreed||S.clipStage==='trial')return;
- S.clipStage='trial';tell('咔。你的纸夹在左边，右边空着。','家门 · 第一下');
+ S.clipStage='trial';if(S.p==='prep'){S.houseLocked=true;S.houseOpen=false}tell('咔。你的纸夹在左边，右边空着。','家门 · 第一下');
 }
 function meet(){
  if(S.p!=='night'||S.clipStage!=='trial'||S.agreed||!timeToMeet())return;
- S.nightMin+=meetCost();S.agreed=true;S.clipStage='ack';S.clipAck=hm(18*60+55,S.nightMin);
+ S.nightMin+=meetCost();S.agreed=true;S.clipStage='ack';S.clipAck=hm(NIGHT_START,S.nightMin);
  tell(S.meal?'阿岚从椅背后探过来。她把试条抽出来，沿中缝撕下一角，夹到右边：“嗯，没电我就看这儿。”':'你在玄关叫住阿岚，等她把包放下。她抽出试条，沿中缝撕下一角夹回右边：“行，没电我看这儿。”','家门 · 第二下');
 }
 const radians=x=>x*Math.PI/180;
@@ -193,7 +212,7 @@ function summary(path){
  else if(paper&&known&&S.agreed){title='一张纸也能抵达';text='回家取杯子时，阿岚按昨晚的约定翻开门夹。纸上有确切地点。虽然多走一程，却没错过。'}
  else if(paper&&known){title='写对了，没送到';text='地点、时间都抄对了。你把纸条放进门夹，却没和阿岚约过这个地方。到结算时，还不知道她是否看到了。'}
  else{title='走廊里错过的脚步';text='你没有留下核实过的地点。阿岚决定先在家门口等；楼下的消息晚一些才能对上。'}
- return {title,text,phone,paper,known,timely,agreed:!!S.agreed,route:path,money:S.money,meal:S.meal,served:S.served,mwh:S.mwh,night:S.nightMin,verified:S.verified}
+ return {title,text,phone,paper,known,timely,agreed:!!S.agreed,route:path,home:S.home,walletStart:household().cash,money:S.money,meal:S.meal,served:S.served,mwh:S.mwh,night:S.nightMin,verified:S.verified}
 }
 function finish(path){if(path==='phone'&&!bootReady())return;S.ending=summary(path);S.p='end';tell(S.ending.text,(S.ending.phone?hm(6*60+50,S.rounds*10):'07:15')+' · 回信');}
 function boardFront(m,w){
@@ -218,7 +237,7 @@ function sceneArt(){
  const streetlight=pre?'<circle cx="260" cy="75" r="12" fill="#ffe3aa" opacity=".9"/>':isDawn?'<circle cx="'+(153-m.light.az*2.7)+'" cy="'+(112-m.light.el*1.7)+'" r="12" fill="#fff1ba"/>':'<path d="M220 37a10 10 0 1 0 12 13 11 11 0 0 1-12-13z" fill="#d9dbca"/>';
  const clipArt='<g transform="translate(20 173)"><path d="M0 0h64v32H0z" fill="#715948" stroke="#453b33"/><path d="M4 9h26v20H4z" fill="'+(S.clipStage==='old'?'#c6aa81':'#edc77d')+'" stroke="#a78864"/><path d="M6 12l17 0m-17 5h13" stroke="#9d744e" opacity=".7"/><path d="M36 9h24v20H36z" fill="'+(S.agreed?'#d4cfaa':'none')+'" stroke="#e1bd87" '+(S.agreed?'':'stroke-dasharray="2 2"')+'/>'+(S.agreed?'<path d="M40 17l4 4 8-9" stroke="#647c62" stroke-width="1.8" fill="none"/>':'')+'<path d="M10 4h14v9H10zM41 4h14v9H41z" fill="#a5ab98" stroke="#655f51"/></g>';
  const dispatchCard=((isNight&&S.verified==='door')||isDawn&&S.verified==='door')?'<g transform="translate(53 85) rotate(3)"><rect width="38" height="48" fill="#ead8ac" stroke="#75604e"/><path d="M6 11h24M6 17h24M6 24h21" stroke="#927c5d"/><circle cx="26" cy="34" r="7" fill="none" stroke="#ad6152" stroke-width="2"/></g>':'';
- const keysArt=(isNight&&S.nightMin<15)?'<g transform="translate('+ (S.meal?'245 278':'686 317') +') rotate(-12)" stroke="#a58c63" stroke-width="2"><circle cx="0" cy="0" r="5" fill="#7a7570"/><path d="M4 0h14l-1 4h-3v2m-13-3 9 5-2 4h-3" fill="none"/></g>':'';
+ const keysArt=(isNight&&S.nightMin<nightLimit())?'<g transform="translate('+ (S.meal?'245 278':'686 317') +') rotate(-12)" stroke="#a58c63" stroke-width="2"><circle cx="0" cy="0" r="5" fill="#7a7570"/><path d="M4 0h14l-1 4h-3v2m-13-3 9 5-2 4h-3" fill="none"/></g>':'';
  const panelWidth=winX(PLATE.width), panelX=38+winX(m.left);
  return '<svg viewBox="0 0 860 450" role="img" aria-label="东向公寓剖面；窗、餐桌、收音机、抽屉、地柜、家门在各自的位置。">'+
  '<defs><linearGradient id="wall" x2=".15" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="var(--wallHi)"/><stop offset="1" stop-color="var(--wall)"/></linearGradient><linearGradient id="sky" x2="0" y2="1"><stop stop-color="var(--sky1)"/><stop offset="1" stop-color="var(--sky2)"/></linearGradient><linearGradient id="grain" x2="0" y2="1"><stop stop-color="var(--woodHi)"/><stop offset="1" stop-color="var(--wood)"/></linearGradient><radialGradient id="glow"><stop stop-color="#fff1b8" stop-opacity=".62"/><stop offset="1" stop-color="#f3c169" stop-opacity="0"/></radialGradient><pattern id="floorlines" width="56" height="21" patternUnits="userSpaceOnUse" patternTransform="skewX(-35)"><path d="M0 0h56m-27 0v21" stroke="#332d2a" opacity=".44" fill="none" stroke-width="2"/></pattern><pattern id="weave" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 1h7M1 0v7" stroke="#e1bd96" opacity=".22"/></pattern><pattern id="mesh" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 0l8 8M8 0L0 8" stroke="#55595a" opacity=".33" fill="none"/></pattern><clipPath id="pane"><rect x="0" y="0" width="306" height="166"/></clipPath>'+
@@ -254,13 +273,32 @@ const key=(label,id,active=false)=>'<button type="button" data-act="'+id+'" clas
 const head=(tag,title,desc)=>'<div class="eyebrow">'+tag+'</div><h2>'+title+'</h2><p class="desc">'+desc+'</p>';
 const hotspot=(name,id,x,y,sel=false)=>'<button type="button" class="hot'+(sel?' selected':'')+'" style="left:'+x+'%;top:'+y+'%" data-act="'+id+'">'+name+'</button>';
 function hm(base,min){const a=base+min;return Math.floor(a/60).toString().padStart(2,'0')+':'+(a%60).toString().padStart(2,'0')}
+function profileNote(e){
+ const h=HOMES[e.home];
+ return '<p class="profile-diff">'+h.name+' · 起始零钱 ¥'+e.walletStart+' · 阿岚 '+hm(h.leave,0)+' 出门</p>';
+}
+function previousHome(p,e){
+ if(p.home===e.home)return '家况和场景都相同。';
+ const x=HOMES[p.home],y=HOMES[e.home],d=[];
+ if(x.cash!==y.cash)d.push('零钱 ¥'+x.cash+' → ¥'+y.cash);
+ if(x.leave!==y.leave)d.push('出门 '+hm(x.leave,0)+' → '+hm(y.leave,0));
+ return '家况有变（'+d.join('；')+'）。';
+}
+function profilePicker(){
+ const h=household();
+ let v='<details id="profile-picker" class="house-card" '+(S.houseOpen&&!S.houseLocked?'open':'')+'><summary><span>今晚的家况'+(S.houseLocked?' · 已锁定':' · 可换')+'</span><b>'+h.name+' · '+leaves()+' 出门</b></summary>';
+ if(S.houseLocked)return v+'<p class="profile-tip">'+h.why+' 这轮已放过物件或写过试条，重玩时可以再挑。</p></details>';
+ v+='<div class="house-options">'+Object.entries(HOMES).map(([k,h])=>'<button type="button" class="house-option" data-act="home:'+k+'" aria-pressed="'+(S.home===k)+'"><strong>'+h.name+' · '+h.mark+'</strong><span class="mono">¥'+h.cash+' / '+hm(h.leave,0)+'</span><small>'+h.why+'</small></button>').join('')+'</div>';
+ return v+'<p class="profile-tip">三张虚构便签，不收集任何个人资料。和原版相比，两个变体各只改零钱或出门时间；天色、街区和供水点完全一样。</p></details>';
+}
 function prepPanel(){
  if(S.focus==='clip')return clipPanel();
  let html=head('01 / 便利店的试订篮','把东西放进家里','先拿起一件，再点图里的家具，或把物件左端的标签拖过去。放好才付钱。一个净空位放一件；入夜前可以退订。');
- html+='<div class="money"><span>这晚可用的零钱</span><b>¥'+S.money+' / 32</b></div>';
+ html+=profilePicker()+'<div class="money"><span>零钱还剩 / 开局</span><b>¥'+S.money+' / '+household().cash+'</b></div><span class="reserve">'+(S.money>=BREAKFAST_COST?'若先给明早两份早点留 ¥'+BREAKFAST_COST+'，现在最多花 ¥'+(S.money-BREAKFAST_COST)+'。':'手上的零钱已不够买两份 ¥'+BREAKFAST_COST+' 的早点。')+'</span>';
+ if(S.prev)html+='<div class="profile-diff">上次是「'+HOMES[S.prev.home].name+'」。只改一张家况便签，或只改一件东西的摆放，再沿相同路线走一遍。</div>';
  for(const [id,g] of Object.entries(GOODS)){const l=loc(id);html+='<button class="item'+(S.held===id?' active':'')+'" data-act="pick:'+id+'" aria-pressed="'+(S.held===id)+'"><span class="icon">'+g.icon+'</span><span><b>'+g.name+'</b><small>'+g.blurb+'</small></span><span class="tail">'+(S.held===id?'手中':l?BAY[l].name:'¥'+g.cost)+'</span></button>'}
  if(S.held){let g=GOODS[S.held];html+='<div class="device"><b>'+g.name+' · '+g.size.join('×')+' cm</b><div class="hint">立放／原包装。点击图中位置；也可用下面三个位置键。</div><div class="keys">'+Object.keys(BAY).map(k=>key(BAY[k].name,'bay:'+k)).join('')+'</div><div class="actions">'+key(loc(S.held)?'放回试订篮':'暂不拿','back')+'</div></div>'}
- else html+='<div class="hint">纸条另一边还是空的。临街早点摊两份 ¥8；阿岚要带着班次牌去上夜班。</div>';
+ else html+='<div class="hint">纸条另一边还是空的。两人的衣钩上挂着一串钥匙和一张班次牌。</div>';
  return html+'<div class="line"></div>'+btn('收起试订篮，吃晚饭 <span>→</span>','black','major full');
 }
 function rquality(){let official=Math.abs(S.freq-C().freq),other=Math.abs(S.freq-C().alt);return official<=2?'双音清晰 · 有固定台呼':other<=3?'听见人声 · 台呼不清':Math.min(official,other)<11?'断续的人声': '……沙沙……'}
@@ -269,7 +307,7 @@ function radioPanel(){
 }
 function nightPanel(){
  if(S.focus==='clip')return clipPanel();
- let h=head('02 / 住户的夜班',S.focus==='radio'?'旋钮后面是谁？':'同一间屋，灯灭了','先尝试核实明早供水点；去门口收物业纸条也是一条路。再决定要不要翻出买的东西。');
+ let h=head('02 / 住户的夜班',S.focus==='radio'?'旋钮后面是谁？':'同一间屋，灯灭了','先尝试核实明早供水点；去门口收物业纸条也是一条路。再决定要不要翻出买的东西。 班次牌：'+leaves()+' 出门。');
  h+='<div class="money"><span>门边的已核实便条</span><b style="font-size:13px">'+(S.verified?C().time+' '+C().place:'还空着')+'</b></div>';
  if(S.focus==='radio')h+=radioPanel();else h+='<div class="actions">'+btn('伸手拿旧收音机','radio','major')+btn(S.verified?'看看门边纸条':'等物业值班员送纸条','door')+'</div>';
  if(S.focus==='radio'&&!S.verified)h+='<div class="actions">'+key('不用无线电，等纸条','door')+'</div>';
@@ -322,18 +360,18 @@ function clipPanel(){
  (canHold?'<button class="clip-slot '+(S.noteHand?'primed':'')+'" data-slot-note data-act="seat-note" aria-label="把纸放进门夹"><small>'+(ack&&morning?'阿岚夹回的一角还在':'夹口')+'</small><b>'+(S.noteHand?'夹上':'空位')+'</b></button>':
  ack?'<div class="clip-slot ack"><small>'+S.clipAck+'</small><b>看过了 · 岚</b></div>':
  '<div class="clip-slot '+(tri?'':'static')+'"><small>没有回夹</small><b>空</b></div>')+'</div></div>';
- h+='<div class="clip-clock"><span><i class="clip-status '+(ack?'ok':'')+'"></i>'+(ack?'有回夹':'没有回夹')+'</span><span>'+(night?hm(18*60+55,S.nightMin)+' / 19:10 出门':morning?'实际留言 · 清晨':'阿岚的班次牌：19:10 出门')+'</span></div>';
+ h+='<div class="clip-clock"><span><i class="clip-status '+(ack?'ok':'')+'"></i>'+(ack?'有回夹':'没有回夹')+'</span><span>'+(night?hm(NIGHT_START,S.nightMin)+' / '+leaves()+' 出门':morning?'实际留言 · 清晨':'阿岚的班次牌：'+leaves()+' 出门')+'</span></div>';
  if(pre||night)h+='<div class="actions">'+key(S.noteBack?'翻回去：「临时改去东口」':'翻旧纸：「临时改去东口」','flip')+'</div>'+(S.noteBack?'<p class="hint">褪色的铅笔字：“这张我是第二天收伞才看见的。——岚”</p>':'');
  if(canHold)h+='<p class="hint">纸角、夹口。可以点按，也可以从左边拖到右边。</p>';
- if(night&&!ack){h+='<div class="actions">'+btn(S.meal?'递给桌边的阿岚（2 分钟）':'叫住玄关的阿岚（5 分钟）','meet','major',(tri&&timeToMeet())?'':'disabled')+'</div><p class="hint">'+(tri?timeToMeet()?'阿岚的钥匙还在屋内。':(S.nightMin>=15?'钥匙响过一次，人已经下楼。':'离 19:10 不够了，来不及放下包练习。'):'试条还没夹好。')+'</p>';}
+ if(night&&!ack){h+='<div class="actions">'+btn(S.meal?'递给桌边的阿岚（2 分钟）':'叫住玄关的阿岚（5 分钟）','meet','major',(tri&&timeToMeet())?'':'disabled')+'</div><p class="hint">'+(tri?timeToMeet()?'阿岚的钥匙还在屋内。':(S.nightMin>=nightLimit()?'钥匙响过一次，人已经下楼。':'离 '+leaves()+' 不够了，来不及放下包练习。'):'试条还没夹好。')+'</p>';}
  if(morning)h+='<p class="hint">'+(ack?'纸角上的字还很新。':'右夹没有留过字。')+'</p>';
  h+='<div class="line"></div><div class="actions">'+btn(pre?'回屋整理':morning?'回窗台':'回屋','backroom')+(night?btn('等日出','sunrise'):'')+'</div>';
  return h;
 }
-function endPanel(){const e=S.ending,p=S.prev;let h=head('04 / 今晨结算',e.title,'一户人的清晨，不是一个生存分数。看看究竟是哪件事改变了这封回信。');h+='<div class="results"><p><b>相约</b>'+(e.known?(e.verified==='radio'?'调频广播':'值班员纸条')+'核实时间和地点。':'没有核实地点，转述没被当作事实。')+'</p><p><b>联系</b>'+(e.phone?'手机送达。':'门夹留下了手写便条。')+' '+(e.agreed?'留条夹上曾收到阿岚的回夹。':'留条夹上没有阿岚的回夹。')+' 手机实际收到 '+fmtWh(e.mwh)+' Wh。</p><p><b>餐桌</b>'+(e.meal?'桌面空着，两人坐下吃饭。':'桌面让给物资，阿岚挪到椅边吃。')+'</p><p><b>一顿热汤</b>'+(e.served?'用掉 1 L，余下 1 L。':at('water')?'水买了但没取用；两瓶仍在原处。':'没有另取瓶装水，晚饭没能再添汤。')+'</p><p><b>零钱</b>留下 ¥'+e.money+'。'+(e.money>=8?'若早点摊仍只收现，够买两份。':'不到两份早点钱，可回家吃。')+'夜里核实／找物用了 '+e.night+' 个情景分钟。</p></div>';
+function endPanel(){const e=S.ending,p=S.prev;let h=head('04 / 今晨结算',e.title,'一户人的清晨，不是一个生存分数。看看究竟是哪件事改变了这封回信。')+profileNote(e);h+='<div class="results"><p><b>相约</b>'+(e.known?(e.verified==='radio'?'调频广播':'值班员纸条')+'核实时间和地点。':'没有核实地点，转述没被当作事实。')+'</p><p><b>联系</b>'+(e.phone?'手机送达。':'门夹留下了手写便条。')+' '+(e.agreed?'留条夹上曾收到阿岚的回夹。':'留条夹上没有阿岚的回夹。')+' 手机实际收到 '+fmtWh(e.mwh)+' Wh。</p><p><b>餐桌</b>'+(e.meal?'桌面空着，两人坐下吃饭。':'桌面让给物资，阿岚挪到椅边吃。')+'</p><p><b>一顿热汤</b>'+(e.served?'用掉 1 L，余下 1 L。':at('water')?'水买了但没取用；两瓶仍在原处。':'没有另取瓶装水，晚饭没能再添汤。')+'</p><p><b>零钱</b>留下 ¥'+e.money+'。'+(e.money>=BREAKFAST_COST?'若早点摊仍只收现，够买两份。':'不到两份早点钱，可回家吃。')+'夜里核实／找物用了 '+e.night+' 个情景分钟。</p></div>';
  if(S.solarLog.length)h+='<div class="logbits" aria-label="本局功率记录">'+solarLog()+'</div>';
- if(p)h+='<p class="hint">同一个夜晚，上次是「'+p.title+'」；这次'+(p.title===e.title?'走回了同一封信':'改写了回信')+'。手机能量差 '+(e.mwh-p.mwh>=0?'+':'')+fmtWh(e.mwh-p.mwh)+' Wh。</p>';
- h+='<p class="nextlead">再赌一次？</p><p class="hint">保留同一片云，只改一次摆放或挪板位置，看后果有没有变。</p><div class="actions">'+btn('同一夜，重新摆','replay','major')+btn('换一个早晨','new')+'</div>';
+ if(p)h+='<p class="hint">同一个夜晚，'+previousHome(p,e)+'上次是「'+p.title+'」；这次'+(p.title===e.title?'走回了同一封信':'改写了回信')+'。手机能量差 '+(e.mwh-p.mwh>=0?'+':'')+fmtWh(e.mwh-p.mwh)+' Wh。</p>';
+ h+='<p class="nextlead">再赌一次？</p><p class="hint">重玩会保留家况和天气；只改一处摆放、板位，或在准备时只换一张家况便签，其他选择尽量照旧。</p><div class="actions">'+btn('同一夜，重新摆','replay','major')+btn('换一个早晨','new')+'</div>';
  return h;
 }
 function tune(sync=true){const el=$('tuner');if(!el)return;el.value=S.freq;$('freqval').textContent=(S.freq/10).toFixed(1);$('needle').style.left=(S.freq-880)/2+'%';$('wheel').style.transform='rotate('+((S.freq-880)*1.5-145)+'deg)';$('rquality').textContent=rquality();el.setAttribute('aria-valuetext',(S.freq/10).toFixed(1)+' 兆赫，'+rquality());if(sync)beep('tick')}
@@ -360,7 +398,7 @@ function panelUpdate(){
 function render(){
  document.body.dataset.phase=S.p;const stages=warningRoute?['prep','alert','ordinary-end']:STAGES,steps=warningRoute?['黄昏','待命','收尾']:STEPS;const i=stages.indexOf(S.p);$('phases').innerHTML=steps.map((s,n)=>'<span class="phase '+(n===i?'on':n<i?'done':'')+'" '+(n===i?'aria-current="step"':'')+'><span class="long">0'+(n+1)+' </span>'+s+'</span>').join('');
  $('voice').textContent=S.voice;$('say').textContent=S.msg;
- $('clock').textContent=S.p==='alert'?hm(18*60+59,S.alert.minutes)+' · 供电中':S.p==='ordinary-end'?'19:10 · 供电中':S.p==='prep'?'18:20 · 供电中':S.p==='night'?hm(18*60+55,S.nightMin)+' · 停电':S.p==='dawn'?hm(6*60+50,S.rounds*10)+' · 日出':(S.ending.phone?hm(6*60+50,S.rounds*10):'07:15')+' · 回信';
+ $('clock').textContent=S.p==='alert'?hm(ALERT_START,S.alert.minutes)+' · 供电中':S.p==='ordinary-end'?'19:10 · 供电中':S.p==='prep'?'18:20 · 供电中':S.p==='night'?hm(NIGHT_START,S.nightMin)+' · 停电':S.p==='dawn'?hm(6*60+50,S.rounds*10)+' · 日出':(S.ending.phone?hm(6*60+50,S.rounds*10):'07:15')+' · 回信';
  $('under').textContent=S.p==='alert'?'入夜 · 冰箱的嗡声没断':S.p==='ordinary-end'?'19:10 · 灯从头到尾亮着':S.p==='prep'?(S.held?'手里：'+GOODS[S.held].name+'，点家具试放。':'东向窗 · 点带标记的物件'):(S.p==='night'?(S.lamp?'夹灯下能看清器物。':'应急天光 · 家具还在原处'):(S.p==='dawn'?lightBlock().label+' · 看框边落到哪里':'天亮了，房间还在。'));
  let art=sceneArt(),hot='';
  const clipHot=(x,y)=>hotspot(S.agreed?'门夹 · 有回执':'旧门夹','clip',x,y,S.focus==='clip').replace('class="hot','class="hot clip-marker');
@@ -371,7 +409,7 @@ function render(){
  }else if(S.p==='dawn')hot=POS_NAMES.map((name,j)=>hotspot(name,'pos:'+j,(38+PLATE.rails[j]*306/126)*100/860,[49,39,54][j],S.pos===j)).join('')+clipHot(88.5,65);
  $('scene').innerHTML=art+hot;
  $('side').innerHTML=({prep:prepPanel,night:nightPanel,dawn:dawnPanel,end:endPanel,alert:alertPanel,'ordinary-end':ordinaryEnd})[S.p]();
- $('legend').innerHTML=(S.p==='alert'?['市电正常','邻里待命','还有 '+(11-S.alert.minutes)+' 分钟']:S.p==='ordinary-end'?['待命解除','电和水正常','照常交班']:S.p==='prep'?['2 位住户','单格不堆叠','晴雨本局固定']:S.p==='night'?[S.verified?'地点已核实':'地点待核实',S.cellsUsed?'电池已换':'老电池',S.lamp?'夹灯已开':'窗外余光']:[lightBlock().label,'10 W 标称板','窗内 / 非市电']).map(s=>'<span>'+s+'</span>').join('');
+ $('legend').innerHTML=(S.p==='alert'?['市电正常','邻里待命','还有 '+(alertLimit()-S.alert.minutes)+' 分钟']:S.p==='ordinary-end'?['待命解除','电和水正常','照常交班']:S.p==='prep'?['2 位住户','单格不堆叠','晴雨本局固定']:S.p==='night'?[S.verified?'地点已核实':'地点待核实',S.cellsUsed?'电池已换':'老电池',S.lamp?'夹灯已开':'窗外余光']:[lightBlock().label,'10 W 标称板','窗内 / 非市电']).map(s=>'<span>'+s+'</span>').join('');
  if(S.focus==='radio'&&S.p==='night')tune(false);if(S.p==='dawn')panelUpdate()
 }
 function beep(which){
@@ -382,7 +420,7 @@ function soundBed(){
  if(!audio||!ctx)return;
  try{if(bed){bed.stop();bed=null}const master=ctx.createGain();master.gain.value=.008;master.connect(ctx.destination);
  // Almost inaudible city/refrigerator hum; at blackout it really cuts out.
- if(S.p==='prep'||S.p==='alert'){const o=ctx.createOscillator();o.type='sine';o.frequency.value=71;o.connect(master);o.start();bed={stop(){o.stop();master.disconnect()}}}
+ if(S.p==='prep'||S.p==='alert'||S.p==='ordinary-end'){const o=ctx.createOscillator();o.type='sine';o.frequency.value=71;o.connect(master);o.start();bed={stop(){o.stop();master.disconnect()}}}
  else if(S.p==='dawn'){const o=ctx.createOscillator(),l=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=604;l.frequency.value=.18;g.gain.value=.003;l.connect(g);g.connect(master.gain);o.connect(master);o.start();l.start();bed={stop(){o.stop();l.stop();master.disconnect()}}}else master.disconnect();
  }catch{}
 }
@@ -439,12 +477,13 @@ document.addEventListener('pointermove',e=>{if(sunDrag===e.pointerId)slideRail(e
 document.addEventListener('pointerup',e=>{if(sunDrag===e.pointerId)sunDrag=null});document.addEventListener('pointercancel',e=>{if(sunDrag===e.pointerId)sunDrag=null});
 function act(a){
  const [cmd,id]=a.split(':');const p=S.p;
+ if(cmd==='home'&&p==='prep')selectHome(id);
  if(cmd==='pick'&&p==='prep'){S.focus='';S.held=S.held===id?null:id;tell(S.held?'拿起'+GOODS[id].name+'。把它试着放到屋里的家具上。':'暂时放回手边。')}
  if(cmd==='back'&&p==='prep')giveBack();
  if(cmd==='bay'){if(p==='prep'){S.focus='';place(id)}if(p==='night')nightSlot(id)}
  if(cmd==='black'&&p==='prep'){if(warningRoute)startAlert();else finishPrep()}
  if(cmd==='alert'&&p==='alert')alertAct(id);
- if(cmd==='alert'&&id==='again'&&p==='ordinary-end'){S=blank(S.seed,S.ending);tell('同一张剪过的群图，仍然没有一手通知。','再来一次 · 18:20')}
+ if(cmd==='alert'&&id==='again'&&p==='ordinary-end'){S=blank(S.seed,S.ending,S.home);tell('同一张剪过的群图，仍然没有一手通知。'+household().name+'，阿岚 '+leaves()+' 出门。','再来一次 · 18:20')}
  if(cmd==='paper-fm'&&(p==='prep'||p==='night')){
  const freq=(C().freq/10).toFixed(1);
  tell('纸上写着「社区应急转播 FM '+freq+'，本场到 19:25」。抄了频点，没开机、没费电。','墙上原件 · FM '+freq);
@@ -456,10 +495,11 @@ function act(a){
  if(cmd==='sunrise'&&p==='night')dawn();if(cmd==='pos'&&p==='dawn'){S.noteHand=false;S.focus='panel';S.pos=Number(id);tell('把板挪到窗台'+POS_NAMES[S.pos]+'。沿斜影找缺口，光表会变。','东窗 · 测量')}
  if(cmd==='pin'&&p==='dawn'){const r=optics();S.baseline={pos:r.pos,angle:r.angle,w:r.w,round:S.rounds};tell('钉下基线。先只改一个位置或坡度。','窗台 · 横向对照')}
  if(cmd==='charge'&&p==='dawn')charge();if(cmd==='phone'&&p==='dawn')finish(cmd);
- if(cmd==='replay'&&p==='end'){const old=S.ending;S=blank(S.seed,old);tell('同一片云，同一座楼。你可以只改一件事。','再来一次')}
- if(cmd==='new'&&p==='end'){S=blank(S.seed+1);tell('换了天色，广播频点也会变。阿岚依旧想把饭吃完。','另一个早晨')}
+ if(cmd==='replay'&&p==='end'){const old=S.ending;S=blank(S.seed,old,S.home);tell('同一片云，同一座楼。'+household().name+'，阿岚 '+leaves()+' 出门。试着只改一件事。','再来一次')}
+ if(cmd==='new'&&p==='end'){S=blank(S.seed+1,null,S.home);tell('换了天色，广播频点也会变。'+household().name+'，阿岚 '+leaves()+' 出门。','另一个早晨')}
  render();if(p!==S.p){soundBed();beep('light')}else if(cmd==='meet'&&S.agreed){beep('clip');setTimeout(()=>beep('clip'),140)}else beep(cmd==='seat-note'?'clip':cmd==='listen'?'radio':'act')
 }
+document.addEventListener('toggle',e=>{if(e.target.id==='profile-picker'&&e.target.isConnected)S.houseOpen=e.target.open},true);
 document.addEventListener('click',e=>{if(suppressClick){e.preventDefault();return}const a=e.target.closest('[data-act]');if(!a||a.disabled)return;const fromRoom=a.closest('#scene'),fromSide=a.closest('#side'),action=a.dataset.act,was=S.p;act(action);
  if(was!==S.p&&window.matchMedia('(max-width:685px)').matches){$('scene').scrollIntoView({block:'start',behavior:'instant'})}
  else if(fromRoom&&(action==='clip'||S.p==='night'&&action==='radio')&&window.matchMedia('(max-width:685px)').matches){$('side').scrollIntoView({block:'start',behavior:'instant'})}
